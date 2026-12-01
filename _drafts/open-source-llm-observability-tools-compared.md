@@ -1,6 +1,6 @@
 ---
-title: "Open-Source LLM Observability Tools Compared: Phoenix, Langfuse, OpenLIT, Helicone & More"
-description: "A comprehensive comparison of open-source LLM observability and evaluation tools for AI engineers — dedicated platforms (Arize Phoenix, Langfuse, OpenLIT, Helicone, Lunary), instrumentation libraries (OpenInference, OpenLLMetry), and evaluation frameworks (DeepEval, RAGAS, Promptfoo). Covers tracing, cost tracking, prompt management, evaluation, and self-hosting."
+title: "Open-Source LLM Observability: Langfuse, Phoenix & More (2026)"
+description: "Compare open-source LLM observability, tracing, evaluation, and gateway tools: Langfuse, Arize Phoenix, OpenLIT, Helicone, DeepEval, RAGAS, and Promptfoo."
 author: sagarnikam123
 date: 2026-10-08 12:00:00 +0530
 categories: [Observability, AI]
@@ -179,8 +179,9 @@ Evaluation frameworks test LLM output quality. They complement observability pla
 | **[Promptfoo](https://github.com/promptfoo/promptfoo)** | [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) | MIT | ~5k | Prompt testing and comparison — CLI-first, red-teaming, model grading | ⭐ |
 | **[MLflow LLM Evaluate](https://mlflow.org/)** | [mlflow/mlflow](https://github.com/mlflow/mlflow) | Apache 2.0 | ~19k | LLM evaluation within MLflow experiment tracking | ✅ |
 | **[Giskard](https://github.com/Giskard-AI/giskard)** | [Giskard-AI/giskard](https://github.com/Giskard-AI/giskard) | Apache 2.0 | ~4k | AI quality testing — vulnerability scanning, bias detection, RAG evals | ✅ |
+| **[Garak](https://github.com/NVIDIA/garak)** | [NVIDIA/garak](https://github.com/NVIDIA/garak) | Apache 2.0 | ~3.5k+ | LLM vulnerability scanner — prompt injection, jailbreaks, toxicity, data leakage | ✅ |
 
-> **Integration:** Phoenix and Langfuse can use DeepEval/RAGAS as evaluation backends — you trace with the platform and evaluate with the framework.
+> **Integration & Runtime Guardrails:** Phoenix and Langfuse can use DeepEval/RAGAS as evaluation backends — you trace with the platform and evaluate with the framework. For runtime input/output safety and PII redaction alongside observability, pair them with **[NVIDIA NeMo Guardrails](https://github.com/NVIDIA/NeMo-Guardrails)** or **[Microsoft Presidio](https://github.com/microsoft/presidio)**.
 
 ---
 
@@ -225,7 +226,7 @@ graph TB
     TRACE_LLM -->|datasets| EVAL
 ```
 
-> **Key insight:** LLM observability and infrastructure observability are complementary layers. OpenTelemetry is the bridge — an LLM call is a span that can be correlated with your service trace. Tools like OpenLIT and Phoenix export OTel data that your existing Grafana/Prometheus stack can consume.
+> **Key insight:** LLM observability and infrastructure observability are complementary layers. OpenTelemetry is the bridge — an LLM call is a span that can be correlated with your service trace. Tools like OpenLIT and Phoenix export OTel data that your existing Grafana/Prometheus stack — or unified OTel backends like **[OpenObserve](https://github.com/openobserve/openobserve)** — can consume.
 
 ---
 
@@ -264,6 +265,7 @@ Instrumentation overhead is negligible (<1ms per call). Proxy-based tools like H
 - [Helicone GitHub](https://github.com/Helicone/helicone)
 - [Lunary Documentation](https://docs.lunary.ai/)
 - [Lunary GitHub](https://github.com/lunary-ai/lunary)
+- [OpenObserve](https://github.com/openobserve/openobserve) (Unified OTel backend)
 
 ### Instrumentation Standards
 - [OpenInference](https://github.com/Arize-ai/openinference)
@@ -271,12 +273,15 @@ Instrumentation overhead is negligible (<1ms per call). Proxy-based tools like H
 - [OpenTelemetry GenAI Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
 - [LiteLLM](https://github.com/BerriAI/litellm)
 
-### Evaluation Frameworks
+### Evaluation, Guardrails & Security
 - [DeepEval](https://github.com/confident-ai/deepeval)
 - [RAGAS](https://github.com/explodinggradients/ragas)
 - [Promptfoo](https://github.com/promptfoo/promptfoo)
 - [MLflow LLM Evaluate](https://mlflow.org/docs/latest/llms/llm-evaluate/)
 - [Giskard](https://github.com/Giskard-AI/giskard)
+- [Garak](https://github.com/NVIDIA/garak)
+- [NVIDIA NeMo Guardrails](https://github.com/NVIDIA/NeMo-Guardrails)
+- [Microsoft Presidio](https://github.com/microsoft/presidio)
 
 ### AI Gateways
 - [Helicone AI Gateway](https://github.com/Helicone/helicone)
@@ -287,8 +292,8 @@ Instrumentation overhead is negligible (<1ms per call). Proxy-based tools like H
 ### Related Articles in This Series
 - [Open-Source Observability Platforms Compared]({% post_url open-source-observability-platform-comparison %})
 - [Distributed Tracing Tools Compared]({% post_url open-source-distributed-tracing-tools-compared %})
-- [CNCF Observability Landscape Guide]({% post_url cncf-observability-landscape-guide %})
+- *CNCF Observability Landscape Guide* (companion draft in `_drafts/cncf-observability-landscape-guide.md` — replace with `post_url` once published)
 
 ---
 
-*Last verified: October 2026. LLM observability is a fast-moving space — tools, integrations, and standards evolve rapidly. Always check official sources.*
+*Last verified: December 2026. LLM observability is a fast-moving space — tools, integrations, and standards evolve rapidly. Always check official sources.*

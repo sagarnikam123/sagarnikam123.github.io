@@ -116,8 +116,8 @@ Below are the complete course blueprints — **outline, timeline, components, pr
 | :--- | :--- |
 | **Course Outline** | **W1–2:** LLM APIs, structured outputs, prompt/context engineering<br>**W3–4:** Document parsing, chunking, hybrid RAG & reranking<br>**W5:** Tool calling, MCP, multi-step agent state machines<br>**W6:** Automated evals (RAG + agentic) & guardrails<br>**W7–8:** FastAPI backend + streaming UI + capstone |
 | **Components Involved** | LLM client/gateway, prompt registry, document parser & chunker, vector + BM25 index, cross-encoder reranker, agent state machine, eval runner |
-| **Processes & Terminology** | Context engineering, JSON Schema / structured outputs, semantic chunking, embeddings, hybrid search (dense + BM25 + RRF), reranking, tool/function calling, MCP, faithfulness, groundedness, LLM-as-a-judge |
-| **Open-Source Software** | **Core:** Python, FastAPI, Pydantic, LiteLLM<br>**Agents/RAG:** LangGraph, LlamaIndex, Docling, Unstructured, Qdrant, pgvector<br>**Evals & Tracing:** DeepEval, Promptfoo, RAGAS, Langfuse, Arize Phoenix, Ollama |
+| **Processes & Terminology** | Context engineering, JSON Schema / structured outputs, semantic chunking, embeddings, hybrid search (dense + BM25 + RRF), reranking, tool/function calling, MCP, A2A (Agent-to-Agent), agent memory, faithfulness, groundedness, LLM-as-a-judge |
+| **Open-Source Software** | **Core:** Python, FastAPI, Pydantic, LiteLLM<br>**Agents/RAG:** LangGraph, Google ADK, Semantic Kernel, PydanticAI, CrewAI, LlamaIndex, Docling, Unstructured, Qdrant, pgvector<br>**Evals & Tracing:** DeepEval, Promptfoo, RAGAS, Langfuse, Arize Phoenix, Ollama |
 
 ---
 
@@ -130,7 +130,7 @@ Below are the complete course blueprints — **outline, timeline, components, pr
 | **Course Outline** | **W1:** Customer discovery, ROI/latency modeling, security triage<br>**W2–3:** Rapid prototyping, structured I/O, bounded tool-calling agents<br>**W4–5:** Enterprise RAG with ACLs & legacy SQL/ERP/API connectors<br>**W6:** Golden datasets, CI/CD evals, PII & prompt-injection guardrails<br>**W7–8:** VPC / air-gapped Docker & K8s deployment, OTel tracing<br>**W9–10:** Runbooks, SLA handoff, productization & 2 capstones |
 | **Components Involved** | Scoping & unit-economics sheet, legacy ETL/API adapters, ACL-filtered retriever, human-in-the-loop (HITL) approval queue, guardrail proxy, trace collector, containerized VPC stack |
 | **Processes & Terminology** | Discovery & feasibility triage, unit economics (tokens/req, p95 latency), ACL-aware retrieval, idempotency & dead-letter queues (DLQ), human-in-the-loop (HITL), Zero-Data-Retention (ZDR), air-gapped deployment, runbooks & productization |
-| **Open-Source Software** | **Core:** Python, TypeScript, FastAPI, Pydantic, PostgreSQL + pgvector<br>**Orchestration & Data:** LangGraph, Qdrant, Docling, Dagster/Airflow (ETL)<br>**Security, Evals & Ops:** Microsoft Presidio (PII), DeepEval, Promptfoo, Langfuse, OpenTelemetry, Docker, Kubernetes (`k3s`), Terraform, vLLM, Ollama |
+| **Open-Source Software** | **Core:** Python, TypeScript, C#/.NET, FastAPI, Pydantic, PostgreSQL + pgvector<br>**Orchestration & Data:** LangGraph, Google ADK, Microsoft Semantic Kernel, PydanticAI, Qdrant, Docling, Dagster/Airflow (ETL)<br>**Security, Evals & Ops:** Microsoft Presidio (PII), DeepEval, Promptfoo, Langfuse, OpenTelemetry, Docker, Kubernetes (`k3s`), Terraform, vLLM, Ollama |
 
 ---
 
@@ -144,6 +144,24 @@ Below are the complete course blueprints — **outline, timeline, components, pr
 | **Components Involved** | GPU inference server, AI gateway/proxy, semantic cache, OTel collector & trace DB, metrics & alerting stack, CI/CD eval runner, policy/guardrail engine |
 | **Processes & Terminology** | Quantization (AWQ, GGUF, FP8), continuous batching & KV cache, TTFT (Time to First Token), TPOT (Time Per Output Token), model routing & fallbacks, semantic caching, prompt/model drift, red-teaming, canary rollouts, token budgeting |
 | **Open-Source Software** | **Serving & Gateways:** vLLM, Ollama, Hugging Face TGI, LiteLLM Proxy<br>**Observability:** OpenTelemetry, OpenLIT, OpenLLMetry, Langfuse, Arize Phoenix, Prometheus, Grafana, Loki<br>**Infra, CI & Security:** Docker, Kubernetes, Helm, GitHub Actions, Promptfoo, Garak (LLM vulnerability scanner) |
+
+#### Where Classic MLOps Tools Fit (Feast, Kubeflow, MLflow & vLLM)
+
+When an organization also trains or fine-tunes custom models (or combines predictive ML with LLMs), classic MLOps tools plug directly into the upstream half of the pipeline:
+
+```mermaid
+flowchart LR
+    D["Raw Data / Events"] --> F["Feast<br/>(Feature Store)"]
+    F --> K["Kubeflow<br/>(K8s Training & Fine-Tuning)"]
+    K --> M["MLflow<br/>(Tracking & Model Registry)"]
+    M --> V["vLLM / KServe<br/>(Inference Serving)"]
+    V --> G["LiteLLM Gateway & App"]
+```
+
+* **[Feast](https://feast.dev/):** Supplies consistent offline/online features for ML models and real-time user/entity context for agents.
+* **[Kubeflow](https://www.kubeflow.org/):** Orchestrates distributed training and LoRA/DPO fine-tuning pipelines on Kubernetes.
+* **[MLflow](https://mlflow.org/):** Tracks experiments, versions models in a central registry, and logs GenAI prompts/evals.
+* **[vLLM](https://github.com/vllm-project/vllm):** Serves the resulting open-weight or fine-tuned models at high throughput behind your AI gateway.
 
 ---
 
@@ -221,7 +239,7 @@ Write a 2-page **Technical Scoping Document** for a fictional insurance claims t
 1. **Structured Outputs & Validation:** Enforcing strict schemas using Pydantic / JSON Schema, automatic retries with validation error feedback, and fallback parsing.
 2. **Context Engineering:** Managing system prompts, dynamic few-shot example injection, context window budgets, and prompt caching.
 3. **Tool Calling & MCP (Model Context Protocol):** Designing clean, idempotent tool interfaces with clear parameter descriptions and explicit error messages that the model can recover from.
-4. **Bounded Agent Control Flow:** Using explicit state machines / DAGs (e.g., LangGraph or custom async loops) with max-step limits, timeouts, and human approval gates for destructive actions.
+4. **Bounded Agent Control Flow & Agent-Making Mechanics:** Designing complete agents—system instructions, tool/MCP bindings, short- and long-term memory, sub-agent delegation, **A2A (Agent-to-Agent)** interoperability, session state, max-step limits, and human approval gates for destructive actions.
 5. **Prompt Versioning:** Separating prompts from application code so iterations can be A/B tested and rolled back safely.
 
 #### Key Pattern: Safe Tool Execution Wrapper
@@ -255,10 +273,15 @@ def execute_refund_tool(payload: dict) -> dict:
 #### Module 2 Lab
 Build a **Customer Support Triage Agent** that classifies incoming tickets, queries a mock order database via a read-only tool, drafts a response matching a strict JSON schema, and routes refunds above USD 100 to a human-approval queue.
 
-#### Top 3 Open-Source Tools (Agent Orchestration & Workflows)
-1. **[LangGraph](https://github.com/langchain-ai/langgraph)** — Stateful, cyclic agent state machines with human-in-the-loop checkpoints and persistence.
-2. **[LlamaIndex (`AgentWorkflow`)](https://github.com/run-llama/llama_index)** — Data-centric agent orchestration and structured tool-calling pipelines.
-3. **[CrewAI](https://github.com/crewAIInc/crewAI)** — Role-based multi-agent collaboration for task delegation workflows.
+#### Top 3 Open-Source Agent-Making Frameworks & Enterprise SDKs
+
+* **Top 3 Free / Open-Source Agent Frameworks:**
+  1. **[LangGraph](https://github.com/langchain-ai/langgraph)** — Directed state graphs with durable checkpointing, human-in-the-loop pause/resume, and cyclic multi-agent control.
+  2. **[CrewAI](https://github.com/crewAIInc/crewAI)** — Role-based multi-agent orchestration (*Crews* + event-driven *Flows*) for rapid hierarchical task delegation.
+  3. **[PydanticAI](https://ai.pydantic.dev/)** — Type-safe, lightweight Python agent framework guaranteeing validated Pydantic outputs and durable execution (Temporal/DBOS/Prefect). *(Also notable: **[AutoGen](https://github.com/microsoft/autogen)** for conversational multi-agent messaging, transitioning into the Microsoft Agent Framework, and **[LlamaIndex (`AgentWorkflow`)](https://github.com/run-llama/llama_index)** for data-centric RAG agents.)*
+* **Enterprise & Cloud-Native Agent SDKs:**
+  1. **[Google Agent Development Kit (ADK)](https://adk.dev/)** — Open-source, code-first framework (Python, Java, Go, TypeScript) with native multimodality, **MCP** & **A2A** support, built-in local dev UI, and trajectory evaluation.
+  2. **[Microsoft Semantic Kernel](https://learn.microsoft.com/en-us/semantic-kernel/overview/)** — Open-source enterprise SDK (C#/.NET, Java, Python) for integrating plugins, planners, memory connectors, and multi-agent orchestration into corporate backends.
 
 ---
 
@@ -367,6 +390,42 @@ services:
     ports: ["11434:11434"]
 ```
 
+For production GPU clusters (Course 2 W7–8 & Course 3), deploy open-weight models on **Kubernetes** with **vLLM** behind your AI gateway:
+
+```yaml
+# k8s-vllm.yaml — Open-weight model serving on Kubernetes (GPU node)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-llama
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: vllm-llama }
+  template:
+    metadata:
+      labels: { app: vllm-llama }
+    spec:
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:latest
+          args: ["--model", "meta-llama/Llama-3.1-8B-Instruct", "--max-model-len", "8192"]
+          ports: [{ containerPort: 8000 }]
+          resources:
+            limits:
+              nvidia.com/gpu: "1"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-llama
+spec:
+  selector: { app: vllm-llama }
+  ports:
+    - port: 8000
+      targetPort: 8000
+```
+
 #### Module 5 Lab
 Containerize your Module 2–4 application with Docker Compose, wire up **Langfuse** or **Arize Phoenix** for full trace inspection (prompts, retrieved chunks, token cost, latency), and configure a fallback model route when the primary provider returns a 429/5xx error.
 
@@ -458,6 +517,10 @@ Evaluation rigor and operational realism. Anyone can build a chatbot demo in a w
 - [LangGraph](https://github.com/langchain-ai/langgraph)
 - [LlamaIndex](https://github.com/run-llama/llama_index)
 - [CrewAI](https://github.com/crewAIInc/crewAI)
+- [PydanticAI](https://ai.pydantic.dev/)
+- [AutoGen](https://github.com/microsoft/autogen)
+- [Google Agent Development Kit (ADK)](https://adk.dev/)
+- [Microsoft Semantic Kernel](https://learn.microsoft.com/en-us/semantic-kernel/overview/)
 - [Excalidraw](https://excalidraw.com/)
 - [Mermaid](https://mermaid.js.org/)
 - [Open WebUI](https://github.com/open-webui/open-webui)
@@ -468,6 +531,9 @@ Evaluation rigor and operational realism. Anyone can build a chatbot demo in a w
 - [SGLang](https://github.com/sgl-project/sglang)
 - [Ollama](https://ollama.com/)
 - [LiteLLM Proxy](https://github.com/BerriAI/litellm)
+- [Feast](https://feast.dev/)
+- [Kubeflow](https://www.kubeflow.org/)
+- [MLflow](https://mlflow.org/)
 - [Terraform](https://www.terraform.io/) / [OpenTofu](https://opentofu.org/)
 - [Kubernetes](https://kubernetes.io/) / [k3s](https://k3s.io/) / [Helm](https://helm.sh/)
 - [Prometheus](https://prometheus.io/)
