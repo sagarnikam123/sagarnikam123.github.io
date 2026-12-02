@@ -1,5 +1,5 @@
 ---
-title: "Open-Source LLM Observability: Langfuse, Phoenix & More (2026)"
+title: "Open-Source LLM Observability: Langfuse, Phoenix, OpenLIT & More"
 description: "Compare open-source LLM observability, tracing, evaluation, and gateway tools: Langfuse, Arize Phoenix, OpenLIT, Helicone, DeepEval, RAGAS, and Promptfoo."
 author: sagarnikam123
 date: 2026-10-08 12:00:00 +0530
@@ -81,7 +81,7 @@ Traditional observability tracks request latency, error rates, and resource usag
 
 ## Section 1: LLM Observability Platforms
 
-These are self-hostable platforms that provide tracing, analytics, and debugging for LLM applications *(GitHub star counts below are approximate snapshots as of late 2026)*.
+These are self-hostable platforms that provide tracing, analytics, and debugging for LLM applications *(GitHub star counts below are approximate snapshots; check each repo for live numbers)*.
 
 ### The Candidates
 
@@ -304,4 +304,4 @@ Instrumentation overhead is negligible (<1ms per call). Proxy-based tools like H
 
 ---
 
-*Last verified: December 2026. LLM observability is a fast-moving space — tools, integrations, and standards evolve rapidly. Always check official sources.*
+*LLM observability is a fast-moving space; tools, integrations, and standards evolve rapidly. Always check official sources.*

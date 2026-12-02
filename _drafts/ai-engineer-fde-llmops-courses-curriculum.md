@@ -1,5 +1,5 @@
 ---
-title: "AI Engineer, FDE & LLMOps Courses: 2026 Curriculum & Stack"
+title: "AI Engineer, FDE & LLMOps Courses: Curriculum & Open-Source Stack"
 description: "Compare top AI engineering roles (AI Engineer, FDE, LLMOps) with 6–10 week course outlines, open-source stacks, code templates, and capstone projects."
 author: sagarnikam123
 date: 2026-11-29 12:00:00 +0530
@@ -591,4 +591,4 @@ Evaluation rigor and operational realism. Anyone can build a chatbot demo in a w
 
 ---
 
-_Last verified: December 2026. Focus on durable engineering principles (scoping, clean interfaces, automated evals, and observability) over any single framework._
+_Focus on durable engineering principles (scoping, clean interfaces, automated evals, and observability) over any single framework._
