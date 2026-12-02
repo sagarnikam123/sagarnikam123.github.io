@@ -17,14 +17,14 @@ How do you bridge the gap between a working LLM demo and a reliable, production 
 
 ### TL;DR — Course Curriculum at a Glance
 
-| Module | Focus Area | Core Deliverable | Key Tools |
-| :--- | :--- | :--- | :--- |
-| **Module 1** | Discovery, Scoping & ROI Modeling | Technical spec & feasibility brief | Cost/latency calculators, Mermaid |
-| **Module 2** | LLM Engineering & Agentic Workflows | Tool-calling agent with structured I/O | OpenAI/Anthropic SDKs, Pydantic, MCP |
-| **Module 3** | Enterprise RAG & Legacy Integration | ACL-aware hybrid retrieval pipeline | Qdrant/pgvector, Unstructured, SQL/REST |
-| **Module 4** | Evaluation, Guardrails & Reliability | Automated CI/CD eval suite | DeepEval, Promptfoo, RAGAS |
-| **Module 5** | Deployment, Observability & LLMOps | Traced, containerized VPC service | Langfuse, Phoenix, OpenTelemetry, Docker |
-| **Module 6** | Handoff, Adoption & Productization | Runbook, SLAs & reusable templates | Grafana, Prometheus, Terraform |
+| Module       | Focus Area                           | Core Deliverable                       | Key Tools                                |
+| :----------- | :----------------------------------- | :------------------------------------- | :--------------------------------------- |
+| **Module 1** | Discovery, Scoping & ROI Modeling    | Technical spec & feasibility brief     | Cost/latency calculators, Mermaid        |
+| **Module 2** | LLM Engineering & Agentic Workflows  | Tool-calling agent with structured I/O | OpenAI/Anthropic SDKs, Pydantic, MCP     |
+| **Module 3** | Enterprise RAG & Legacy Integration  | ACL-aware hybrid retrieval pipeline    | Qdrant/pgvector, Unstructured, SQL/REST  |
+| **Module 4** | Evaluation, Guardrails & Reliability | Automated CI/CD eval suite             | DeepEval, Promptfoo, RAGAS               |
+| **Module 5** | Deployment, Observability & LLMOps   | Traced, containerized VPC service      | Langfuse, Phoenix, OpenTelemetry, Docker |
+| **Module 6** | Handoff, Adoption & Productization   | Runbook, SLAs & reusable templates     | Grafana, Prometheus, Terraform           |
 
 > Jump to [AI Market Roles](#ai-market-roles-classified-categories-duties--key-skills) | [Top 3 Course Blueprints](#top-3-ai-role-course-blueprints) | [FDE Deep-Dive (Modules 1–6)](#fde-deep-dive-curriculum-modules-16).
 
@@ -84,21 +84,21 @@ flowchart TD
 
 ### Full Role Classification Table
 
-| Category | Role | What They Do | Key Skills |
-| :--- | :--- | :--- | :--- |
-| **Application & Agentic AI** | **AI / GenAI Application Engineer** | Builds application-layer intelligence on top of foundation models, turning LLMs into reliable product features | Python/TypeScript, LLM APIs, structured outputs, RAG, evals, latency/cost tuning |
-| **Application & Agentic AI** | **Agentic AI Developer** | Designs multi-step autonomous agents that plan, call tools/APIs, and execute workflows with human checkpoints | Tool/function calling, MCP, LangGraph/AutoGen, state machines, error recovery |
-| **Application & Agentic AI** | **Context / RAG Engineer** | Architects retrieval pipelines so models receive accurate, permission-scoped enterprise context | Document parsing/chunking, vector DBs, hybrid search (dense + BM25), reranking, ACLs |
-| **Customer-Facing & Integration** | **Forward Deployed AI Engineer (FDE)** | Embeds with customers to scope ambiguous problems, integrate legacy systems, and ship production AI | Full-stack/backend (Python, TS, Go), cloud/VPC, rapid prototyping, evals, client communication |
-| **Customer-Facing & Integration** | **AI Orchestration / Integration Engineer** | Connects AI workflows and agents into existing CRMs, ERPs, ticketing tools, and internal APIs | REST/GraphQL APIs, ETL/ELT, event-driven queues, idempotency, auth/RBAC |
-| **Customer-Facing & Integration** | **AI Solutions Architect** | Leads pre-sales and enterprise system design, mapping business needs to compliant architectures and ROI | AWS/GCP/Azure, security/compliance, cost modeling, stakeholder alignment |
-| **Infrastructure & Reliability** | **MLOps / LLMOps / AgentOps Engineer** | Keeps models and agents reliable in production — monitoring drift, traces, GPU throughput, and token spend | Docker, Kubernetes, CI/CD, Langfuse/Phoenix/OTel, vLLM, quantization |
-| **Infrastructure & Reliability** | **AI Evaluation & Reliability Engineer** | Builds golden datasets, automated LLM-as-a-judge suites, red-teaming tests, and CI/CD regression gates | DeepEval, Promptfoo, RAGAS, statistical testing, adversarial/injection testing |
-| **Core Data, ML & Research** | **AI Data Scientist** | Prepares enterprise data for AI, designs experimentation, and defines business and evaluation metrics | Statistics, SQL, Python, A/B testing, data pipelines, eval metric design |
-| **Core Data, ML & Research** | **Machine Learning (ML) Engineer** | Fine-tunes open-weight models, runs post-training (LoRA/RLHF/DPO), and optimizes inference serving | PyTorch, distributed training, fine-tuning, GPU optimization, serving stacks |
-| **Core Data, ML & Research** | **AI Research Scientist** | Advances core model capabilities (reasoning, multimodality, alignment) mostly at frontier labs | Deep learning theory, large-scale pretraining, novel architectures, math |
-| **Product & Governance** | **AI Product Manager** | Scopes probabilistic products, defines eval-driven acceptance criteria, and drives user adoption/ROI | Product discovery, eval criteria, agent/copilot UX, business metrics |
-| **Product & Governance** | **AI Governance, Security & Safety Specialist** | Enforces data privacy (PII/PHI), compliance, bias audits, and guardrails against prompt injection | AI risk frameworks, PII redaction, red-teaming, regulatory compliance |
+| Category                          | Role                                            | What They Do                                                                                                   | Key Skills                                                                                     |
+| :-------------------------------- | :---------------------------------------------- | :------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------- |
+| **Application & Agentic AI**      | **AI / GenAI Application Engineer**             | Builds application-layer intelligence on top of foundation models, turning LLMs into reliable product features | Python/TypeScript, LLM APIs, structured outputs, RAG, evals, latency/cost tuning               |
+| **Application & Agentic AI**      | **Agentic AI Developer**                        | Designs multi-step autonomous agents that plan, call tools/APIs, and execute workflows with human checkpoints  | Tool/function calling, MCP, LangGraph/AutoGen, state machines, error recovery                  |
+| **Application & Agentic AI**      | **Context / RAG Engineer**                      | Architects retrieval pipelines so models receive accurate, permission-scoped enterprise context                | Document parsing/chunking, vector DBs, hybrid search (dense + BM25), reranking, ACLs           |
+| **Customer-Facing & Integration** | **Forward Deployed AI Engineer (FDE)**          | Embeds with customers to scope ambiguous problems, integrate legacy systems, and ship production AI            | Full-stack/backend (Python, TS, Go), cloud/VPC, rapid prototyping, evals, client communication |
+| **Customer-Facing & Integration** | **AI Orchestration / Integration Engineer**     | Connects AI workflows and agents into existing CRMs, ERPs, ticketing tools, and internal APIs                  | REST/GraphQL APIs, ETL/ELT, event-driven queues, idempotency, auth/RBAC                        |
+| **Customer-Facing & Integration** | **AI Solutions Architect**                      | Leads pre-sales and enterprise system design, mapping business needs to compliant architectures and ROI        | AWS/GCP/Azure, security/compliance, cost modeling, stakeholder alignment                       |
+| **Infrastructure & Reliability**  | **MLOps / LLMOps / AgentOps Engineer**          | Keeps models and agents reliable in production — monitoring drift, traces, GPU throughput, and token spend     | Docker, Kubernetes, CI/CD, Langfuse/Phoenix/OTel, vLLM, quantization                           |
+| **Infrastructure & Reliability**  | **AI Evaluation & Reliability Engineer**        | Builds golden datasets, automated LLM-as-a-judge suites, red-teaming tests, and CI/CD regression gates         | DeepEval, Promptfoo, RAGAS, statistical testing, adversarial/injection testing                 |
+| **Core Data, ML & Research**      | **AI Data Scientist**                           | Prepares enterprise data for AI, designs experimentation, and defines business and evaluation metrics          | Statistics, SQL, Python, A/B testing, data pipelines, eval metric design                       |
+| **Core Data, ML & Research**      | **Machine Learning (ML) Engineer**              | Fine-tunes open-weight models, runs post-training (LoRA/RLHF/DPO), and optimizes inference serving             | PyTorch, distributed training, fine-tuning, GPU optimization, serving stacks                   |
+| **Core Data, ML & Research**      | **AI Research Scientist**                       | Advances core model capabilities (reasoning, multimodality, alignment) mostly at frontier labs                 | Deep learning theory, large-scale pretraining, novel architectures, math                       |
+| **Product & Governance**          | **AI Product Manager**                          | Scopes probabilistic products, defines eval-driven acceptance criteria, and drives user adoption/ROI           | Product discovery, eval criteria, agent/copilot UX, business metrics                           |
+| **Product & Governance**          | **AI Governance, Security & Safety Specialist** | Enforces data privacy (PII/PHI), compliance, bias audits, and guardrails against prompt injection              | AI risk frameworks, PII redaction, red-teaming, regulatory compliance                          |
 
 > **Top 3 in-demand roles covering most of modern AI work:** **AI / GenAI Application Engineer** (product features, RAG, agents), **Forward Deployed AI Engineer (FDE)** (end-to-end customer scoping, integration, and shipping), and **MLOps / LLMOps Engineer** (production serving, observability, evals, and cost/latency reliability).
 
@@ -110,40 +110,40 @@ Below are the complete course blueprints — **outline, timeline, components, pr
 
 ### Course 1: AI / GenAI Application Engineer
 
-* **Timeline:** 6–8 Weeks (10–12 hours/week)
+- **Timeline:** 6–8 Weeks (10–12 hours/week)
 
-| Dimension | Details |
-| :--- | :--- |
-| **Course Outline** | **W1–2:** LLM APIs, structured outputs, prompt/context engineering<br>**W3–4:** Document parsing, chunking, hybrid RAG & reranking<br>**W5:** Tool calling, MCP, multi-step agent state machines<br>**W6:** Automated evals (RAG + agentic) & guardrails<br>**W7–8:** FastAPI backend + streaming UI + capstone |
-| **Components Involved** | LLM client/gateway, prompt registry, document parser & chunker, vector + BM25 index, cross-encoder reranker, agent state machine, eval runner |
-| **Processes & Terminology** | Context engineering, JSON Schema / structured outputs, semantic chunking, embeddings, hybrid search (dense + BM25 + RRF), reranking, tool/function calling, MCP, A2A (Agent-to-Agent), agent memory, faithfulness, groundedness, LLM-as-a-judge |
-| **Open-Source Software** | **Core:** Python, FastAPI, Pydantic, LiteLLM<br>**Agents/RAG:** LangGraph, Google ADK, Semantic Kernel, PydanticAI, CrewAI, LlamaIndex, Docling, Unstructured, Qdrant, pgvector<br>**Evals & Tracing:** DeepEval, Promptfoo, RAGAS, Langfuse, Arize Phoenix, Ollama |
+| Dimension                   | Details                                                                                                                                                                                                                                                                                                         |
+| :-------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Course Outline**          | **W1–2:** LLM APIs, structured outputs, prompt/context engineering<br>**W3–4:** Document parsing, chunking, hybrid RAG & reranking<br>**W5:** Tool calling, MCP, multi-step agent state machines<br>**W6:** Automated evals (RAG + agentic) & guardrails<br>**W7–8:** FastAPI backend + streaming UI + capstone |
+| **Components Involved**     | LLM client/gateway, prompt registry, document parser & chunker, vector + BM25 index, cross-encoder reranker, agent state machine, eval runner                                                                                                                                                                   |
+| **Processes & Terminology** | Context engineering, JSON Schema / structured outputs, semantic chunking, embeddings, hybrid search (dense + BM25 + RRF), reranking, tool/function calling, MCP, A2A (Agent-to-Agent), agent memory, faithfulness, groundedness, LLM-as-a-judge                                                                 |
+| **Open-Source Software**    | **Core:** Python, FastAPI, Pydantic, LiteLLM<br>**Agents/RAG:** LangGraph, Google ADK, Semantic Kernel, PydanticAI, CrewAI, LlamaIndex, Docling, Unstructured, Qdrant, pgvector<br>**Evals & Tracing:** DeepEval, Promptfoo, RAGAS, Langfuse, Arize Phoenix, Ollama                                             |
 
 ---
 
 ### Course 2: Forward Deployed AI Engineer (FDE)
 
-* **Timeline:** 8–10 Weeks (10–15 hours/week) — *covered module-by-module in the [FDE Deep-Dive Curriculum](#fde-deep-dive-curriculum-modules-16) below*
+- **Timeline:** 8–10 Weeks (10–15 hours/week) — _covered module-by-module in the [FDE Deep-Dive Curriculum](#fde-deep-dive-curriculum-modules-16) below_
 
-| Dimension | Details |
-| :--- | :--- |
-| **Course Outline** | **W1:** Customer discovery, ROI/latency modeling, security triage<br>**W2–3:** Rapid prototyping, structured I/O, bounded tool-calling agents<br>**W4–5:** Enterprise RAG with ACLs & legacy SQL/ERP/API connectors<br>**W6:** Golden datasets, CI/CD evals, PII & prompt-injection guardrails<br>**W7–8:** VPC / air-gapped Docker & K8s deployment, OTel tracing<br>**W9–10:** Runbooks, SLA handoff, productization & 2 capstones |
-| **Components Involved** | Scoping & unit-economics sheet, legacy ETL/API adapters, ACL-filtered retriever, human-in-the-loop (HITL) approval queue, guardrail proxy, trace collector, containerized VPC stack |
-| **Processes & Terminology** | Discovery & feasibility triage, unit economics (tokens/req, p95 latency), ACL-aware retrieval, idempotency & dead-letter queues (DLQ), human-in-the-loop (HITL), Zero-Data-Retention (ZDR), air-gapped deployment, runbooks & productization |
-| **Open-Source Software** | **Core:** Python, TypeScript, C#/.NET, FastAPI, Pydantic, PostgreSQL + pgvector<br>**Orchestration & Data:** LangGraph, Google ADK, Microsoft Semantic Kernel, PydanticAI, Qdrant, Docling, Dagster/Airflow (ETL)<br>**Security, Evals & Ops:** Microsoft Presidio (PII), DeepEval, Promptfoo, Langfuse, OpenTelemetry, Docker, Kubernetes (`k3s`), Terraform, vLLM, Ollama |
+| Dimension                   | Details                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| :-------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Course Outline**          | **W1:** Customer discovery, ROI/latency modeling, security triage<br>**W2–3:** Rapid prototyping, structured I/O, bounded tool-calling agents<br>**W4–5:** Enterprise RAG with ACLs & legacy SQL/ERP/API connectors<br>**W6:** Golden datasets, CI/CD evals, PII & prompt-injection guardrails<br>**W7–8:** VPC / air-gapped Docker & K8s deployment, OTel tracing<br>**W9–10:** Runbooks, SLA handoff, productization & 2 capstones |
+| **Components Involved**     | Scoping & unit-economics sheet, legacy ETL/API adapters, ACL-filtered retriever, human-in-the-loop (HITL) approval queue, guardrail proxy, trace collector, containerized VPC stack                                                                                                                                                                                                                                                  |
+| **Processes & Terminology** | Discovery & feasibility triage, unit economics (tokens/req, p95 latency), ACL-aware retrieval, idempotency & dead-letter queues (DLQ), human-in-the-loop (HITL), Zero-Data-Retention (ZDR), air-gapped deployment, runbooks & productization                                                                                                                                                                                         |
+| **Open-Source Software**    | **Core:** Python, TypeScript, C#/.NET, FastAPI, Pydantic, PostgreSQL + pgvector<br>**Orchestration & Data:** LangGraph, Google ADK, Microsoft Semantic Kernel, PydanticAI, Qdrant, Docling, Dagster/Airflow (ETL)<br>**Security, Evals & Ops:** Microsoft Presidio (PII), DeepEval, Promptfoo, Langfuse, OpenTelemetry, Docker, Kubernetes (`k3s`), Terraform, vLLM, Ollama                                                          |
 
 ---
 
 ### Course 3: MLOps / LLMOps (AgentOps) Engineer
 
-* **Timeline:** 6–8 Weeks (10–12 hours/week)
+- **Timeline:** 6–8 Weeks (10–12 hours/week)
 
-| Dimension | Details |
-| :--- | :--- |
-| **Course Outline** | **W1–2:** High-throughput open-weight model serving & quantization<br>**W3:** AI gateway, fallback routing, rate limiting & semantic caching<br>**W4–5:** Distributed tracing, token/cost accounting & infra monitoring<br>**W6:** CI/CD eval gates, red-teaming & guardrail enforcement<br>**W7–8:** Kubernetes autoscaling, canary rollouts & capstone |
-| **Components Involved** | GPU inference server, AI gateway/proxy, semantic cache, OTel collector & trace DB, metrics & alerting stack, CI/CD eval runner, policy/guardrail engine |
-| **Processes & Terminology** | Quantization (AWQ, GGUF, FP8), continuous batching & KV cache, TTFT (Time to First Token), TPOT (Time Per Output Token), model routing & fallbacks, semantic caching, prompt/model drift, red-teaming, canary rollouts, token budgeting |
-| **Open-Source Software** | **Serving & Gateways:** vLLM, Ollama, Hugging Face TGI, LiteLLM Proxy<br>**Observability:** OpenTelemetry, OpenLIT, OpenLLMetry, Langfuse, Arize Phoenix, Prometheus, Grafana, Loki<br>**Infra, CI & Security:** Docker, Kubernetes, Helm, GitHub Actions, Promptfoo, Garak (LLM vulnerability scanner) |
+| Dimension                   | Details                                                                                                                                                                                                                                                                                                                                                  |
+| :-------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Course Outline**          | **W1–2:** High-throughput open-weight model serving & quantization<br>**W3:** AI gateway, fallback routing, rate limiting & semantic caching<br>**W4–5:** Distributed tracing, token/cost accounting & infra monitoring<br>**W6:** CI/CD eval gates, red-teaming & guardrail enforcement<br>**W7–8:** Kubernetes autoscaling, canary rollouts & capstone |
+| **Components Involved**     | GPU inference server, AI gateway/proxy, semantic cache, OTel collector & trace DB, metrics & alerting stack, CI/CD eval runner, policy/guardrail engine                                                                                                                                                                                                  |
+| **Processes & Terminology** | Quantization (AWQ, GGUF, FP8), continuous batching & KV cache, TTFT (Time to First Token), TPOT (Time Per Output Token), model routing & fallbacks, semantic caching, prompt/model drift, red-teaming, canary rollouts, token budgeting                                                                                                                  |
+| **Open-Source Software**    | **Serving & Gateways:** vLLM, Ollama, Hugging Face TGI, LiteLLM Proxy<br>**Observability:** OpenTelemetry, OpenLIT, OpenLLMetry, Langfuse, Arize Phoenix, Prometheus, Grafana, Loki<br>**Infra, CI & Security:** Docker, Kubernetes, Helm, GitHub Actions, Promptfoo, Garak (LLM vulnerability scanner)                                                  |
 
 #### Where Classic MLOps Tools Fit (Feast, Kubeflow, MLflow & vLLM)
 
@@ -158,10 +158,12 @@ flowchart LR
     V --> G["LiteLLM Gateway & App"]
 ```
 
-* **[Feast](https://feast.dev/):** Supplies consistent offline/online features for ML models and real-time user/entity context for agents.
-* **[Kubeflow](https://www.kubeflow.org/):** Orchestrates distributed training and LoRA/DPO fine-tuning pipelines on Kubernetes.
-* **[MLflow](https://mlflow.org/):** Tracks experiments, versions models in a central registry, and logs GenAI prompts/evals.
-* **[vLLM](https://github.com/vllm-project/vllm):** Serves the resulting open-weight or fine-tuned models at high throughput behind your AI gateway.
+- **[Feast](https://feast.dev/):** Supplies consistent offline/online features for ML models and real-time user/entity context for agents.
+- **[Kubeflow](https://www.kubeflow.org/):** Orchestrates distributed training and LoRA/DPO fine-tuning pipelines on Kubernetes.
+- **[MLflow](https://mlflow.org/):** Tracks experiments, versions models in a central registry, and logs GenAI prompts/evals.
+- **[vLLM](https://github.com/vllm-project/vllm):** Serves the resulting open-weight or fine-tuned models at high throughput behind your AI gateway.
+
+> **AIOps (AI-for-SRE) vs. LLMOps:** **LLMOps** (this track) focuses on *operating AI/LLM systems* reliably—serving, tracing, evals, and cost control. **AIOps** is the reverse: *using AI/ML to automate IT and SRE operations* (log anomaly detection, alert correlation, and Kubernetes incident triage with tools like **[K8sGPT](https://k8sgpt.ai/)** and **[HolmesGPT](https://github.com/robusta-dev/holmesgpt)**).
 
 ---
 
@@ -169,13 +171,13 @@ flowchart LR
 
 Companies often confuse Forward Deployed Engineers with Solutions Architects or ML Engineers. In practice, an FDE owns **end-to-end production code** inside the customer's real environment.
 
-| Dimension | AI Research / ML Engineer | Solutions Architect | AI Forward Deployed Engineer (FDE) |
-| :--- | :--- | :--- | :--- |
-| **Primary goal** | Train, fine-tune, and improve models | Design reference architectures & pre-sales | Ship working, integrated AI systems for a customer |
-| **Writes production code?** | Model training/serving code | Rarely (mostly POCs & diagrams) | **Yes — daily** (pipelines, APIs, UIs, evals) |
-| **Customer interaction** | Minimal / internal stakeholders | High (pre-sales & workshops) | **Very high** (embedded with customer teams) |
-| **Success metric** | Benchmark accuracy, latency | Deal closure, technical sign-off | **Production adoption, ROI, reliability** |
-| **Ambiguity tolerance** | Medium (defined datasets) | High (business requirements) | **Extreme** (messy data, shifting goals, legacy IT) |
+| Dimension                   | AI Research / ML Engineer            | Solutions Architect                        | AI Forward Deployed Engineer (FDE)                  |
+| :-------------------------- | :----------------------------------- | :----------------------------------------- | :-------------------------------------------------- |
+| **Primary goal**            | Train, fine-tune, and improve models | Design reference architectures & pre-sales | Ship working, integrated AI systems for a customer  |
+| **Writes production code?** | Model training/serving code          | Rarely (mostly POCs & diagrams)            | **Yes — daily** (pipelines, APIs, UIs, evals)       |
+| **Customer interaction**    | Minimal / internal stakeholders      | High (pre-sales & workshops)               | **Very high** (embedded with customer teams)        |
+| **Success metric**          | Benchmark accuracy, latency          | Deal closure, technical sign-off           | **Production adoption, ROI, reliability**           |
+| **Ambiguity tolerance**     | Medium (defined datasets)            | High (business requirements)               | **Extreme** (messy data, shifting goals, legacy IT) |
 
 ---
 
@@ -202,7 +204,7 @@ The six modules below break down **Course 2 (Forward Deployed AI Engineer)** int
 
 ### Module 1: Discovery, Scoping & Enterprise Architecture
 
-**Goal:** Turn a vague executive request (*"We want an AI copilot for our operations team"*) into a bounded engineering specification with measurable success criteria.
+**Goal:** Turn a vague executive request (_"We want an AI copilot for our operations team"_) into a bounded engineering specification with measurable success criteria.
 
 #### What You Will Learn
 
@@ -213,17 +215,19 @@ The six modules below break down **Course 2 (Forward Deployed AI Engineer)** int
 
 #### Approach Decision Matrix
 
-| Need | Recommended Approach | Why |
-| :--- | :--- | :--- |
-| Domain knowledge changes daily | **RAG + Hybrid Search** | Avoids stale weights; easy to update & cite sources |
-| Strict JSON schema / classification | **Structured Outputs + Few-Shot** | Fast, cheap, deterministic schema enforcement |
-| Multi-step actions across APIs | **Tool-Calling Agent (State Machine)** | Bounded control flow with human-in-the-loop checkpoints |
-| Specific tone, format, or ultra-low latency | **Fine-Tuned Small Model** | Cuts prompt tokens and reduces p95 latency after evals stabilize |
+| Need                                        | Recommended Approach                   | Why                                                              |
+| :------------------------------------------ | :------------------------------------- | :--------------------------------------------------------------- |
+| Domain knowledge changes daily              | **RAG + Hybrid Search**                | Avoids stale weights; easy to update & cite sources              |
+| Strict JSON schema / classification         | **Structured Outputs + Few-Shot**      | Fast, cheap, deterministic schema enforcement                    |
+| Multi-step actions across APIs              | **Tool-Calling Agent (State Machine)** | Bounded control flow with human-in-the-loop checkpoints          |
+| Specific tone, format, or ultra-low latency | **Fine-Tuned Small Model**             | Cuts prompt tokens and reduces p95 latency after evals stabilize |
 
 #### Module 1 Lab
+
 Write a 2-page **Technical Scoping Document** for a fictional insurance claims triage assistant: define inputs/outputs, failure modes, latency SLA (< 3s), cost-per-claim ceiling, and human-in-the-loop escalation rules.
 
 #### Top 3 Open-Source Tools (Discovery, Diagramming & Rapid Demos)
+
 1. **[Excalidraw](https://excalidraw.com/)** — Interactive architecture whiteboarding with customer engineering teams.
 2. **[Mermaid](https://mermaid.js.org/)** — Version-controlled architecture & sequence diagrams directly in Markdown/Git.
 3. **[Open WebUI](https://github.com/open-webui/open-webui)** (or **[Gradio](https://www.gradio.app/)**) — Spin up stakeholder-facing chat/workflow prototypes in minutes.
@@ -245,6 +249,7 @@ Write a 2-page **Technical Scoping Document** for a fictional insurance claims t
 #### Key Pattern: Safe Tool Execution Wrapper
 
 Every tool exposed to an LLM in an enterprise environment should enforce:
+
 - **Read vs. Write separation** (read tools auto-execute; write/delete tools require confirmation or dry-run).
 - **Schema validation** before hitting downstream APIs.
 - **Structured error returns** (return actionable error strings to the model instead of crashing the agent loop).
@@ -271,15 +276,16 @@ def execute_refund_tool(payload: dict) -> dict:
 ```
 
 #### Module 2 Lab
+
 Build a **Customer Support Triage Agent** that classifies incoming tickets, queries a mock order database via a read-only tool, drafts a response matching a strict JSON schema, and routes refunds above USD 100 to a human-approval queue.
 
 #### Top 3 Open-Source Agent-Making Frameworks & Enterprise SDKs
 
-* **Top 3 Free / Open-Source Agent Frameworks:**
+- **Top 3 Free / Open-Source Agent Frameworks:**
   1. **[LangGraph](https://github.com/langchain-ai/langgraph)** — Directed state graphs with durable checkpointing, human-in-the-loop pause/resume, and cyclic multi-agent control.
-  2. **[CrewAI](https://github.com/crewAIInc/crewAI)** — Role-based multi-agent orchestration (*Crews* + event-driven *Flows*) for rapid hierarchical task delegation.
-  3. **[PydanticAI](https://ai.pydantic.dev/)** — Type-safe, lightweight Python agent framework guaranteeing validated Pydantic outputs and durable execution (Temporal/DBOS/Prefect). *(Also notable: **[AutoGen](https://github.com/microsoft/autogen)** for conversational multi-agent messaging, transitioning into the Microsoft Agent Framework, and **[LlamaIndex (`AgentWorkflow`)](https://github.com/run-llama/llama_index)** for data-centric RAG agents.)*
-* **Enterprise & Cloud-Native Agent SDKs:**
+  2. **[CrewAI](https://github.com/crewAIInc/crewAI)** — Role-based multi-agent orchestration (_Crews_ + event-driven _Flows_) for rapid hierarchical task delegation.
+  3. **[PydanticAI](https://ai.pydantic.dev/)** — Type-safe, lightweight Python agent framework guaranteeing validated Pydantic outputs and durable execution (Temporal/DBOS/Prefect). _(Also notable: **[AutoGen](https://github.com/microsoft/autogen)** for conversational multi-agent messaging, transitioning into the Microsoft Agent Framework, and **[LlamaIndex (`AgentWorkflow`)](https://github.com/run-llama/llama_index)** for data-centric RAG agents.)_
+- **Enterprise & Cloud-Native Agent SDKs:**
   1. **[Google Agent Development Kit (ADK)](https://adk.dev/)** — Open-source, code-first framework (Python, Java, Go, TypeScript) with native multimodality, **MCP** & **A2A** support, built-in local dev UI, and trajectory evaluation.
   2. **[Microsoft Semantic Kernel](https://learn.microsoft.com/en-us/semantic-kernel/overview/)** — Open-source enterprise SDK (C#/.NET, Java, Python) for integrating plugins, planners, memory connectors, and multi-agent orchestration into corporate backends.
 
@@ -294,7 +300,7 @@ Build a **Customer Support Triage Agent** that classifies incoming tickets, quer
 1. **Document Ingestion & Parsing:** Handling multi-column PDFs, tables, scanned OCR documents, and HTML/Markdown without losing structural context.
 2. **Chunking & Metadata Strategy:** Semantic and structural chunking (preserving section headers, document IDs, timestamps, and source URLs).
 3. **Hybrid Retrieval & Reranking:** Combining dense vector search with BM25 lexical search (Reciprocal Rank Fusion) followed by a cross-encoder reranker.
-4. **Permission-Aware Retrieval (ACLs):** Filtering retrieved chunks by user roles and document permissions *at query time* so users never see data they cannot access.
+4. **Permission-Aware Retrieval (ACLs):** Filtering retrieved chunks by user roles and document permissions _at query time_ so users never see data they cannot access.
 5. **Legacy System Connectors:** Writing resilient ETL/API adapters with rate-limiting, pagination, idempotency keys, and dead-letter queues.
 
 #### Retrieval Pipeline Blueprint
@@ -312,17 +318,19 @@ flowchart TD
 ```
 
 #### Module 3 Lab
+
 Ingest a mixed corpus (50+ technical PDFs with tables + Markdown docs + a SQLite product catalog), implement hybrid search with metadata/ACL filtering (`department = "engineering"` vs. `"finance"`), and enforce inline source citations in every generated answer.
 
 #### Top 3 Open-Source Tools (Parsing & Vector Databases)
-* **Document Parsing:** **[Unstructured](https://github.com/Unstructured-IO/unstructured)** (65+ file formats), **[Docling](https://github.com/docling-project/docling)** (layout & table extraction), **[Marker](https://github.com/VikParuchuri/marker)** (fast PDF-to-Markdown).
-* **Vector Databases:** **[Qdrant](https://qdrant.tech/)** (Rust-based hybrid search & payload ACL filtering), **[pgvector](https://github.com/pgvector/pgvector)** (PostgreSQL-native vectors + relational ACLs), **[Milvus](https://milvus.io/)** (distributed billion-scale vector store). *(All-in-one self-hosted alternative: **[RAGFlow](https://github.com/infiniflow/ragflow)**.)*
+
+- **Document Parsing:** **[Unstructured](https://github.com/Unstructured-IO/unstructured)** (65+ file formats), **[Docling](https://github.com/docling-project/docling)** (layout & table extraction), **[Marker](https://github.com/VikParuchuri/marker)** (fast PDF-to-Markdown).
+- **Vector Databases:** **[Qdrant](https://qdrant.tech/)** (Rust-based hybrid search & payload ACL filtering), **[pgvector](https://github.com/pgvector/pgvector)** (PostgreSQL-native vectors + relational ACLs), **[Milvus](https://milvus.io/)** (distributed billion-scale vector store). _(All-in-one self-hosted alternative: **[RAGFlow](https://github.com/infiniflow/ragflow)**.)_
 
 ---
 
 ### Module 4: Evaluation, Guardrails & Reliability Engineering
 
-**Goal:** Replace *"looks good to me"* vibe-checking with automated, quantitative quality gates.
+**Goal:** Replace _"looks good to me"_ vibe-checking with automated, quantitative quality gates.
 
 #### What You Will Learn
 
@@ -350,11 +358,13 @@ tests:
 ```
 
 #### Module 4 Lab
+
 Create a 50-case evaluation dataset for your Module 3 RAG pipeline using **Promptfoo** or **DeepEval**. Measure baseline faithfulness and retrieval recall, change chunking/reranking, and prove the improvement quantitatively in a markdown report.
 
 #### Top 3 Open-Source Tools (Evaluation & Guardrails)
-* **Evaluation:** **[DeepEval](https://github.com/confident-ai/deepeval)** (pytest-style LLM/agent unit tests), **[RAGAS](https://github.com/explodinggradients/ragas)** (RAG triad: context precision, recall, faithfulness), **[Promptfoo](https://github.com/promptfoo/promptfoo)** (CLI-first CI/CD regression & red-teaming).
-* **Guardrails & Security:** **[Microsoft Presidio](https://github.com/microsoft/presidio)** (PII detection/redaction), **[NVIDIA NeMo Guardrails](https://github.com/NVIDIA/NeMo-Guardrails)** (programmable input/output rails), **[Garak](https://github.com/NVIDIA/garak)** (automated LLM vulnerability & prompt-injection scanner).
+
+- **Evaluation:** **[DeepEval](https://github.com/confident-ai/deepeval)** (pytest-style LLM/agent unit tests), **[RAGAS](https://github.com/explodinggradients/ragas)** (RAG triad: context precision, recall, faithfulness), **[Promptfoo](https://github.com/promptfoo/promptfoo)** (CLI-first CI/CD regression & red-teaming).
+- **Guardrails & Security:** **[Microsoft Presidio](https://github.com/microsoft/presidio)** (PII detection/redaction), **[NVIDIA NeMo Guardrails](https://github.com/NVIDIA/NeMo-Guardrails)** (programmable input/output rails), **[Garak](https://github.com/NVIDIA/garak)** (automated LLM vulnerability & prompt-injection scanner).
 
 ---
 
@@ -372,7 +382,7 @@ Create a 50-case evaluation dataset for your Module 3 RAG pipeline using **Promp
    - **Air-Gapped / On-Prem** serving open-weight models via vLLM or Ollama
 4. **Feedback Loops:** Capturing explicit user thumbs-up/down and implicit signals (edits, copy-paste, escalations) directly linked to trace IDs.
 
-> **Related reading:** For a detailed comparison of self-hosted tracing platforms, see *Open-Source LLM Observability Tools Compared* (companion draft in this series).
+> **Related reading:** For a detailed comparison of self-hosted tracing platforms, see _Open-Source LLM Observability Tools Compared_ (companion draft in this series).
 
 ```yaml
 # docker-compose.yml — Local / VPC starter (Gateway + Vector DB + Local LLM)
@@ -409,7 +419,13 @@ spec:
       containers:
         - name: vllm
           image: vllm/vllm-openai:latest
-          args: ["--model", "meta-llama/Llama-3.1-8B-Instruct", "--max-model-len", "8192"]
+          args:
+            [
+              "--model",
+              "meta-llama/Llama-3.1-8B-Instruct",
+              "--max-model-len",
+              "8192"
+            ]
           ports: [{ containerPort: 8000 }]
           resources:
             limits:
@@ -427,11 +443,13 @@ spec:
 ```
 
 #### Module 5 Lab
+
 Containerize your Module 2–4 application with Docker Compose, wire up **Langfuse** or **Arize Phoenix** for full trace inspection (prompts, retrieved chunks, token cost, latency), and configure a fallback model route when the primary provider returns a 429/5xx error.
 
 #### Top 3 Open-Source Tools (Serving & Observability)
-* **Model Serving:** **[vLLM](https://github.com/vllm-project/vllm)** (PagedAttention high-throughput serving), **[SGLang](https://github.com/sgl-project/sglang)** (fast structured/JSON & prefix-cached serving), **[Ollama](https://ollama.com/)** (`llama.cpp`-based local/air-gapped serving).
-* **Observability & Tracing:** **[Langfuse](https://langfuse.com/docs)** (traces, prompt versioning, evals, cost), **[Arize Phoenix](https://docs.arize.com/phoenix/)** (OTel/OpenInference tracing & RAG debugging), **[OpenLIT](https://github.com/openlit/openlit)** (OTel-native LLM + GPU metrics). *(Plus **[LiteLLM Proxy](https://github.com/BerriAI/litellm)** for multi-provider routing.)*
+
+- **Model Serving:** **[vLLM](https://github.com/vllm-project/vllm)** (PagedAttention high-throughput serving), **[SGLang](https://github.com/sgl-project/sglang)** (fast structured/JSON & prefix-cached serving), **[Ollama](https://ollama.com/)** (`llama.cpp`-based local/air-gapped serving).
+- **Observability & Tracing:** **[Langfuse](https://langfuse.com/docs)** (traces, prompt versioning, evals, cost), **[Arize Phoenix](https://docs.arize.com/phoenix/)** (OTel/OpenInference tracing & RAG debugging), **[OpenLIT](https://github.com/openlit/openlit)** (OTel-native LLM + GPU metrics). _(Plus **[LiteLLM Proxy](https://github.com/BerriAI/litellm)** for multi-provider routing.)_
 
 ---
 
@@ -446,9 +464,11 @@ Containerize your Module 2–4 application with Docker Compose, wire up **Langfu
 3. **Productization:** Identifying when a custom customer script should be abstracted into a reusable connector, eval template, or platform feature.
 
 #### Module 6 Lab
+
 Write a **Production Handoff Package** for your capstone system: architecture diagram, incident runbook, eval regression checklist, and a 1-page proposal extracting two reusable platform components from the engagement.
 
 #### Top 3 Open-Source Tools (Infra Handoff & Monitoring)
+
 1. **[Terraform](https://www.terraform.io/)** / **[OpenTofu](https://opentofu.org/)** — Reproducible VPC, Kubernetes, and secret provisioning for customer environments.
 2. **[Kubernetes](https://kubernetes.io/)** (**[k3s](https://k3s.io/)** / **[Helm](https://helm.sh/)**) — Portable container orchestration across cloud VPCs and on-prem clusters.
 3. **[Prometheus](https://prometheus.io/)** + **[Grafana](https://grafana.com/)** — Production SLA alerting, latency/error dashboards, and infrastructure health monitoring.
@@ -477,12 +497,12 @@ To prove FDE readiness, build **at least two** end-to-end systems from scratch a
 
 FDE interviews test **speed, judgment, and communication** as much as coding:
 
-| Interview Round | What They Test | How to Prepare |
-| :--- | :--- | :--- |
-| **System Design (AI)** | Scoping ambiguity, RAG vs. fine-tuning, latency/cost math, evals | Practice whiteboarding the 6-stage FDE lifecycle in 35 minutes |
-| **Live Build / Debugging** | Shipping a working API/agent quickly under shifting requirements | Build 2–3 FastAPI + LLM + eval projects from scratch under a 90-min timer |
-| **Customer Simulation** | Handling pushback, unclear goals, security objections, non-technical execs | Practice translating technical trade-offs into business risk and ROI |
-| **Code & Architecture Review** | Clean abstractions, error handling, observability | Publish your capstones on GitHub with READMEs, diagrams, and eval reports |
+| Interview Round                | What They Test                                                             | How to Prepare                                                            |
+| :----------------------------- | :------------------------------------------------------------------------- | :------------------------------------------------------------------------ |
+| **System Design (AI)**         | Scoping ambiguity, RAG vs. fine-tuning, latency/cost math, evals           | Practice whiteboarding the 6-stage FDE lifecycle in 35 minutes            |
+| **Live Build / Debugging**     | Shipping a working API/agent quickly under shifting requirements           | Build 2–3 FastAPI + LLM + eval projects from scratch under a 90-min timer |
+| **Customer Simulation**        | Handling pushback, unclear goals, security objections, non-technical execs | Practice translating technical trade-offs into business risk and ROI      |
+| **Code & Architecture Review** | Clean abstractions, error handling, observability                          | Publish your capstones on GitHub with READMEs, diagrams, and eval reports |
 
 ---
 
@@ -511,6 +531,7 @@ Evaluation rigor and operational realism. Anyone can build a chatbot demo in a w
 ## References
 
 ### Core Standards, Prototyping & Agent Frameworks
+
 - [OpenTelemetry GenAI Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
 - [Model Context Protocol (MCP) Documentation](https://modelcontextprotocol.io/)
 - [Pydantic Documentation](https://docs.pydantic.dev/)
@@ -527,6 +548,7 @@ Evaluation rigor and operational realism. Anyone can build a chatbot demo in a w
 - [Gradio](https://www.gradio.app/)
 
 ### Serving, Gateways & Infrastructure
+
 - [vLLM](https://github.com/vllm-project/vllm)
 - [SGLang](https://github.com/sgl-project/sglang)
 - [Ollama](https://ollama.com/)
@@ -540,6 +562,7 @@ Evaluation rigor and operational realism. Anyone can build a chatbot demo in a w
 - [Grafana](https://grafana.com/)
 
 ### RAG, Parsing & Vector Databases
+
 - [Unstructured](https://github.com/Unstructured-IO/unstructured)
 - [Docling](https://github.com/docling-project/docling)
 - [Marker](https://github.com/VikParuchuri/marker)
@@ -549,6 +572,7 @@ Evaluation rigor and operational realism. Anyone can build a chatbot demo in a w
 - [RAGFlow](https://github.com/infiniflow/ragflow)
 
 ### Evaluation, Security & Observability
+
 - [Langfuse Documentation](https://langfuse.com/docs)
 - [Arize Phoenix Documentation](https://docs.arize.com/phoenix/)
 - [OpenLIT](https://github.com/openlit/openlit)
@@ -560,8 +584,9 @@ Evaluation rigor and operational realism. Anyone can build a chatbot demo in a w
 - [Garak LLM Vulnerability Scanner](https://github.com/NVIDIA/garak)
 
 ### Related Posts
-- *Open-Source LLM Observability Tools Compared* (companion draft in `_drafts/open-source-llm-observability-tools-compared.md` — replace with `post_url` once published)
+
+- _Open-Source LLM Observability Tools Compared_ (companion draft in `_drafts/open-source-llm-observability-tools-compared.md` — replace with `post_url` once published)
 
 ---
 
-*Last verified: November 2026. The AI engineering stack evolves rapidly — focus on durable principles (scoping, clean interfaces, automated evals, and observability) over any single framework.*
+_Last verified: November 2026. The AI engineering stack evolves rapidly — focus on durable principles (scoping, clean interfaces, automated evals, and observability) over any single framework._
