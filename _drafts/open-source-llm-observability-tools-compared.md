@@ -11,9 +11,9 @@ image:
   alt: Open Source LLM Observability Tools Compared
 ---
 
-Which open-source tool should you use to trace, monitor, evaluate, and debug your LLM and AI agent applications in 2026? This article compares self-hostable LLM observability platforms (Arize Phoenix, Langfuse, OpenLIT, Helicone, Lunary), instrumentation standards (OpenInference, OpenLLMetry, OTel GenAI), and evaluation frameworks (DeepEval, RAGAS, Promptfoo) — covering architecture, tracing capabilities, cost tracking, prompt management, and evaluation workflows.
+Use **Langfuse** for full self-hosted LLM observability and prompt management, **Arize Phoenix** for evaluation-heavy OpenTelemetry workflows, **OpenLIT** for zero-code OTel tracing with GPU monitoring, and **Helicone** if you want an AI gateway first. This guide compares self-hostable LLM observability platforms, instrumentation standards (OpenInference, OpenLLMetry, OTel GenAI), and evaluation frameworks (DeepEval, RAGAS, Promptfoo) across architecture, tracing, cost tracking, and self-hosting.
 
-> Traditional observability (Prometheus, Jaeger, Loki) tells you that your API is slow. LLM observability tells you *why* — which prompt template produced a hallucination, which retrieval step returned irrelevant context, and how much that 4000-token completion cost.
+> Traditional observability (Prometheus, Jaeger, Loki) tells you that your API is slow. LLM observability tells you *why*: which prompt template produced a hallucination, which retrieval step returned irrelevant context, and how much that 4000-token completion cost.
 
 ### TL;DR — Quick Recommendations
 
@@ -64,7 +64,7 @@ Traditional observability tracks request latency, error rates, and resource usag
 | **Key metrics** | Latency, error rate, throughput | Token count, cost, hallucination rate, relevance score |
 | **Debugging** | Stack traces, logs | Prompt/completion pairs, retrieval context, chain-of-thought |
 | **Evaluation** | Unit tests, integration tests | LLM-as-judge, human feedback, RAG metrics (faithfulness, relevance) |
-| **Cost** | Compute + storage | Per-token pricing across providers ($0.01–$60/M tokens) |
+| **Cost** | Compute + storage | Per-token pricing across providers (USD 0.01–60/M tokens) |
 
 ---
 
@@ -81,17 +81,17 @@ Traditional observability tracks request latency, error rates, and resource usag
 
 ## Section 1: LLM Observability Platforms
 
-These are self-hostable platforms that provide tracing, analytics, and debugging for LLM applications.
+These are self-hostable platforms that provide tracing, analytics, and debugging for LLM applications *(GitHub star counts below are approximate snapshots as of late 2026)*.
 
 ### The Candidates
 
 | Platform | GitHub | License | Since | Stars | What it does |
 | :--- | :--- | :--- | :--- | ---: | :--- |
-| **[Arize Phoenix](https://phoenix.arize.com/)** | [Arize-ai/phoenix](https://github.com/Arize-ai/phoenix) | Elastic License 2.0 (self-host free) | 2023 | ~8k | AI observability platform — tracing, evaluation, datasets, prompt experiments |
-| **[Langfuse](https://langfuse.com/)** | [langfuse/langfuse](https://github.com/langfuse/langfuse) | MIT (core) / EE features | 2023 | ~8k | LLM engineering platform — tracing, prompt management, evaluation, cost tracking, datasets |
-| **[OpenLIT](https://openlit.io/)** | [openlit/openlit](https://github.com/openlit/openlit) | Apache 2.0 | 2024 | ~2.5k | OTel-native AI observability — auto-instrumentation for 50+ LLM providers, GPU monitoring, guardrails, vault |
-| **[Helicone](https://helicone.ai/)** | [Helicone/helicone](https://github.com/Helicone/helicone) | Apache 2.0 | 2023 | ~3k | AI gateway + observability — proxy-based logging, cost analytics, caching, rate limiting, routing |
-| **[Lunary](https://lunary.ai/)** | [lunary-ai/lunary](https://github.com/lunary-ai/lunary) | Apache 2.0 | 2023 | ~1.3k | LLM observability + prompt management — tracing, analytics, evaluations, user tracking |
+| **[Arize Phoenix](https://phoenix.arize.com/)** | [Arize-ai/phoenix](https://github.com/Arize-ai/phoenix) | Elastic License 2.0 (self-host free) | 2023 | ~8k | AI observability platform: tracing, evaluation, datasets, prompt experiments |
+| **[Langfuse](https://langfuse.com/)** | [langfuse/langfuse](https://github.com/langfuse/langfuse) | MIT (core) / EE features | 2023 | ~8k | LLM engineering platform: tracing, prompt management, evaluation, cost tracking, datasets |
+| **[OpenLIT](https://openlit.io/)** | [openlit/openlit](https://github.com/openlit/openlit) | Apache 2.0 | 2024 | ~2.5k | OTel-native AI observability: auto-instrumentation for 50+ LLM providers, GPU monitoring, guardrails, vault |
+| **[Helicone](https://helicone.ai/)** | [Helicone/helicone](https://github.com/Helicone/helicone) | Apache 2.0 | 2023 | ~3k | AI gateway + observability: proxy-based logging, cost analytics, caching, rate limiting, routing |
+| **[Lunary](https://lunary.ai/)** | [lunary-ai/lunary](https://github.com/lunary-ai/lunary) | Apache 2.0 | 2023 | ~1.3k | LLM observability + prompt management: tracing, analytics, evaluations, user tracking |
 
 ### Feature Comparison
 
@@ -147,14 +147,14 @@ These are self-hostable platforms that provide tracing, analytics, and debugging
 | **Phoenix** | Elastic License 2.0 (not OSI-approved); evaluation features are its strength, tracing UI less mature than Langfuse |
 | **Langfuse** | MIT core but some features EE-gated; ClickHouse dependency adds self-host complexity; not OTel-native at the core |
 | **OpenLIT** | Younger project; evaluation features less mature than Phoenix/Langfuse; smaller community |
-| **Helicone** | Proxy-based architecture adds latency; primarily a gateway that also does observability, not an observability platform that also routes |
+| **Helicone** | Proxy-based architecture adds network latency; primarily an AI gateway with logging rather than a full prompt/eval platform |
 | **Lunary** | Smaller community (~1.3k stars); fewer integrations than Langfuse/Phoenix; evaluation features basic |
 
 ---
 
 ## Section 2: LLM Instrumentation Libraries & Standards
 
-These don't store data — they instrument your LLM calls and emit telemetry to any compatible backend.
+These libraries do not store data; they instrument your LLM calls and emit telemetry to any compatible backend.
 
 | Library | GitHub | License | Stars | Approach | Compatible backends |
 | :--- | :--- | :--- | ---: | :--- | :--- |
@@ -163,6 +163,14 @@ These don't store data — they instrument your LLM calls and emit telemetry to 
 | **[OpenTelemetry GenAI SIG](https://github.com/open-telemetry/community/tree/main/projects/gen-ai)** | (OTel community) | Apache 2.0 | — | Official OTel semantic conventions for generative AI | Any OTel backend (emerging standard) |
 | **[OpenLIT SDK](https://github.com/openlit/openlit)** | [openlit/openlit](https://github.com/openlit/openlit) | Apache 2.0 | ~2.5k | One-line auto-instrumentation (`openlit.init()`) for 50+ providers | OpenLIT platform, any OTel backend |
 | **[LiteLLM](https://github.com/BerriAI/litellm)** | [BerriAI/litellm](https://github.com/BerriAI/litellm) | MIT | ~18k | Unified API for 100+ LLMs with built-in logging callbacks | Langfuse, Helicone, Phoenix, custom |
+
+```python
+# Minimal OTel-native auto-instrumentation with OpenLIT
+import openlit
+
+openlit.init(otlp_endpoint="http://localhost:4318")
+# Subsequent OpenAI, Anthropic, or LangChain calls emit GenAI OTel spans automatically
+```
 
 > **Standards convergence:** OpenInference (Arize), OpenLLMetry (Traceloop), and the OTel GenAI SIG are converging toward a unified standard. OpenTelemetry's GenAI semantic conventions are expected to absorb the best of both. For new projects, prefer OTel-native instrumentation.
 
@@ -233,7 +241,7 @@ graph TB
 ## FAQ
 
 **What is LLM observability?**
-LLM observability is the practice of tracing, monitoring, and evaluating LLM/AI agent behavior in production — tracking prompts, completions, token usage, cost, latency, and output quality. It answers "why did my AI produce this response?" the same way traditional tracing answers "why was this request slow?"
+LLM observability is the practice of tracing, monitoring, and evaluating LLM and AI agent behavior in production: capturing prompts, completions, retrieved context, token usage, cost, latency, and output quality scores.
 
 **Do I need a separate tool or can I use Jaeger/Grafana?**
 You can send LLM spans to Jaeger/Tempo via OpenTelemetry, but you'll lose LLM-specific features (prompt/completion rendering, token cost tracking, evaluation scoring, prompt versioning). Dedicated LLM observability tools understand AI-specific data structures. The recommended approach is both: LLM tool for AI-specific debugging + infrastructure observability for system health.
@@ -242,13 +250,13 @@ You can send LLM spans to Jaeger/Tempo via OpenTelemetry, but you'll lose LLM-sp
 **Langfuse** if you need the best prompt management, team collaboration (annotations, user feedback), and the largest integration ecosystem (LangChain, LlamaIndex, OpenAI SDK, 20+ frameworks). **Phoenix** if you prioritize evaluation/experimentation workflows, want tighter OTel integration via OpenInference, or prefer Python-first tooling.
 
 **What is OpenInference vs OpenLLMetry?**
-Both are OTel-based instrumentation specs for LLM tracing. **OpenInference** (Arize) defines semantic conventions — attribute names for LLM spans. **OpenLLMetry** (Traceloop) provides auto-instrumentation packages that emit OTel spans for specific LLM providers. They're complementary and converging toward OTel's official GenAI semantic conventions.
+Both are OTel-based instrumentation specs for LLM tracing. **OpenInference** (Arize) defines semantic conventions (attribute names for LLM spans). **OpenLLMetry** (Traceloop) provides auto-instrumentation packages that emit OTel spans for specific LLM providers. They're complementary and converging toward OTel's official GenAI semantic conventions.
 
 **Can I self-host all of these?**
-Yes — all platforms listed in Section 1 are self-hostable via Docker Compose. Langfuse requires the most external dependencies (PostgreSQL + ClickHouse + Redis). Phoenix and Lunary are simplest (PostgreSQL only, or SQLite for dev).
+Yes: all platforms listed in Section 1 are self-hostable via Docker Compose. Langfuse requires the most external dependencies (PostgreSQL + ClickHouse + Redis). Phoenix and Lunary are simplest (PostgreSQL only, or SQLite for dev).
 
 **How much does LLM observability add to latency?**
-Instrumentation overhead is negligible (<1ms per call). Proxy-based tools like Helicone add 10-50ms network hop. Async logging (Langfuse, Phoenix) adds zero latency to your application's hot path — traces are sent in background batches.
+Instrumentation overhead is negligible (<1ms per call). Proxy-based tools like Helicone add a 10–50ms network hop. Async logging (Langfuse, Phoenix) adds zero latency to your application's hot path because traces are sent in background batches.
 
 ---
 

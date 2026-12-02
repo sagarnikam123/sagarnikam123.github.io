@@ -11,9 +11,9 @@ image:
   alt: AI Engineer, Forward Deployed Engineer (FDE), and LLMOps Courses Curriculum Guide
 ---
 
-How do you bridge the gap between a working [LLM](https://en.wikipedia.org/wiki/Large_language_model) demo and a reliable, production AI system? Today's AI job market has split into specialized engineering tracks—led by **AI / GenAI Application Engineers**, **Forward Deployed AI Engineers (FDEs)**, and **[MLOps](https://en.wikipedia.org/wiki/MLOps) / LLMOps Engineers**. This guide classifies all major AI roles in the market, lays out complete **course blueprints** (outline, timeline, components, processes, and open-source software) for the top 3 tracks, and provides a **6-module deep-dive curriculum** with code snippets, labs, and capstones for the FDE track.
+Production AI hiring has split into three high-demand engineering tracks: **AI / GenAI Application Engineers**, **Forward Deployed AI Engineers (FDEs)**, and **[MLOps](https://en.wikipedia.org/wiki/MLOps) / LLMOps Engineers**. This guide maps 13 AI market roles, lays out complete **course blueprints** (timeline, components, terminology, and open-source stack) for the top 3 tracks, and provides a **6-module FDE curriculum** with code templates, labs, and capstones.
 
-> A traditional ML engineer optimizes a model on a clean benchmark. An AI Forward Deployed Engineer embeds with a customer, untangles three legacy [SQL](https://en.wikipedia.org/wiki/SQL) databases and a folder of scanned PDFs, ships a reliable agentic workflow in two weeks, and proves [ROI](https://en.wikipedia.org/wiki/Return_on_investment) with automated evaluations.
+> A traditional ML engineer optimizes a model on a clean benchmark. An AI Forward Deployed Engineer embeds with a customer, untangles three legacy [SQL](https://en.wikipedia.org/wiki/SQL) databases and a folder of scanned PDFs, ships a reliable agentic workflow in two weeks, and proves [ROI](https://en.wikipedia.org/wiki/Return_on_investment) with automated evaluations. (See [LLM](https://en.wikipedia.org/wiki/Large_language_model) basics if you are new to foundation models.)
 
 ### TL;DR — Course Curriculum at a Glance
 
@@ -183,7 +183,7 @@ Companies often confuse Forward Deployed Engineers with Solutions Architects or 
 
 ## The FDE Engagement Lifecycle
 
-Every FDE engagement follows a repeatable loop. Instead of spending months building in isolation, you compress discovery, prototyping, and evaluation into tight iterations.
+Every FDE engagement runs in tight loops that tie discovery, prototyping, and evaluation directly to customer data.
 
 ```mermaid
 flowchart LR
@@ -236,7 +236,7 @@ Write a 2-page **Technical Scoping Document** for a fictional insurance claims t
 
 ### Module 2: Production LLM Engineering & Agentic Workflows
 
-**Goal:** Build deterministic, debuggable LLM workflows and agents rather than fragile prompt chains.
+**Goal:** Build deterministic, debuggable LLM workflows and agents with explicit state and schema validation.
 
 #### What You Will Learn
 
@@ -293,7 +293,7 @@ Build a **Customer Support Triage Agent** that classifies incoming tickets, quer
 
 ### Module 3: Enterprise RAG, Data Pipelines & Legacy Integration
 
-**Goal:** Connect AI systems to real enterprise data — messy PDFs, spreadsheets, legacy ERPs, and permissioned internal wikis.
+**Goal:** Connect AI systems to real enterprise data: messy PDFs, spreadsheets, legacy ERPs, and permissioned internal wikis. Most enterprise RAG prototypes stall in week two when a multi-column PDF table breaks naive chunking or an employee sees restricted HR chunks—both issues this module solves upfront.
 
 #### What You Will Learn
 
@@ -585,8 +585,10 @@ Evaluation rigor and operational realism. Anyone can build a chatbot demo in a w
 
 ### Related Posts
 
+- [Open-Source Observability Platforms Compared]({% post_url open-source-observability-platform-comparison %})
+- [Distributed Tracing Tools Compared]({% post_url open-source-distributed-tracing-tools-compared %})
 - _Open-Source LLM Observability Tools Compared_ (companion draft in `_drafts/open-source-llm-observability-tools-compared.md` — replace with `post_url` once published)
 
 ---
 
-_Last verified: November 2026. The AI engineering stack evolves rapidly — focus on durable principles (scoping, clean interfaces, automated evals, and observability) over any single framework._
+_Last verified: December 2026. Focus on durable engineering principles (scoping, clean interfaces, automated evals, and observability) over any single framework._
