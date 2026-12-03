@@ -1,6 +1,6 @@
 ---
-title: "Benchmarking Open-Source Observability: Identical Workloads, Real Numbers"
-description: "Benchmark results for 13 open-source observability tools tested on identical hardware. In-depth data on ingestion rates, storage, and query latency."
+title: "Benchmarking Open-Source Observability: 15-Test Methodology & Reproducible Blueprint"
+description: "Reproducible benchmark methodology for 13 open-source observability tools on identical hardware: 15 tests for ingestion, storage, query latency, and correlation."
 author: sagarnikam123
 date: 2026-09-02 12:00:00 +0530
 categories: [Observability, Benchmarks]
@@ -18,7 +18,7 @@ How do open-source observability platforms actually perform under identical cond
 
 **The rule:** Same hardware, same OTel Collector, same telemetry dataset, same retention config. No marketing. No trust. Just numbers.
 
-### TL;DR — What We Measure
+## TL;DR — What We Measure
 
 | Benchmark category | What it answers | Benchmarks |
 | :--- | :--- | :--- |
@@ -43,21 +43,21 @@ How do open-source observability platforms actually perform under identical cond
   - [Measurement Stack](#measurement-stack)
 - [Benchmark Phases](#benchmark-phases)
 - [The 15 Benchmarks](#the-15-benchmarks)
-  - [Benchmark 1 — Idle Footprint](#benchmark-1--idle-footprint)
-  - [Benchmark 2 — Log Ingestion Throughput](#benchmark-2--log-ingestion-throughput)
-  - [Benchmark 3 — Trace Ingestion](#benchmark-3--trace-ingestion)
-  - [Benchmark 4 — Metrics Cardinality](#benchmark-4--metrics-cardinality)
-  - [Benchmark 5 — Storage Efficiency](#benchmark-5--storage-efficiency)
-  - [Benchmark 6 — Log Query Latency](#benchmark-6--log-query-latency)
-  - [Benchmark 7 — Metrics Queries](#benchmark-7--metrics-queries)
-  - [Benchmark 8 — Trace Queries](#benchmark-8--trace-queries)
-  - [Benchmark 9 — Signal Correlation (Qualitative)](#benchmark-9--signal-correlation-qualitative)
-  - [Benchmark 10 — Failure / Backpressure](#benchmark-10--failure--backpressure)
-  - [Benchmark 11 — Retention / Deletion](#benchmark-11--retention--deletion)
-  - [Benchmark 12 — TTFT (Time To First Telemetry)](#benchmark-12--ttft-time-to-first-telemetry)
-  - [Benchmark 13 — Upgrade Challenge](#benchmark-13--upgrade-challenge)
-  - [Benchmark 14 — Restart / Recovery](#benchmark-14--restart--recovery)
-  - [Benchmark 15 — Noisy-Neighbor Query](#benchmark-15--noisy-neighbor-query)
+  - [Benchmark 1, Idle Footprint](#benchmark-1--idle-footprint)
+  - [Benchmark 2, Log Ingestion Throughput](#benchmark-2--log-ingestion-throughput)
+  - [Benchmark 3, Trace Ingestion](#benchmark-3--trace-ingestion)
+  - [Benchmark 4, Metrics Cardinality](#benchmark-4--metrics-cardinality)
+  - [Benchmark 5, Storage Efficiency](#benchmark-5--storage-efficiency)
+  - [Benchmark 6, Log Query Latency](#benchmark-6--log-query-latency)
+  - [Benchmark 7, Metrics Queries](#benchmark-7--metrics-queries)
+  - [Benchmark 8, Trace Queries](#benchmark-8--trace-queries)
+  - [Benchmark 9, Signal Correlation (Qualitative)](#benchmark-9--signal-correlation-qualitative)
+  - [Benchmark 10, Failure / Backpressure](#benchmark-10--failure--backpressure)
+  - [Benchmark 11, Retention / Deletion](#benchmark-11--retention--deletion)
+  - [Benchmark 12, TTFT (Time To First Telemetry)](#benchmark-12--ttft-time-to-first-telemetry)
+  - [Benchmark 13, Upgrade Challenge](#benchmark-13--upgrade-challenge)
+  - [Benchmark 14, Restart / Recovery](#benchmark-14--restart--recovery)
+  - [Benchmark 15, Noisy-Neighbor Query](#benchmark-15--noisy-neighbor-query)
 - [What These Benchmarks Don't Cover](#what-these-benchmarks-dont-cover)
 - [Results](#results)
   - [Hero Table](#hero-table)
@@ -75,7 +75,7 @@ How do open-source observability platforms actually perform under identical cond
 
 ### Infrastructure
 
-**Phase 1 — Single-node (primary comparison):**
+**Phase 1, Single-node (primary comparison):**
 
 ```text
 CPU:        8 vCPU (dedicated, not burstable)
@@ -88,7 +88,7 @@ Kernel:     6.8.x
 Network:    10 Gbps between all machines (same availability zone)
 ```
 
-**Phase 2 — Scale test:**
+**Phase 2, Scale test:**
 
 ```text
 CPU:        16 vCPU
@@ -103,10 +103,10 @@ Disk:       1 TB NVMe
 
 ### Isolation Rules
 
-1. **Never run platforms simultaneously** — CPU cache/IO contention invalidates results
-2. **Clean VM per run** — clone base image → deploy → benchmark → destroy
-3. **Generator on separate machine** — prevent workload CPU from being attributed to platform
-4. **Independent measurement** — never use the product being benchmarked to measure itself
+1. **Never run platforms simultaneously**, CPU cache/IO contention invalidates results
+2. **Clean VM per run**, clone base image → deploy → benchmark → destroy
+3. **Generator on separate machine**, prevent workload CPU from being attributed to platform
+4. **Independent measurement**, never use the product being benchmarked to measure itself
 
 ```mermaid
 graph LR
@@ -147,7 +147,7 @@ terraform destroy                         # Clean slate for next
 
 ### Open-Source Benchmark Tools & Frameworks
 
-Rather than reinventing synthetic load from scratch, our benchmarking harness builds upon established open-source tools, load generators, and sizing specifications:
+Rather than reinventing synthetic load from scratch, our benchmarking suite builds upon established open-source tools, load generators, and sizing specifications:
 
 | Category | Open-Source Tool / Library | Primary Role & Strength |
 | :--- | :--- | :--- |
@@ -172,11 +172,11 @@ Rather than reinventing synthetic load from scratch, our benchmarking harness bu
 - **[Elasticsearch / OpenSearch Sizing Principles](https://www.elastic.co/guide/en/elasticsearch/reference/current/tune-for-indexing-speed.html):** Recommended segment merge policies, refresh intervals, and bulk sizing for log ingestion.
 - **[ClickHouse Observability Schemas Guide](https://clickhouse.com/blog/storing-log-data-in-clickhouse-fluent-bit-vector):** Optimal codecs (`ZSTD`, `DoubleDelta`), sorting keys, and partitioning schemes for telemetry tables.
 
-> **Why not ClickBench?** [ClickBench](https://benchmark.clickhouse.com/) measures analytical DBMS query performance on structured tabular data. Our benchmark tests end-to-end observability workflows — OTLP ingestion, cross-signal correlation, and real-world query patterns — which ClickBench does not cover.
+> **Why not ClickBench?** [ClickBench](https://benchmark.clickhouse.com/) measures analytical DBMS query performance on structured tabular data. Our benchmark tests end-to-end observability workflows, OTLP ingestion, cross-signal correlation, and real-world query patterns, which ClickBench does not cover.
 
 ### Telemetry Generator
 
-**Primary workload:** [OpenTelemetry Astronomy Shop (Demo)](https://github.com/open-telemetry/opentelemetry-demo) — produces realistic logs, metrics, and traces across multiple microservices.
+**Primary workload:** OpenTelemetry Astronomy Shop (Demo), produces realistic logs, metrics, and traces across multiple microservices.
 
 **Supplementary generators:**
 
@@ -184,7 +184,7 @@ Rather than reinventing synthetic load from scratch, our benchmarking harness bu
 - Custom metrics generator using `tsbs` and `telemetrygen` (configurable cardinality, histogram support)
 - Custom trace generator using `xk6-distributed-tracing` and `telemetrygen` (configurable depth, service count, error rate)
 
-All generators use standard OTLP export — no vendor-specific integrations.
+All generators use standard OTLP export, no vendor-specific integrations.
 
 ### Measurement Stack
 
@@ -259,7 +259,7 @@ Full configuration available in the [benchmark repository](https://github.com/sa
 ### Statistical Methodology
 
 - **Ingestion benchmarks:** Measured over 25 minutes (after 5-minute warm-up) per rate tier. Reported as mean sustained rate with standard deviation.
-- **Query benchmarks:** Each query executed 20 times; first 2 discarded (cold cache warm-up). Results reported as p50, p95, p99 from the remaining 18 iterations. With 18 samples, p95 confidence intervals are wide — we note when differences between platforms are within measurement noise.
+- **Query benchmarks:** Each query executed 20 times; first 2 discarded (cold cache warm-up). Results reported as p50, p95, p99 from the remaining 18 iterations. With 18 samples, p95 confidence intervals are wide, we note when differences between platforms are within measurement noise.
 - **Resource metrics:** Sampled at 10-second intervals via cAdvisor/node_exporter. Reported as mean and peak during the measurement window.
 
 > **Limitation:** 18 query samples per data point provides directional signal, not statistical proof. Where platforms are within 20% of each other, we call it "comparable" rather than declaring a winner.
@@ -270,7 +270,7 @@ Full configuration available in the [benchmark repository](https://github.com/sa
 
 Not all 13 platforms are benchmarked simultaneously. We run in two phases to keep the project manageable while covering the clearest architectural comparisons first.
 
-**Phase 1 (primary — Docker Compose on bare VM):**
+**Phase 1 (primary, Docker Compose on bare VM):**
 
 | Platform | Why included |
 | :--- | :--- |
@@ -282,13 +282,13 @@ Not all 13 platforms are benchmarked simultaneously. We run in two phases to kee
 | Uptrace | Lightweight OTel / ClickHouse APM |
 | Parseable | Object-storage-first, Rust / Parquet data lake |
 
-**Phase 2 (extended — includes K8s where required):**
+**Phase 2 (extended, includes K8s where required):**
 
 | Platform | Why separate |
 | :--- | :--- |
 | Coroot | eBPF node agent requires Linux kernel 4.16+ (basic) / 5.8+ (TLS tracing) and benefits from K8s; ingestion model differs |
 | OneUptime | Broader reliability platform evaluation (incidents, on-call, status pages) |
-| Highlight.io | Developer-first / frontend-focused; different signal emphasis |
+| Highlight.io | Developer-first / frontend-focused; acquired by LaunchDarkly (Apr 2025) with standalone cloud sunset Feb 2026 (legacy OSS repo only) |
 | Elastic Observability | Search-centric architecture; JVM tuning differs |
 | Apache SkyWalking | APM-first; JVM-based OAP server |
 | OpenSearch Observability | Search-centric; Data Prepper pipeline adds setup complexity |
@@ -466,7 +466,7 @@ Not all 13 platforms are benchmarked simultaneously. We run in two phases to kee
 
 **Key question:** How gracefully does each platform degrade under cardinality explosion? Hard crash vs slow degradation vs explicit rejection.
 
-> **Expected:** Most platforms will fail or severely degrade at the Pathological tier (5M+ series on 8 vCPU / 32 GB). The test measures *how* they fail — OOM kill, graceful rejection with backpressure, silent data loss, or gradual slowdown.
+> **Expected:** Most platforms will fail or severely degrade at the Pathological tier (5M+ series on 8 vCPU / 32 GB). The test measures *how* they fail, OOM kill, graceful rejection with backpressure, silent data loss, or gradual slowdown.
 
 ---
 
@@ -525,7 +525,7 @@ compression_factor = raw_input_bytes / stored_bytes_after_compaction
 | Q5 | `user_id=<specific-uuid>`, last 7 days | High-cardinality lookup |
 | Q6 | Rare token (1 in 10M logs), full retention | Needle in haystack |
 
-**Report p50, p95, p99 latency** — run each query 20 times, discard first 2 (cold cache).
+**Report p50, p95, p99 latency**, run each query 20 times, discard first 2 (cold cache).
 
 **Result table:**
 
@@ -584,7 +584,7 @@ compression_factor = raw_input_bytes / stored_bytes_after_compaction
 
 **The most valuable benchmark in this article.**
 
-**Setup:** Inject a known failure — 3-second PostgreSQL query in payment-service causing:
+**Setup:** Inject a known failure, 3-second PostgreSQL query in payment-service causing:
 
 ```text
 Frontend → checkout-service → payment-service → PostgreSQL (3s delay)
@@ -767,13 +767,13 @@ Last 30 days, count logs group by service, http.route, status
 
 These benchmarks are designed for single-node, short-duration evaluation. They do not measure:
 
-- **Multi-tenant isolation** — all tests run a single tenant; noisy-neighbor between tenants is untested
-- **Long-term stability** — 30-minute ingestion windows don't expose memory leaks or compaction debt that appears after weeks
-- **Production traffic patterns** — real workloads have bursty, diurnal patterns; our generators produce steady-state load
-- **Geo-distributed deployments** — all tests run in a single region/machine
-- **Mixed-version upgrades** — we test N-1 → N only, not rolling upgrades across a cluster
-- **Security/auth overhead** — SSO, RBAC, and TLS are disabled to isolate performance from auth latency
-- **Cost modeling** — we measure resource usage but don't convert to cloud pricing (too variable across providers)
+- **Multi-tenant isolation**, all tests run a single tenant; noisy-neighbor between tenants is untested
+- **Long-term stability**, 30-minute ingestion windows don't expose memory leaks or compaction debt that appears after weeks
+- **Production traffic patterns**, real workloads have bursty, diurnal patterns; our generators produce steady-state load
+- **Geo-distributed deployments**, all tests run in a single region/machine
+- **Mixed-version upgrades**, we test N-1 → N only, not rolling upgrades across a cluster
+- **Security/auth overhead**, SSO, RBAC, and TLS are disabled to isolate performance from auth latency
+- **Cost modeling**, we measure resource usage but don't convert to cloud pricing (too variable across providers)
 
 > If any of these gaps are critical to your decision, extend the benchmark suite or run a focused POC in your actual environment.
 
@@ -787,7 +787,7 @@ These benchmarks are designed for single-node, short-duration evaluation. They d
 >
 > - **Correlation** = Benchmark 9 average score (1-5 scale across scenarios A/B/C)
 > - **Ops Score** = weighted average of Benchmarks 10–15 (failure recovery, retention, TTFT, upgrade, restart, noisy-neighbor) normalized to 1-10
-> - **OSS Score** = criteria #1–2 (free completeness + license friendliness from our [platforms comparison]({% post_url 2026-09-07-open-source-observability-platform-comparison %})) normalized to 1-10
+> - **OSS Score** = criteria #1–2 (free completeness + license friendliness from our platforms comparison) normalized to 1-10
 > - **Total** = weighted sum across all 25 criteria from the Scoring table below
 
 <!-- TODO: Fill after all benchmarks complete -->
@@ -850,7 +850,7 @@ These benchmarks are designed for single-node, short-duration evaluation. They d
 
 ## Scoring (25 Criteria)
 
-Weighted scores from our [25-criteria evaluation framework]({% post_url 2026-09-07-open-source-observability-platform-comparison %}#the-25-scored-criteria), populated with both documentation-based and benchmark-based evidence.
+Weighted scores from our **25-criteria evaluation framework** (in the *Open-Source Observability Platforms Compared* guide), populated with both documentation-based and benchmark-based evidence.
 
 <!-- TODO: Fill with weighted scores after benchmarks -->
 
@@ -900,7 +900,7 @@ Weighted scores from our [25-criteria evaluation framework]({% post_url 2026-09-
 ## FAQ
 
 **How do you prevent one platform from getting an unfair advantage?**
-Every platform runs on a freshly cloned VM image — never simultaneously. The OTel Collector config, telemetry workload, and retention settings are identical. The platform under test never measures itself; all resource metrics come from an external Prometheus + cAdvisor stack.
+Every platform runs on a freshly cloned VM image, never simultaneously. The OTel Collector config, telemetry workload, and retention settings are identical. The platform under test never measures itself; all resource metrics come from an external Prometheus + cAdvisor stack.
 
 **Why Docker Compose instead of Kubernetes?**
 Docker Compose isolates platform performance from K8s scheduling overhead and is the simplest reproducible setup. Phase 2 adds K8s for platforms that require it (Coroot's eBPF agent, operators needing K8s APIs).
@@ -920,7 +920,7 @@ Yes. All code, Docker Compose files, OTel Collector configs, generator scripts, 
 
 All benchmark code, configurations, and raw results are available:
 
-- **Repository:** [github.com/sagarnikam123/observability-benchmark](https://github.com/sagarnikam123/observability-benchmark)
+- **Repository:** github.com/sagarnikam123/observability-benchmark
 - **Docker Compose files:** One per platform, pinned versions
 - **OTel Collector config:** Single shared configuration
 - **Generator scripts:** Configurable rate, duration, cardinality
@@ -941,13 +941,13 @@ make report                       # Generate comparison tables
 
 > ### 🧭 The Complete Observability Guide & Comparison Series
 >
-> - **Unified Platforms:** [Open-Source Observability Platforms Compared]({% post_url 2026-09-07-open-source-observability-platform-comparison %})
-> - **Hands-On Testing:** [Benchmarking Open-Source Observability: Real Hardware & Ingestion Numbers]({% post_url 2026-09-02-open-source-observability-benchmark %})
-> - **Cost & Licensing Analysis:** [Paid Observability Platforms & Enterprise Pricing Comparison]({% post_url 2026-09-01-paid-observability-platforms-pricing-comparison %})
+> - **Unified Platforms:** Open-Source Observability Platforms Compared
+> - **Hands-On Testing:** **Benchmarking Open-Source Observability** *(this guide)*
+> - **Cost & Licensing Analysis:** Paid Observability Platforms & Enterprise Pricing Comparison
 > - **Deep-Dive Specialized Signal Guides:**
->   - **Logging:** [Open-Source Log Management Tools Compared (Loki, VictoriaLogs, Parseable, CLP)]({% post_url 2026-09-06-open-source-log-management-tools-compared %})
->   - **Metrics & TSDBs:** [Open-Source Metrics Tools & Time-Series DBs Compared]({% post_url 2026-09-05-open-source-metrics-tools-compared %})
->   - **Distributed Tracing:** [Open-Source Distributed Tracing Tools Compared (Jaeger, Tempo, Zipkin)]({% post_url 2026-09-04-open-source-distributed-tracing-tools-compared %})
+>   - **Logging:** Open-Source Log Management Tools Compared (Loki, VictoriaLogs, Parseable, CLP)
+>   - **Metrics & TSDBs:** Open-Source Metrics Tools & Time-Series DBs Compared
+>   - **Distributed Tracing:** Open-Source Distributed Tracing Tools Compared (Jaeger, Tempo, Zipkin)
 >   - **Continuous Profiling:** [Open-Source Continuous Profiling Tools Compared (Pyroscope, Parca, Perforator)]({% post_url 2026-09-03-open-source-continuous-profiling-tools-compared %})
 >   - **Uptime & Status:** [10 Best Open-Source Uptime Monitoring Tools Compared]({% post_url 2026-10-07-open-source-uptime-monitoring-tools-compared %})
 {: .prompt-info }
@@ -955,6 +955,8 @@ make report                       # Generate comparison tables
 ---
 
 ## References
+
+Tools already linked inline above are not repeated. Additional official documentation links:
 
 ### Observability Platforms
 
@@ -975,19 +977,9 @@ make report                       # Generate comparison tables
 
 ### Benchmarking Tools & Generators
 
-- [OpenTelemetry Demo (Astronomy Shop)](https://github.com/open-telemetry/opentelemetry-demo)
-- [OpenTelemetry telemetrygen CLI](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/cmd/telemetrygen)
-- [Time Series Benchmark Suite (TSBS)](https://github.com/timescale/tsbs)
-- [Elastic Rally (esrally)](https://github.com/elastic/rally)
 - [OpenSearch Benchmark](https://github.com/opensearch-project/opensearch-benchmark)
-- [ClickHouse Benchmark Utility](https://clickhouse.com/docs/en/operations/utilities/clickhouse-benchmark)
-- [Prometheus Prombench](https://github.com/prometheus/prombench)
-- [flog Log Generator](https://github.com/mingrammer/flog)
-- [xk6-distributed-tracing](https://github.com/grafana/xk6-distributed-tracing)
 - [Chaos Mesh](https://chaos-mesh.org/)
-- [Shopify Toxiproxy](https://github.com/Shopify/toxiproxy)
-- [OpenTelemetry Collector Performance Guide](https://github.com/open-telemetry/opentelemetry-collector/blob/main/docs/performance.md)
 
 ---
 
-*Benchmarks run: August 2026. Platform versions: see [Platform Versions table](#platform-versions). Hardware: 8 vCPU / 32 GB RAM / 500 GB NVMe / Ubuntu 24.04.*
+*Methodology published: September 2026. Target hardware: 8 vCPU / 32 GB RAM / 500 GB NVMe / Ubuntu 24.04. Result tables will be populated as Phase 1 and Phase 2 runs complete.*
