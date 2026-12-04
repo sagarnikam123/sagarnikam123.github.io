@@ -247,9 +247,10 @@ podman compose up -d                          # provider-dependent — verify do
 [Lima](https://lima-vm.io/) (“Linux Machines”) launches a Linux VM with file sharing and port forwarding. Default templates often ship **containerd** + **nerdctl** (+ BuildKit). [Colima](#colima) and [Finch](#finch) are opinionated layers on top; using Lima directly maximizes control and teaching value, at the cost of more assembly.
 
 ```bash
-brew install lima nerdctl
-limactl start template://docker   # or default / containerd templates — see Lima docs
+brew install lima   # nerdctl ships *inside* the Lima VM — do not brew install nerdctl on macOS (Linux-only)
+limactl start       # default template includes containerd + nerdctl
 lima nerdctl run --rm hello-world
+# alias nerdctl=nerdctl.lima   # optional
 # lima nerdctl compose up -d
 ```
 
