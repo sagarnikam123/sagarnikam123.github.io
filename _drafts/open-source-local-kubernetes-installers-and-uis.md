@@ -114,14 +114,106 @@ flowchart TD
 
 ### minikube
 
-[minikube](https://minikube.sigs.k8s.io/docs/start/) is the Kubernetes project's local cluster tool. It supports multiple **drivers** and a rich **addon** system (`ingress`, `metrics-server`, storage provisioners; the old `dashboard` addon points at archived Dashboard — use Headlamp instead). The driver you pick depends on your OS and what hypervisor/runtime is already installed — not every driver works on every platform.
+[minikube](https://minikube.sigs.k8s.io/docs/start/) is the Kubernetes project's local cluster tool. It supports multiple **drivers**, a rich **addon** system (`ingress`, `metrics-server`, storage provisioners), and named **profiles** for side-by-side clusters. The old `dashboard` addon points at archived Dashboard — use Headlamp instead.
 
-#### Drivers by OS
+Work through this section top-down: get a single node running first, then add drivers, change the in-cluster container runtime if needed, then multi-node, profiles, and advanced networking/eBPF.
+
+#### 1. Install
+
+```bash
+# macOS (Homebrew: https://brew.sh) — Linux/Windows: see minikube docs
+brew install minikube kubectl
+minikube version
+kubectl version --client
+
+# Optional host CLIs (only if you will build/push images into the cluster — see section 5):
+# brew install docker          # client for `minikube docker-env` (needs --container-runtime=docker)
+# brew install podman          # client for `minikube podman-env` (needs --container-runtime=cri-o)
+# Mac: do NOT brew install nerdctl (Linux-only formula).
+# Use Colima (`colima start --runtime containerd` then `colima nerdctl -- …`),
+# Lima (`brew install lima` → `lima nerdctl …`), or Finch (`brew install --cask finch`).
+# Or skip host nerdctl and use: minikube image build / minikube image load
+```
+
+#### 2. First cluster (beginner path)
+
+Start with the defaults. If Docker / Colima / Rancher Desktop / Podman is already working, minikube usually picks a sensible **driver**. Inside the node, the default **container runtime** is **containerd** ([docs](https://minikube.sigs.k8s.io/docs/handbook/config/#runtime)) — change it later with `--container-runtime` (see [Change the container runtime](#5-change-the-container-runtime)).
+
+```bash
+minikube start
+kubectl get nodes
+kubectl get po -A
+# Same queries via the kubectl bundled with minikube:
+minikube kubectl -- get po -A
+```
+
+Enable a couple of useful addons:
+
+```bash
+minikube addons list
+minikube addons enable ingress
+minikube addons enable metrics-server
+```
+
+Pin an older Kubernetes version if a tutorial needs it (use a **named profile** so you do not fight the default cluster):
+
+```bash
+minikube start -p old-k8s --kubernetes-version=v1.28.0
+kubectl config use-context old-k8s
+kubectl get nodes
+```
+
+#### 3. Day-to-day lifecycle
+
+```bash
+minikube pause      # freeze Kubernetes; workloads stay on disk
+minikube unpause
+minikube stop       # shut the VM/container down; start again later with `minikube start`
+minikube status
+```
+
+#### 4. Choose a driver (when defaults are not enough)
+
+| If you are on… | Start with | Reach for next |
+| -------------- | ---------- | -------------- |
+| **Any OS + Docker/Colima/Rancher** | `--driver=docker` | — |
+| **Linux** | `docker` or `kvm2` | `qemu` |
+| **Apple Silicon macOS** | `docker` (Colima / Docker Desktop / Rancher) | `vfkit` or `qemu` (avoid HyperKit) |
+| **Windows Pro+** | `docker` or `hyperv` | `virtualbox` / `qemu` |
+| **Windows Home** | `docker` or `virtualbox` / `qemu` | — |
+| **eBPF (extended Berkeley Packet Filter) / Cilium / BCC (BPF Compiler Collection) labs** | **VM** driver only (`vfkit` / `qemu` / `kvm2` / …) — see [Advanced: eBPF](#9-advanced-ebpf-cilium--bcc) | never `docker` / `podman` for BCC |
+
+Paste **one** `minikube start` only — uncomment a single alternative so a full-block copy does not fight the same profile:
+
+```bash
+# Default: Docker (Colima / Docker Desktop / dockerd)
+minikube start --driver=docker --cpus=4 --memory=8192
+
+# --- Alternatives (uncomment exactly one; do not run alongside docker above) ---
+# minikube start --driver=qemu --cpus=4 --memory=8192          # no Docker; brew install qemu / apt install qemu-system
+# minikube start --driver=kvm2 --cpus=4 --memory=8192          # Linux KVM
+# minikube start --driver=hyperv --cpus=4 --memory=8192        # Windows Hyper-V
+# minikube start --driver=vfkit --cpus=4 --memory=8192         # macOS Apple Silicon
+# minikube start --driver=virtualbox --cpus=4 --memory=8192
+# minikube start --driver=podman --cpus=4 --memory=8192        # prefer rootful Podman
+
+kubectl get nodes
+```
+
+Optional: remember a default driver for later starts:
+
+```bash
+minikube config set driver docker   # or qemu / vfkit / kvm2 / …
+minikube config get driver
+minikube start --help | less        # full flag list
+```
+
+##### Drivers by OS (reference)
 
 | Driver                        | Linux   | macOS                    | Windows            | Notes                                                                                                                                                                                                                                                                                                |
 | ----------------------------- | ------- | ------------------------ | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **docker**                    | Yes     | Yes                      | Yes                | Most common when [Docker Engine](https://docs.docker.com/engine/) / [Docker Desktop](https://www.docker.com/products/docker-desktop/) / [Colima](https://github.com/abiosoft/colima) is installed |
-| **podman**                    | Yes     | Yes                      | Limited            | Prefer rootful [Podman](https://podman.io/) for fewer surprises                                                                                                                                                                                                     |
+| **docker**                    | Yes     | Yes                      | Yes                | Most common when [Docker Engine](https://docs.docker.com/engine/) / [Docker Desktop](https://www.docker.com/products/docker-desktop/) / [Colima](https://github.com/abiosoft/colima) is installed; **not** for eBPF tooling |
+| **podman**                    | Yes     | Yes                      | Limited            | Prefer rootful [Podman](https://podman.io/) for fewer surprises; **not** for eBPF tooling (same as docker)                                                                                                                                                          |
 | **qemu** (alias: **qemu2**)   | Yes     | Yes                      | Yes (experimental) | Needs [QEMU](https://www.qemu.org/); prefer `--driver=qemu` — `qemu2` is the same driver under the old name ([docs](https://minikube.sigs.k8s.io/docs/drivers/qemu/))                                                              |
 | **virtualbox**                | Yes     | Yes                      | Yes                | Needs [VirtualBox](https://www.virtualbox.org/); works everywhere but heavier                                                                                                                                                                                       |
 | **kvm2**                      | Yes     | —                        | —                  | Needs [KVM](https://www.linux-kvm.org/)/[libvirt](https://libvirt.org/); strong native Linux VM driver                                                                                                                             |
@@ -133,40 +225,90 @@ flowchart TD
 | **none** (bare metal)         | Yes     | —                        | —                  | Runs components on the host; advanced / CI-style Linux only                                                                                                                                                                                                                                          |
 | **ssh**                       | Yes     | Yes                      | Yes                | Use an existing remote/local VM you manage yourself                                                                                                                                                                                                                                                  |
 
+(`qemu2` in `minikube profile list` is the same driver as `--driver=qemu`.)
+
+#### 5. Change the container runtime
+
+Two different “runtimes” get confused often:
+
+| Layer | Flag / tool | What it controls |
+| ----- | ----------- | ---------------- |
+| **Driver** (host) | `--driver=docker` / `vfkit` / `qemu` / … | How the minikube **node** is created (container or VM on your laptop) |
+| **Container runtime** (inside the node) | `--container-runtime=containerd` / `cri-o` / `docker` | What runs **Pods** inside that node ([runtimes](https://minikube.sigs.k8s.io/docs/runtimes/)) |
+
+You do **not** `brew install` containerd/CRI-O into the cluster — they ship in the minikube image. Brew is only for **host** clients (and for the host engine when `--driver=docker` needs Colima/Docker Desktop).
+
+Valid values ([config](https://minikube.sigs.k8s.io/docs/handbook/config/#runtime)):
+
+| Runtime | Default? | Typical reason to pick it | Host client for build/push |
+| ------- | -------- | ------------------------- | -------------------------- |
+| **containerd** | **Yes** | Closest to many cloud/production nodes; `minikube image load` / `image build` | Mac: Colima/Lima/Finch (not `brew install nerdctl`); or `minikube image build` |
+| **docker** | No | Tutorials that use `eval $(minikube docker-env)` + host `docker build` | `brew install docker` (CLI); engine can be Colima/Docker Desktop |
+| **cri-o** | No | CRI-O / Podman-aligned labs; `eval $(minikube podman-env)` | `brew install podman` |
+
+**Switch runtime on a new profile** (safest — keeps your default cluster):
+
 ```bash
-minikube start --help | less   # see --driver
-minikube config get driver     # if previously set
+# containerd (explicit; also the current default)
+minikube start -p ctd --driver=docker --container-runtime=containerd --cpus=2 --memory=4096
+
+# docker runtime inside the node (needed for docker-env workflows)
+minikube start -p dockerd --driver=docker --container-runtime=docker --cpus=2 --memory=4096
+
+# cri-o inside the node
+minikube start -p crio --driver=docker --container-runtime=cri-o --cpus=2 --memory=4096
+
+kubectl get nodes -o wide   # CONTAINER-RUNTIME column shows the runtime
+minikube profile list
 ```
 
-#### Single-node (pick **one** driver)
-
-Paste **one** `minikube start` only — alternatives are commented so a full-block copy does not fight the same profile.
+**Recreate the default profile on a different runtime** (delete first — in-place switch on a reused VM/container is unreliable):
 
 ```bash
-# Install (macOS via Homebrew: https://brew.sh — Linux/Windows: see minikube docs)
-brew install minikube kubectl
-
-# Default example: Docker (Colima / Docker Desktop / dockerd)
-minikube start --driver=docker --cpus=4 --memory=8192
-
-# --- Alternatives (uncomment exactly one; do not run alongside docker above) ---
-# QEMU (no Docker): brew install qemu  OR  sudo apt install qemu-system
-# Prefer --driver=qemu (current name). qemu2 is a legacy alias for the same driver.
-# minikube start --driver=qemu --cpus=4 --memory=8192
-# minikube start --driver=kvm2 --cpus=4 --memory=8192          # Linux KVM
-# minikube start --driver=hyperv --cpus=4 --memory=8192        # Windows Hyper-V
-# minikube start --driver=vfkit --cpus=4 --memory=8192         # macOS Apple Silicon
-# minikube start --driver=virtualbox --cpus=4 --memory=8192
-
-minikube config set driver docker   # optional default for next starts
-kubectl get nodes
-minikube addons enable ingress
-minikube addons enable metrics-server
+minikube delete
+minikube start --driver=docker --container-runtime=docker --cpus=4 --memory=8192
+# or: --container-runtime=cri-o
+# or: --container-runtime=containerd
 ```
 
-> **Tip:** On Apple Silicon Macs, prefer **docker** ([Colima](https://github.com/abiosoft/colima) / [Docker Desktop](https://www.docker.com/products/docker-desktop/) / [Rancher Desktop](https://rancherdesktop.io/) backend), **qemu**, or **vfkit**. Avoid assuming HyperKit. On Windows Home without Hyper-V, use **docker** or **virtualbox** / **qemu**. On Linux laptops, **docker** or **kvm2** are the usual choices.
+Optional persistent default:
 
-#### Multi-node
+```bash
+minikube config set container-runtime containerd   # or docker / cri-o
+minikube config get container-runtime
+```
+
+**Build/push images for each runtime:**
+
+```bash
+# --- docker runtime ---
+# brew install docker
+minikube start -p dockerd --container-runtime=docker --driver=docker
+eval $(minikube docker-env -p dockerd)
+docker build -t myapp:dev .
+# Images are visible to the cluster without a registry
+
+# --- cri-o ---
+# brew install podman
+minikube start -p crio --container-runtime=cri-o --driver=docker
+eval $(minikube podman-env -p crio)
+podman build -t myapp:dev .    # Linux may use podman-remote — see minikube docs
+
+# --- containerd (default) ---
+minikube start -p ctd --container-runtime=containerd --driver=docker
+minikube image build -p ctd -t myapp:dev .
+# or: minikube image load -p ctd myapp:dev
+```
+
+Combine with a VM driver the same way, e.g. Apple Silicon eBPF lab on containerd:
+
+```bash
+minikube start -p ebpf --driver=vfkit --container-runtime=containerd --cpus=4 --memory=8192
+```
+
+#### 6. Multi-node
+
+Learn scheduling, DaemonSets, and anti-affinity with more than one node on one laptop.
 
 **Easiest path (any OS with Docker/Colima/Rancher Desktop):**
 
@@ -175,7 +317,56 @@ minikube start --nodes=3 --cpus=2 --memory=4096 --driver=docker
 kubectl get nodes -o wide
 ```
 
-**vfkit on macOS (Apple Silicon) — needs shared networking for multi-node**
+For vfkit multi-node networking (Apple Silicon), see [Advanced: vfkit multi-node](#8-advanced-vfkit-multi-node-on-macos).
+
+#### 7. Profiles and switching drivers
+
+Each **profile** is a separate cluster (and kubeconfig context). You **can** use different drivers — but **not by changing the driver on an existing profile**. Each profile is locked to the driver it was created with. Asking for another driver on the same name fails with `GUEST_DRIVER_MISMATCH`:
+
+```text
+Exiting due to GUEST_DRIVER_MISMATCH: The existing "minikube" cluster was created
+using the "qemu2" driver, which is incompatible with requested "vfkit" driver.
+Suggestion: Delete the existing 'minikube' cluster using: 'minikube delete',
+or start the existing 'minikube' cluster using: 'minikube start --driver=qemu2'
+```
+
+```bash
+minikube profile list
+```
+
+**Option A — new profile with a different driver (keeps the old cluster):**
+
+```bash
+# New profile on vfkit — single-node (nat OK)
+minikube start -p vfkit-lab --driver=vfkit --cpus=4 --memory=8192
+
+# Multi-node on vfkit requires --network=vmnet-shared (see [Advanced: vfkit](#8-advanced-vfkit-multi-node-on-macos) below)
+# minikube start -p vfkit-lab --driver=vfkit --network=vmnet-shared --nodes=3 --cpus=2 --memory=4096
+
+kubectl config use-context vfkit-lab
+kubectl get nodes
+
+# Later: switch back
+kubectl config use-context minikube
+# or: minikube profile minikube
+```
+
+**Option B — recreate the same profile on a new driver:**
+
+```bash
+minikube delete                 # deletes default profile "minikube"
+minikube start --driver=vfkit --cpus=4 --memory=8192
+```
+
+**Option C — keep the existing driver:**
+
+```bash
+minikube start --driver=qemu    # or qemu2 — same driver
+```
+
+You can run **multiple profiles** side by side (different drivers) if the machine has enough CPU/RAM. Changing driver always means **delete + create** or a **new `-p` profile** — never an in-place switch.
+
+#### 8. Advanced: vfkit multi-node on macOS
 
 The vfkit driver has two networks ([docs](https://minikube.sigs.k8s.io/docs/drivers/vfkit/)):
 
@@ -213,57 +404,22 @@ kubectl get nodes -o wide
 
 Single-node vfkit can keep the default `nat` network. For multi-node without vmnet-helper, prefer `--driver=docker` or `--driver=qemu` instead.
 
-#### Profiles and switching drivers
+#### 9. Advanced: eBPF, Cilium & BCC
 
-You **can** use different drivers — but **not by changing the driver on an existing profile**. Each profile is locked to the driver it was created with. Asking for another driver on the same name fails with `GUEST_DRIVER_MISMATCH`:
-
-```text
-Exiting due to GUEST_DRIVER_MISMATCH: The existing "minikube" cluster was created
-using the "qemu2" driver, which is incompatible with requested "vfkit" driver.
-Suggestion: Delete the existing 'minikube' cluster using: 'minikube delete',
-or start the existing 'minikube' cluster using: 'minikube start --driver=qemu2'
-```
-
-(`qemu2` in `minikube profile list` is the same driver as `--driver=qemu`.)
-
-**Option A — new profile with a different driver (keeps the old cluster):**
+minikube’s [eBPF tools tutorial](https://minikube.sigs.k8s.io/docs/tutorials/ebpf_tools_in_minikube/) requires a **VM driver** — use `qemu`, `kvm2`, `vfkit`, `virtualbox`, `hyperv`, or similar. Do **not** use **`docker`** or **`podman`** for BCC / eBPF labs: those put the node in a container and do not expose a full guest kernel the way VM drivers do.
 
 ```bash
-minikube profile list
-
-# New profile on vfkit — single-node (nat OK)
-minikube start -p vfkit-lab --driver=vfkit --cpus=4 --memory=8192
-
-# Multi-node on vfkit requires --network=vmnet-shared (see Multi-node above)
-# minikube start -p vfkit-lab --driver=vfkit --network=vmnet-shared --nodes=3 --cpus=2 --memory=4096
-
-kubectl config use-context vfkit-lab
-kubectl get nodes
-
-# Later: switch back
-kubectl config use-context minikube
-# or: minikube profile minikube
+# eBPF / BCC lab — VM driver required (not docker/podman)
+minikube start --vm=true --cpus=4 --memory=8192
+# or explicitly:
+# minikube start --driver=vfkit --cpus=4 --memory=8192   # Apple Silicon
+# minikube start --driver=qemu --cpus=4 --memory=8192
+# minikube start --driver=kvm2 --cpus=4 --memory=8192    # Linux
 ```
 
-**Option B — recreate the same profile on a new driver:**
+On Apple Silicon, prefer **vfkit** or **qemu** for eBPF/Cilium experiments. BCC sample images are often **x86_64-only** (arm64 may need a different image). For Cilium CNI, `minikube start --cni=cilium` can work on several drivers, but kube-proxy-replacement / host-reachable services are unreliable on the docker driver — prefer a VM driver if you hit that.
 
-```bash
-minikube delete                 # deletes default profile "minikube"
-# Single-node vfkit:
-minikube start --driver=vfkit --cpus=4 --memory=8192
-# Multi-node vfkit (needs vmnet-helper):
-# minikube start --driver=vfkit --network=vmnet-shared --nodes=3 --cpus=2 --memory=4096
-```
-
-**Option C — keep the existing driver:**
-
-```bash
-minikube start --driver=qemu    # or qemu2 — same driver
-```
-
-You can run **multiple profiles** side by side (different drivers) if the machine has enough CPU/RAM. Changing driver always means **delete + create** or a **new `-p` profile** — never an in-place switch.
-
-#### Stop and delete
+#### 10. Stop and delete
 
 ```bash
 minikube stop
@@ -273,12 +429,14 @@ minikube delete --all
 minikube delete --all --purge   # all profiles + ~/.minikube caches
 ```
 
-**When to prefer it:** Tutorials, Ingress demos, and anyone who wants “official local K8s” with batteries included.  
+**When to prefer it:** Tutorials, Ingress demos, and anyone who wants “official local K8s” with batteries included.
 **When not:** You need the lightest possible CI recreate loop — use kind or k3d instead.
 
 ### kind (Kubernetes IN Docker)
 
 [kind](https://kind.sigs.k8s.io/) runs Kubernetes nodes as containers ([Docker](https://docs.docker.com/engine/) or [Podman](https://podman.io/)). It is the default choice for many CI pipelines and for testing multi-node scheduling behavior without VMs.
+
+> **eBPF note:** kind nodes share the **engine VM’s Linux kernel** (Docker Desktop / Colima / Podman machine). That is enough for many Cilium demos, but kernel config gaps (especially on Docker Desktop) and nested eBPF can break features — if Cilium CrashLoops, try Colima or a minikube **VM** driver instead of chasing kind itself.
 
 ```bash
 brew install kind kubectl   # or go install / package manager of choice
