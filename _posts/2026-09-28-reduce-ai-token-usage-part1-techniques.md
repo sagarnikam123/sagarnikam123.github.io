@@ -12,22 +12,22 @@ image:
   alt: Visual representation of token reduction pipeline in AI coding agents
 ---
 
-Autonomous AI coding agents—including **Claude Code, Gemini CLI, Cursor, Kiro, Codex, Cline, Continue, and Antigravity**—have become standard tools in professional software development. But they consume tokens at an alarming rate. If you want to **reduce token usage** without sacrificing code quality, the key isn't shorter prompts — it's controlling what enters the context window in the first place. In practice, a single multi-turn refactoring, bug hunt, or infrastructure debugging session can burn **hundreds of thousands of tokens**—sometimes approaching **1,000,000+**—within about twenty minutes, depending on repo size and tool verbosity.
+Autonomous AI coding agents, including **Claude Code, Gemini CLI, Cursor, Kiro, Codex, Cline, Continue, and Antigravity**, have become standard tools in professional software development. But they consume tokens at an alarming rate. If you want to **reduce token usage** without sacrificing code quality, the key isn't shorter prompts, it's controlling what enters the context window in the first place. In practice, a single multi-turn refactoring, bug hunt, or infrastructure debugging session can burn **hundreds of thousands of tokens**, sometimes approaching **1,000,000+**, within about twenty minutes, depending on repo size and tool verbosity.
 
-Across all agent frameworks, the biggest savings do **not** come from shaving five words off your prompt. They come from systematically controlling **what gets sent to the model on every single agent turn** — the discipline increasingly known as **context engineering**.
+Across all agent frameworks, the biggest savings do **not** come from shaving five words off your prompt. They come from systematically controlling **what gets sent to the model on every single agent turn**, the discipline increasingly known as **context engineering**.
 
 This article is **Part 1** of our 2-part guide to agent efficiency:
 
-* **Part 1 (This Guide):** *The Techniques* — 25 practical, tool-agnostic methods to eliminate context bloat.
-* **[Part 2: The Tools]({% post_url 2026-09-28-reduce-ai-token-usage-part2-tools %})** — A standardized catalog of open-source tools (RTK, Headroom, LeanCTX, Graphify, Serena, etc.).
+* **Part 1 (This Guide):** *The Techniques*, 25 practical, tool-agnostic methods to eliminate context bloat.
+* **[Part 2: The Tools]({% post_url 2026-09-28-reduce-ai-token-usage-part2-tools %})**, A standardized catalog of open-source tools (RTK, Headroom, LeanCTX, Graphify, Serena, etc.).
 
 ## Quick Summary (TL;DR)
 
 * Optimize **what enters context each turn**, not prompt word count.
-* Highest leverage: ignore rules, small `AGENTS.md`, fresh sessions, model routing, MCP pruning.
+* Highest-impact: ignore rules, small `AGENTS.md`, fresh sessions, model routing, MCP pruning.
 * Filter shell/logs locally; use progressive disclosure instead of full-repo dumps.
 * Keep prompt-cache prefixes byte-stable; compact only at task milestones.
-* Measure tokens per successful task — then automate filters with tools in [Part 2]({% post_url 2026-09-28-reduce-ai-token-usage-part2-tools %}).
+* Measure tokens per successful task, then automate filters with tools in Part 2.
 
 ---
 
@@ -50,7 +50,7 @@ graph TD
 
 Every command output, full file read, and MCP JSON schema remains in working memory for all subsequent turns. An agent reading a 1,000-line file on Turn 2 pays for those 1,000 lines on Turns 3, 4, 5... all the way to Turn 30.
 
-> **A note on tokenizers:** Token counts are not universal. Claude (BPE), GPT (tiktoken), and Gemini (SentencePiece) use different tokenizers — the same source file can be 1,200 tokens in one model and 1,400 in another. The techniques in this guide apply regardless of tokenizer, but when comparing costs across providers, measure in dollars rather than raw token counts.
+> **A note on tokenizers:** Token counts are not universal. Claude (BPE), GPT (tiktoken), and Gemini (SentencePiece) use different tokenizers, the same source file can be 1,200 tokens in one model and 1,400 in another. The techniques in this guide apply regardless of tokenizer, but when comparing costs across providers, measure in dollars rather than raw token counts.
 >
 > **When NOT to optimize:** Context reduction has diminishing returns. Starving a model of relevant context causes hallucinations, wrong assumptions, and wasted retry loops that burn *more* tokens than reading the file would have. The goal is eliminating *irrelevant* context (build artifacts, verbose logs, unchanged files), not withholding information the model actually needs to do its job. If you find the agent asking the same question repeatedly or making wrong assumptions, you've likely over-pruned.
 {: .prompt-warning }
@@ -59,7 +59,7 @@ Every command output, full file read, and MCP JSON schema remains in working mem
 
 ## The Token Optimization Hierarchy
 
-Prioritize token reduction in this order for maximum cost savings without hurting code quality. Savings ranges below are **illustrative observations from practitioner reports and vendor cache discounts**—not controlled benchmarks. Your results vary with repo size, agent, and workload:
+Prioritize token reduction in this order for maximum cost savings without hurting code quality. Savings ranges below are **illustrative observations from practitioner reports and vendor cache discounts**, not controlled benchmarks. Your results vary with repo size, agent, and workload:
 
 | Rank | Strategy | Potential Savings | Applies To | Core Impact |
 | :--- | :--- | :--- | :--- | :--- |
@@ -106,14 +106,14 @@ cache/
 generated/
 ```
 
-> **Note on Lock Files:** Do **not** put `*.lock` in the default ignore list—agents often need lockfiles to resolve dependency conflicts. Exclude a specific lockfile only if it is huge and irrelevant to the task, and allow manual reads when debugging versions.
+> **Note on Lock Files:** Do **not** put `*.lock` in the default ignore list, agents often need lockfiles to resolve dependency conflicts. Exclude a specific lockfile only if it is huge and irrelevant to the task, and allow manual reads when debugging versions.
 {: .prompt-info }
 
 ---
 
 ## 2. Keeping Instruction Files Small & Lazy-Loaded
 
-System instructions—such as `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, or `.cursorrules`—are part of the system prompt injected on **every single turn**.
+System instructions, such as `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, or `.cursorrules`, are part of the system prompt injected on **every single turn**.
 
 ### Bad (800+ lines of static docs)
 
@@ -137,7 +137,7 @@ Our system was created in 2019 using a microservices pattern... [800 lines of hi
 
 Keeping documentation in `docs/architecture.md` creates **lazy-loaded context**: the agent only pays for it when it actually needs to read it.
 
-> **Gemini Tip:** Gemini CLI supports reusable `SKILL.md` files and scripts that the agent triggers automatically. Package your workflow instructions, testing rules, and environment setup into skills rather than repeating them in every prompt. This is the Gemini equivalent of Claude's `CLAUDE.md` or a shared `AGENTS.md`—the principle is the same: encode once, load on demand. ([Source](https://cloud.google.com/blog/topics/developers-practitioners/guide-to-ai-tokenomics-eleven-principles-for-token-efficient-software-engineering){:target="_blank" rel="noopener"})
+> **Gemini Tip:** Gemini CLI supports reusable `SKILL.md` files and scripts that the agent triggers automatically. Package your workflow instructions, testing rules, and environment setup into skills rather than repeating them in every prompt. This is the Gemini equivalent of Claude's `CLAUDE.md` or a shared `AGENTS.md`, the principle is the same: encode once, load on demand. ([Source](https://cloud.google.com/blog/topics/developers-practitioners/guide-to-ai-tokenomics-eleven-principles-for-token-efficient-software-engineering){:target="_blank" rel="noopener"})
 {: .prompt-tip }
 
 ---
@@ -157,7 +157,7 @@ graph TD
 * **Bad prompt:** `"Read the repository and fix authentication."`
 * **Good prompt:** `"Investigate authentication failure. First search for token validation entry points, identify the relevant file, read only that section, and propose a minimal fix."`
 
-> **Pro Tip — Inline Annotations:** Leave breadcrumb comments directly in source code (`// TODO: agent fix this` or `// SHOULD BE X, NOT Y`) to point the agent at the exact location. This eliminates open-ended searches through large files and gives the agent a precise anchor point.
+> **Pro Tip, Inline Annotations:** Leave breadcrumb comments directly in source code (`// TODO: agent fix this` or `// SHOULD BE X, NOT Y`) to point the agent at the exact location. This eliminates open-ended searches through large files and gives the agent a precise anchor point.
 {: .prompt-tip }
 
 ---
@@ -246,7 +246,7 @@ Discard:
 
 > **Prompt Caching Note:** Compaction rewrites the conversation prefix, which temporarily creates a cache miss. Compact at natural task milestones, not after every turn.
 >
-> **Advanced: Autonomous Context Compression.** Rather than compacting at a fixed token threshold (which can interrupt the agent mid-subtask and corrupt in-flight reasoning), emerging approaches let the agent *itself* decide when to compress — typically between tasks or before consuming large inputs. This avoids the failure mode where reactive-at-limit compaction breaks reasoning continuity. Tools like [context-mode](https://github.com/mksglu/context-mode){:target="_blank" rel="noopener"} implement this by sandboxing bulky data outside the context window and retrieving only relevant fragments on demand.
+> **Advanced: Autonomous Context Compression.** Rather than compacting at a fixed token threshold (which can interrupt the agent mid-subtask and corrupt in-flight reasoning), emerging approaches let the agent *itself* decide when to compress, typically between tasks or before consuming large inputs. This avoids the failure mode where reactive-at-limit compaction breaks reasoning continuity. Tools like [context-mode](https://github.com/mksglu/context-mode){:target="_blank" rel="noopener"} implement this by sandboxing bulky data outside the context window and retrieving only relevant fragments on demand.
 {: .prompt-info }
 
 ---
@@ -263,7 +263,7 @@ graph LR
     Router -->|Architecture design, complex concurrency bugs| Frontier[Frontier Model: Opus / o3]
 ```
 
-Routing exploration and formatting to Claude Haiku or Gemini Flash can cut **API spend dramatically** (often the majority of exploration cost) before a frontier model touches the task—exact savings depend on current price cards and how much of the session is mechanical work.
+Routing exploration and formatting to Claude Haiku or Gemini Flash can cut **API spend dramatically** (often the majority of exploration cost) before a frontier model touches the task, exact savings depend on current price cards and how much of the session is mechanical work.
 
 **When to skip routing:** One-shot trivial edits in an already-open frontier session may cost more in context-switching overhead than you save. Route when exploration is long, multi-file, or repetitive.
 
@@ -305,7 +305,7 @@ Modern MCP specifications support **Tool Discovery / Tool Search**. Instead of i
 2. When the model needs Kubernetes functionality, it calls `search_tools` and dynamically loads the 3 required schemas into context.
 3. Schemas for unused tools never enter the conversation at all.
 
-This is still an emerging pattern — not all agent frameworks support it yet. Claude Code and Cursor currently load all configured MCP tools at session start. However, MCP middleware that compresses tool descriptions (e.g. community **caveman-shrink**-style shrinkers) and profile splitting (§10) serve as interim solutions until lazy loading becomes standard. Tool catalogs and setup are covered in [Part 2]({% post_url 2026-09-28-reduce-ai-token-usage-part2-tools %}).
+This is still an emerging pattern, not all agent frameworks support it yet. Claude Code and Cursor currently load all configured MCP tools at session start. However, MCP middleware that compresses tool descriptions (e.g. community **caveman-shrink**-style shrinkers) and profile splitting (§10) serve as interim solutions until lazy loading becomes standard. Tool catalogs and setup are covered in Part 2.
 
 ---
 
@@ -313,9 +313,9 @@ This is still an emerging pattern — not all agent frameworks support it yet. C
 
 Modern APIs (Anthropic, Google Gemini, OpenAI) offer **Prompt Caching** (up to [90% discount on cached tokens](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching){:target="_blank" rel="noopener"}).
 
-Note that caching behavior differs across providers (verify against current docs—APIs change):
+Note that caching behavior differs across providers (verify against current docs, APIs change):
 
-* **Anthropic:** Prompt caching is **opt-in** via `cache_control`—either a top-level automatic breakpoint or explicit per-block breakpoints. Matching prefixes then reuse the cache. ([Docs](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching){:target="_blank" rel="noopener"})
+* **Anthropic:** Prompt caching is **opt-in** via `cache_control`, either a top-level automatic breakpoint or explicit per-block breakpoints. Matching prefixes reuse the cache (with a 1.25× write surcharge for 5-minute TTL or 2× for 1-hour TTL, so reuse matters).
 * **OpenAI:** Prompt caching is **enabled by default** for supported models when prefixes meet the minimum cacheable length; optional explicit breakpoints refine what is reused. ([Docs](https://platform.openai.com/docs/guides/prompt-caching){:target="_blank" rel="noopener"})
 * **Google Gemini:** Implicit caching can discount repeated prefixes; Vertex AI / Gemini also support **explicit** context caching with configurable TTL. ([Docs](https://ai.google.dev/gemini-api/docs/caching){:target="_blank" rel="noopener"})
 
@@ -325,14 +325,14 @@ To maintain high cache hit rates:
 2. **Order Static Blocks First:** Place system instructions, MCP schemas, and project specs before the dynamic conversation history.
 3. **Avoid Mid-Session Config Changes:** Reconnecting MCP servers or switching model flags mid-chat invalidates the cache prefix.
 
-> **Advanced: Prefix-Cache as a Loop Invariant.** The [DeepSeek-Reasonix harness](https://github.com/esengine/DeepSeek-Reasonix){:target="_blank" rel="noopener"} demonstrates structuring the entire agent loop around cache stability: an immutable prefix (system prompt + tool schemas), an append-only log (conversation turns), and a volatile scratch area (current tool output). That project reports 99.8%+ cache-hit rates and roughly ~5× lower long-session cost—treat those figures as **author-reported**, not independent benchmarks. The pattern applies to any provider with prefix caching — structure your context as `[static | append-only | volatile]` rather than randomly interleaving content.
+> **Advanced: Prefix-Cache as a Loop Invariant.** The [DeepSeek-Reasonix agent](https://github.com/esengine/DeepSeek-Reasonix){:target="_blank" rel="noopener"} demonstrates structuring the entire agent loop around cache stability: an immutable prefix (system prompt + tool schemas), an append-only log (conversation turns), and a volatile scratch area (current tool output). That project reports 99.8%+ cache-hit rates and roughly ~5× lower long-session cost (treat those figures as **author-reported**, not independent benchmarks). The pattern applies to any provider with prefix caching: structure your context as `[static | append-only | volatile]` rather than randomly interleaving content.
 {: .prompt-info }
 
 ---
 
 ## 13. Tool & Terminal Output Throttling
 
-Sections §4 and §14 cover *what* to filter. This section covers *how to instruct the agent* to self-throttle when you can't intercept outputs externally (e.g., no CLI filter wrapper such as **RTK**—covered in [Part 2]({% post_url 2026-09-28-reduce-ai-token-usage-part2-tools %})—or when MCP tool calls return large structured JSON):
+Sections §4 and §14 cover *what* to filter. This section covers *how to instruct the agent* to self-throttle when you can't intercept outputs externally (e.g., no CLI filter wrapper such as **RTK**, covered in Part 2, or when MCP tool calls return large structured JSON):
 
 ```markdown
 <!-- Global Instruction -->
@@ -344,7 +344,7 @@ When running shell commands:
 - If a command produces >100 lines, re-run with filtering flags.
 ```
 
-> **Content Negotiation for Agents:** If your agent fetches web documentation or internal pages, serve `text/markdown` when agents request it via `Accept: text/markdown`, while preserving the same human-facing HTML at the same URL. This removes HTML boilerplate before it ever enters the context window. [Vercel's implementation guide](https://vercel.com/blog/making-agent-friendly-pages-with-content-negotiation){:target="_blank" rel="noopener"} demonstrates this pattern — agents get cleaner, cheaper inputs without custom scrapers.
+> **Content Negotiation for Agents:** If your agent fetches web documentation or internal pages, serve `text/markdown` when agents request it via `Accept: text/markdown`, while preserving the same human-facing HTML at the same URL. This removes HTML boilerplate before it ever enters the context window. [Vercel's implementation guide](https://vercel.com/blog/making-agent-friendly-pages-with-content-negotiation){:target="_blank" rel="noopener"} demonstrates this pattern, agents get cleaner, cheaper inputs without custom scrapers.
 {: .prompt-tip }
 
 ---
@@ -360,7 +360,7 @@ aws ec2 describe-instances | jq '.Reservations[].Instances[] | {Id: .InstanceId,
 
 `jq`, `awk`, and `ripgrep` shrink multi-megabyte payloads down to 5 KB of clean JSON before they reach the model.
 
-> **"Think in Code" Paradigm:** Instead of the agent making 10 sequential tool calls (each adding output to context), have it write a single script that performs all 10 operations and returns only the final result. One code-execution call replaces 10 file-read calls, collapsing intermediate outputs that would otherwise bloat the context window. Tools like [context-mode](https://github.com/mksglu/context-mode){:target="_blank" rel="noopener"} formalize this pattern at the MCP layer.
+> **"Think in Code" Paradigm:** Instead of the agent making 10 sequential tool calls (each adding output to context), have it write a single script that performs all 10 operations and returns only the final result. One code-execution call replaces 10 file-read calls, collapsing intermediate outputs that would otherwise bloat the context window. Tools like context-mode formalize this pattern at the MCP layer.
 {: .prompt-tip }
 
 ---
@@ -383,20 +383,20 @@ The agent uses the map to pick exact files rather than opening 20 directories bl
 
 Generate maps with `tree -L 3` (respecting ignore rules), language-aware indexers, or agent-native "repo map" features. Prefer symbol names on hot paths over dumping every file path.
 
-**When to skip:** Tiny repos (<20 source files) gain little—point the agent at the two relevant paths instead.
+**When to skip:** Tiny repos (<20 source files) gain little, point the agent at the two relevant paths instead.
 
 ---
 
 ## 16. Semantic Code Indexing & AST Retrieval
 
-For large codebases, use AST-based knowledge graphs (**Graphify**, covered in [Part 2]({% post_url 2026-09-28-reduce-ai-token-usage-part2-tools %})) or LSP symbol indexes (**Serena**, also Part 2):
+For large codebases, use AST-based knowledge graphs (**Graphify**, covered in Part 2) or LSP symbol indexes (**Serena**, also Part 2):
 
 * **AST Graphs:** Answer questions like *"Where does UserService interact with billing?"* in 1 graph query (often ~hundreds of tokens) instead of reading many files (often tens of thousands of tokens). Exact ratios are illustrative.
 * **LSP Indexing:** Queries exact function signatures and callers without reading whole file bodies.
 
 Wire the index into the agent as a tool so it *asks* the graph/LSP before opening files. Rebuild the index when major refactors land.
 
-**When to skip:** Greenfield projects and single-package scripts—grep + progressive disclosure (§3) is enough.
+**When to skip:** Greenfield projects and single-package scripts, grep + progressive disclosure (§3) is enough.
 
 ---
 
@@ -430,13 +430,13 @@ Edit ──> Test Fails ──> Edit ──> Test Fails ──> (Repeats 15 time
 * *"If the same approach fails twice, stop and explain the blocker to the user."*
 * *"Do not retry an identical command unless inputs have changed."*
 * *"Cap debugging iterations at 3 attempts before asking for guidance."*
-* *"If the agent drifts, revert files (`git checkout`, IDE undo) and restart from clean state—do not pile corrective prompts on top of a broken context, which only poisons subsequent turns further."*
+* *"If the agent drifts, revert files (`git checkout`, IDE undo) and restart from clean state, do not pile corrective prompts on top of a broken context, which only poisons subsequent turns further."*
 
 ---
 
 ## 19. Preventing Redundant File Re-Reads
 
-Agents often re-read the same large configuration file on Turns 3, 7, 12, and 18—paying again for content already in history.
+Agents often re-read the same large configuration file on Turns 3, 7, 12, and 18, paying again for content already in history.
 
 ```markdown
 <!-- Add to Agent Rules -->
@@ -453,7 +453,7 @@ This pairs with session resets (§6): after `/clear`, the agent *should* re-read
 
 ## 20. Terse Output Rules (Caveman Formatting)
 
-Output tokens are often billed at a **higher rate than input tokens** (commonly ~3–5× on frontier chat models—check current price cards; some Flash-class models are nearer 1:1). Eliminate prose bloat:
+Output tokens are often billed at a **higher rate than input tokens** (commonly ~3–5× on frontier chat models, check current price cards; some Flash-class models are nearer 1:1). Eliminate prose bloat:
 
 ```text
 Verbose Agent (1,200 tokens):
@@ -479,7 +479,7 @@ Do not demand multi-step implementation plans for simple 5-line fixes:
 
 Planning modes spawn extra turns, tool calls, and sometimes subagents (§17). Reserve them for multi-file design work. For typos, renames, and single-function fixes, a one-shot instruction is cheaper and usually better.
 
-**When a short plan is worth it:** Ambiguous bugs where the wrong 5-line fix would trigger expensive retry loops—then planning pays for itself.
+**When a short plan is worth it:** Ambiguous bugs where the wrong 5-line fix would trigger expensive retry loops, then planning pays for itself.
 
 ---
 
@@ -492,14 +492,14 @@ For large refactors, split the workflow into two distinct user turns:
 
 This prevents the agent from generating speculative code edits while it is still searching.
 
-> **The Elephant & Goldfish Pattern:** Google's David Rensin describes using a high-reasoning, long-context session (the "Elephant") to generate a detailed execution plan, then executing that plan in a clean, low-token session (the "Goldfish"). Checkpoint progress with commits or artifacts so you can restart from a clean state when context fills up. This formalizes the explore/implement split into a repeatable two-session workflow. ([Source](https://cloud.google.com/blog/topics/developers-practitioners/guide-to-ai-tokenomics-eleven-principles-for-token-efficient-software-engineering){:target="_blank" rel="noopener"})
+> **The Elephant & Goldfish Pattern:** Google's David Rensin describes using a high-reasoning, long-context session (the "Elephant") to generate a detailed execution plan, then executing that plan in a clean, low-token session (the "Goldfish"). Checkpoint progress with commits or artifacts so you can restart from a clean state when context fills up. This formalizes the explore/implement split into a repeatable two-session workflow. (Source)
 {: .prompt-info }
 
 ---
 
 ## 23. Local Model Offloading (Ollama / LM Studio)
 
-Use local models (Qwen Coder, Llama, DeepSeek — latest available) for routine offline workloads:
+Use local models (Qwen Coder, Llama, DeepSeek, latest available) for routine offline workloads:
 
 * Generating vector embeddings for local codebase search.
 * Summarizing test run logs.
@@ -507,7 +507,7 @@ Use local models (Qwen Coder, Llama, DeepSeek — latest available) for routine 
 
 Keep cloud agents for high-stakes reasoning; offload high-volume, low-risk text jobs so they never touch billed API context. Hardware sizing and tooling options are covered in our [local AI models guide]({% post_url 2026-07-04-run-ai-models-locally-free-complete-guide %}).
 
-**When to skip:** If local hardware cannot run a capable coder model, local offload may waste more time than API tokens—measure once before committing the workflow.
+**When to skip:** If local hardware cannot run a capable coder model, local offload may waste more time than API tokens, measure once before committing the workflow.
 
 ---
 
@@ -521,7 +521,7 @@ Efficiency = Total Tokens Billed / Successful Tasks Completed
 
 Without a denominator (successful tasks), raw token charts reward under-scoped work. Log tokens alongside whether the PR landed or the bug closed.
 
-Use built-in agent commands and (optionally) tool-side meters from [Part 2]({% post_url 2026-09-28-reduce-ai-token-usage-part2-tools %}):
+Use built-in agent commands and (optionally) tool-side meters from Part 2:
 
 * **Claude Code:** `/usage`
 * **Gemini CLI:** `/stats`
@@ -529,7 +529,7 @@ Use built-in agent commands and (optionally) tool-side meters from [Part 2]({% p
 * **CLI filter savings (RTK):** `rtk gain` when that tool is installed
 * **Proxy stacks (Headroom / LeanCTX):** their `perf` / savings reports when deployed
 
-Re-check command names in current CLI help—agent surfaces evolve quickly.
+Re-check command names in current CLI help, agent surfaces evolve quickly.
 
 ---
 
@@ -566,19 +566,19 @@ Standardize this concise `AGENTS.md` across all your repositories:
 ## Frequently Asked Questions
 
 **How much can I realistically save on token costs?**
-Results vary widely by repo and agent. In practice, teams often see meaningful cuts from technique-only changes alone: ignore rules + smaller instruction files + fresh sessions + local shell filtering + terse outputs. Larger reductions usually require automating those patterns with tooling (CLI filters, code intelligence, or proxy stacks—catalogued in [Part 2]({% post_url 2026-09-28-reduce-ai-token-usage-part2-tools %})). Treat any headline percentage as a hypothesis until you measure tokens per successful task (§24) on *your* workload.
+Results vary widely by repo and agent. In practice, teams often see meaningful cuts from technique-only changes alone: ignore rules + smaller instruction files + fresh sessions + local shell filtering + terse outputs. Larger reductions usually require automating those patterns with tooling (CLI filters, code intelligence, or proxy stacks, catalogued in Part 2). Treat any headline percentage as a hypothesis until you measure tokens per successful task (§24) on *your* workload.
 
 **Does reducing context hurt code quality?**
-Removing *irrelevant* context (build artifacts, verbose logs, unchanged files) improves quality — models suffer less attention degradation. However, aggressively withholding *relevant* context causes hallucinations. The goal is precision, not starvation.
+Removing *irrelevant* context (build artifacts, verbose logs, unchanged files) improves quality, models suffer less attention degradation. However, aggressively withholding *relevant* context causes hallucinations. The goal is precision, not starvation.
 
 **Do these techniques work with all AI coding agents?**
-The core principles (context hygiene, progressive disclosure, session resets, terse output) apply universally. Specific implementations vary — MCP-based tools require MCP support, prompt caching behavior differs by provider, and some agents have built-in features (Claude Code's `/compact`, Gemini CLI's `/stats`).
+The core principles (context hygiene, progressive disclosure, session resets, terse output) apply universally. Specific implementations vary, MCP-based tools require MCP support, prompt caching behavior differs by provider, and some agents have built-in features (Claude Code's `/compact`, Gemini CLI's `/stats`).
 
 **What's the single highest-impact change I can make today?**
 Configure your ignore files (`.aiignore`, `.cursorignore`, `.geminiignore`) to exclude `node_modules/`, `dist/`, `.terraform/`, and other generated directories. This prevents the agent from scanning thousands of irrelevant files on every session start.
 
 **Is prompt caching free?**
-Cached tokens are significantly discounted versus uncached input (often on the order of provider list discounts up to ~90%—check current price cards), but not free. The key benefit is cost reduction on repeated prefixes — system prompts, MCP schemas, and instruction files that appear on every turn.
+Cached tokens are significantly discounted versus uncached input (often on the order of provider list discounts up to ~90%, check current price cards), but not free. The key benefit is cost reduction on repeated prefixes, system prompts, MCP schemas, and instruction files that appear on every turn.
 
 **How do I measure my current token consumption?**
 Use `/usage` in Claude Code, `/stats` in Gemini CLI, or `npx ccusage` for detailed dollar tracking. If you install CLI filtering tools such as RTK (Part 2), their savings commands (e.g. `rtk gain`) show filter-specific impact.
@@ -589,8 +589,8 @@ Use `/usage` in Claude Code, `/stats` in Gemini CLI, or `npx ccusage` for detail
 
 Now that you have the complete playbook of techniques:
 
-**Continue to [Part 2: Open-Source Tools to Reduce Token Usage in AI Coding Agents]({% post_url 2026-09-28-reduce-ai-token-usage-part2-tools %})** — A detailed catalog and breakdown of top tools (RTK, Headroom, LeanCTX, Graphify, Serena, Ponytail, Caveman, and more).
+**Continue to Part 2: Open-Source Tools to Reduce Token Usage in AI Coding Agents**, A detailed catalog and breakdown of top tools (RTK, Headroom, LeanCTX, Graphify, Serena, Ponytail, Caveman, and more).
 
 ---
 
-*Last verified: September 2026. Agent capabilities and pricing change rapidly — always check official provider documentation.*
+*Last verified: September 2026. Agent capabilities and pricing change rapidly, always check official provider documentation.*

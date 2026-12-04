@@ -15,20 +15,20 @@ image:
 
 **Open-source uptime monitoring** is the practice of deploying self-hosted, vendor-neutral software to continuously probe external endpoints (HTTP, TCP, DNS, and SSL) for availability, latency, and functional correctness. Unlike internal APM or log aggregation platforms, synthetic probers actively answer whether a service is reachable and behaving correctly from the outside world while powering public status pages for incident communication.
 
-Commercial SaaS tools (UptimeRobot, Pingdom, Better Stack) make that easy — until probe volume, custom status-page branding, data privacy, or budget constraints push you toward open source.
+Commercial SaaS tools (UptimeRobot, Pingdom, Better Stack) make that easy, until probe volume, custom status-page branding, data privacy, or budget constraints push you toward open source.
 
 This guide evaluates and compares the **10 leading open-source uptime monitoring tools** that offer active synthetic probing, alerting, and status communication:
 
-1. **[Uptime Kuma](https://github.com/louislam/uptime-kuma)** — The gold standard for UI-first homelab & SMB monitoring.
-2. **[Gatus](https://github.com/TwiN/gatus)** — Ultra-lightweight Go single binary with YAML condition expressions.
-3. **[OpenStatus](https://github.com/openstatusHQ/openstatus)** — Modern Monitoring-as-Code with Terraform, CLI, MCP agents, and Next.js status pages.
-4. **[OneUptime](https://github.com/OneUptime/oneuptime)** — Complete reliability suite replacing Pingdom, Statuspage, PagerDuty, and APM in one deploy.
-5. **[Kener](https://github.com/rajnandan1/kener)** — Sleek SvelteKit status page with monitors-as-code and live SVG badges.
-6. **[Upptime](https://github.com/upptime/upptime)** — Zero-infrastructure, 100% serverless monitor running on GitHub Actions & Pages.
-7. **[UptimeFlare](https://github.com/lyc8503/UptimeFlare)** — Serverless edge prober running across 310+ cities on Cloudflare Workers & Pages.
-8. **[Vigil](https://github.com/valeriansaliou/vigil)** — High-performance Rust microservices status page and prober.
-9. **[Apache HertzBeat](https://github.com/apache/hertzbeat)** — Top-level Apache project for agentless multi-protocol synthetic & infrastructure monitoring.
-10. **[Statping-ng](https://github.com/statping-ng/statping-ng)** — Classic self-hosted status board and prober in a single Go binary.
+1. **[Uptime Kuma](https://github.com/louislam/uptime-kuma)**, The gold standard for UI-first homelab & SMB monitoring.
+2. **[Gatus](https://github.com/TwiN/gatus)**, Ultra-lightweight Go single binary with YAML condition expressions.
+3. **[OpenStatus](https://github.com/openstatusHQ/openstatus)**, Modern Monitoring-as-Code with Terraform, CLI, MCP agents, and Next.js status pages.
+4. **[OneUptime](https://github.com/OneUptime/oneuptime)**, Complete reliability suite replacing Pingdom, Statuspage, PagerDuty, and APM in one deploy.
+5. **[Kener](https://github.com/rajnandan1/kener)**, Sleek SvelteKit status page with monitors-as-code and live SVG badges.
+6. **[Upptime](https://github.com/upptime/upptime)**, Zero-infrastructure, 100% serverless monitor running on GitHub Actions & Pages.
+7. **[UptimeFlare](https://github.com/lyc8503/UptimeFlare)**, Serverless edge prober running across 310+ cities on Cloudflare Workers & Pages.
+8. **[Vigil](https://github.com/valeriansaliou/vigil)**, High-performance Rust microservices status page and prober.
+9. **[Apache HertzBeat](https://github.com/apache/hertzbeat)**, Top-level Apache project for agentless multi-protocol synthetic & infrastructure monitoring.
+10. **[Statping-ng](https://github.com/statping-ng/statping-ng)**, Classic self-hosted status board and prober in a single Go binary.
 
 For full three-signal observability platforms (logs + metrics + traces), see our [open-source observability platform comparison]({% post_url 2026-09-07-open-source-observability-platform-comparison %}). For commercial pricing context, see the [paid observability platforms pricing guide]({% post_url 2026-09-01-paid-observability-platforms-pricing-comparison %}).
 
@@ -42,7 +42,7 @@ For full three-signal observability platforms (logs + metrics + traces), see our
 | **All-in-one: Uptime + Status + On-Call + OTel** | **OneUptime** | OpenStatus | Replaces UptimeRobot + PagerDuty + Statuspage in a single unified deployment |
 | **Modern SvelteKit status page + live badges** | **Kener** | OpenStatus | Sleek design, monitors-as-code (JSON/YAML), embeddable live SVG badges |
 | **Zero-infrastructure / 100% serverless on GitHub** | **Upptime** | UptimeFlare | Runs entirely on GitHub Actions cron schedules; commits data to Git and publishes to Pages |
-| **Global multi-region edge probing ($0 servers)** | **UptimeFlare** | Upptime | Probes from 310+ Cloudflare edge cities; runs on Cloudflare Workers + KV free tier |
+| **Global multi-region edge probing ($0 servers)** | **UptimeFlare** | Upptime | Probes from 310+ Cloudflare edge cities; runs on Cloudflare Workers + D1/KV free tier |
 | **Ultra-lightweight microservices prober (<25MB RAM)** | **Vigil** | Gatus | Native Rust binary, microservice push agents, ultra-low resource footprint |
 | **Enterprise agentless & multi-protocol checks** | **Apache HertzBeat** | OneUptime | HTTP, JMX, SNMP, JDBC, SSH probers with AI diagnostics and clustering |
 
@@ -64,13 +64,13 @@ To qualify for this comparison, tools had to meet four strict criteria:
 
 To keep the comparison practically actionable, we deliberately exclude three adjacent categories:
 
-1. **Traditional Network Management Systems (NMS) — [Zabbix](https://github.com/zabbix/zabbix), [Nagios Core](https://github.com/NagiosEnterprises/nagioscore), [LibreNMS](https://github.com/librenms/librenms), [Icinga 2](https://github.com/Icinga/icinga2):**  
+1. **Traditional Network Management Systems (NMS), [Zabbix](https://github.com/zabbix/zabbix), [Nagios Core](https://github.com/NagiosEnterprises/nagioscore), [LibreNMS](https://github.com/librenms/librenms), [Icinga 2](https://github.com/Icinga/icinga2):**  
    These are enterprise infrastructure monitoring suites focused on SNMP polling, switch port health, server CPU/memory agents, and hardware sensors. While they can ping URLs, they lack developer-friendly public status pages, subscriber email/SMS workflows, modern UI branding, and GitOps workflows.
-2. **Headless Metric Exporters — [Prometheus Blackbox Exporter](https://github.com/prometheus/blackbox_exporter):**  
+2. **Headless Metric Exporters, [Prometheus Blackbox Exporter](https://github.com/prometheus/blackbox_exporter):**  
    Blackbox Exporter is the industry standard for probing HTTP, DNS, TCP, ICMP, and gRPC endpoints in Kubernetes. However, it is an exporter that generates Prometheus metrics, not a status communication product. (See [FAQ](#faq) for how to use it alongside status tools).
-3. **Inverted / Cron Heartbeat Monitors — [Healthchecks](https://github.com/healthchecks/healthchecks):**  
+3. **Inverted / Cron Heartbeat Monitors, [Healthchecks](https://github.com/healthchecks/healthchecks):**  
    Healthchecks is a dead-man's snitch: your backup scripts and background cron jobs ping *it*. If a job goes silent, it alerts. This is the inverse of active outward synthetic probing.
-4. **Static Status Page Generators without Probers — [Cachet](https://github.com/cachethq/cachet), [cState](https://github.com/cstate/cstate):**  
+4. **Static Status Page Generators without Probers, [Cachet](https://github.com/cachethq/cachet), [cState](https://github.com/cstate/cstate):**  
    These provide incident communication frontends but require third-party scripts or manual API calls to report uptime.
 
 ## Legend
@@ -87,16 +87,16 @@ To keep the comparison practically actionable, we deliberately exclude three adj
 
 | Tool | Primary Language / Stack | Storage / State | License | GitHub Stars (Sep 2026) | MCP / AI Agents | Primary Persona |
 | ---- | ------------------------ | --------------- | ------- | ----------------------- | :-------------: | --------------- |
-| **[Uptime Kuma](https://github.com/louislam/uptime-kuma)** | Node.js + Vue.js | SQLite (local volume) | MIT | ⭐ ~92.0k | ◐ Community | Homelabber, SMB, UI-first DevOps |
-| **[Gatus](https://github.com/TwiN/gatus)** | Go | Memory / SQLite / PostgreSQL | Apache 2.0 | ⭐ ~12.2k | — | SRE, Kubernetes / GitOps Engineer |
-| **[OpenStatus](https://github.com/openstatusHQ/openstatus)** | TypeScript (Next.js) | Turso (libSQL) + Tinybird | AGPL-3.0 | ⭐ ~9.2k | ⭐ Official | Modern Web Dev, Platform Engineer |
-| **[OneUptime](https://github.com/OneUptime/oneuptime)** | TypeScript | PostgreSQL + ClickHouse | Apache 2.0 (+ EE) | ⭐ ~7.7k | ⭐ Official | SRE Team, Reliability Org |
-| **[Kener](https://github.com/rajnandan1/kener)** | TypeScript (SvelteKit + Node.js) | SQLite / JSON configs | MIT | ⭐ ~4.2k | — | Developer, Product Team |
-| **[Upptime](https://github.com/upptime/upptime)** | TypeScript / GitHub Actions | Git Repository / GitHub Issues | MIT | ⭐ ~16.5k | ◐ Copilot Actions | Indie Hacker, Open Source Maintainer |
-| **[UptimeFlare](https://github.com/lyc8503/UptimeFlare)** | TypeScript / Cloudflare Workers | Cloudflare KV | MIT | ⭐ ~3.6k | — | Jamstack Dev, Zero-Budget Operator |
-| **[Vigil](https://github.com/valeriansaliou/vigil)** | Rust | In-memory + local config | MPL-2.0 | ⭐ ~4.7k | — | Microservice Architect, Systems Dev |
-| **[Apache HertzBeat](https://github.com/apache/hertzbeat)** | Java (Spring Boot) + Vue | H2 / MySQL / VictoriaMetrics | Apache 2.0 | ⭐ ~5.6k | ⭐ Official | Enterprise IT, Multi-Protocol Ops |
-| **[Statping-ng](https://github.com/statping-ng/statping-ng)** | Go + Vue.js | SQLite / MySQL / PostgreSQL | GPL-3.0 | ⭐ ~2.2k | — | Self-Host Enthusiast, Classic Ops |
+| **Uptime Kuma** | Node.js + Vue.js | SQLite (local volume) | MIT | ⭐ ~92.0k | ◐ Community | Homelabber, SMB, UI-first DevOps |
+| **Gatus** | Go | Memory / SQLite / PostgreSQL | Apache 2.0 | ⭐ ~12.2k | — | SRE, Kubernetes / GitOps Engineer |
+| **OpenStatus** | TypeScript (Next.js) | Turso (libSQL) + Tinybird | AGPL-3.0 | ⭐ ~9.2k | ⭐ Official | Modern Web Dev, Platform Engineer |
+| **OneUptime** | TypeScript | PostgreSQL + ClickHouse | Apache 2.0 (+ EE) | ⭐ ~7.7k | ⭐ Official | SRE Team, Reliability Org |
+| **Kener** | TypeScript (SvelteKit + Node.js) | SQLite / JSON configs | MIT | ⭐ ~4.2k | — | Developer, Product Team |
+| **Upptime** | TypeScript / GitHub Actions | Git Repository / GitHub Issues | MIT | ⭐ ~16.5k | ◐ Copilot Actions | Indie Hacker, Open Source Maintainer |
+| **UptimeFlare** | TypeScript / Cloudflare Workers | Cloudflare KV | MIT | ⭐ ~3.6k | — | Jamstack Dev, Zero-Budget Operator |
+| **Vigil** | Rust | In-memory + local config | MPL-2.0 | ⭐ ~4.7k | — | Microservice Architect, Systems Dev |
+| **Apache HertzBeat** | Java (Spring Boot) + Vue | H2 / MySQL / VictoriaMetrics | Apache 2.0 | ⭐ ~5.6k | ⭐ Official | Enterprise IT, Multi-Protocol Ops |
+| **Statping-ng** | Go + Vue.js | SQLite / MySQL / PostgreSQL | GPL-3.0 | ⭐ ~2.2k | — | Self-Host Enthusiast, Classic Ops |
 
 ## Architectural Archetypes
 
@@ -117,7 +117,7 @@ flowchart TD
 
     subgraph S3["3. Zero-Server / Edge Probers"]
         UP["Upptime<br/>(GitHub Actions + Pages)"]
-        UF["UptimeFlare<br/>(Cloudflare Workers + KV)"]
+        UF["UptimeFlare<br/>(Cloudflare Workers + D1/KV)"]
     end
 
     subgraph S4["4. Full Reliability & Enterprise Suites"]
@@ -213,7 +213,7 @@ flowchart TD
 | **Hot Reload Config** | Live UI | ✅ Live reload | ✅ CI sync | ✅ Live UI | ✅ Live reload | ✅ Commit trigger | ✅ Worker deploy | ✅ Service reload | ✅ | ◐ |
 | **Terraform Provider** | — | — | ⭐ Official | ◐ Community | — | — | — | — | — | — |
 | **Model Context Protocol (MCP)** | ◐ Community bridge | — | ⭐ Official (`/mcp`) | ⭐ Official (`/MCP`) | — | — | — | — | ⭐ Official (Native) | — |
-| **Typed REST/GraphQL API** | ✅ | ✅ | ⭐ Typed API | ⭐ Comprehensive | ✅ REST API | ◐ GitHub API | ◐ Cloudflare API | ✅ REST API | ⭐ OpenAPI | ✅ REST API |
+| **Typed REST/GraphQL API** | ✅ | ✅ | ⭐ Typed API | ⭐ Full-featured | ✅ REST API | ◐ GitHub API | ◐ Cloudflare API | ✅ REST API | ⭐ OpenAPI | ✅ REST API |
 | **Learning Curve** | Lowest | Low | Medium | High | Low | Lowest | Low | Low | Medium | Low |
 
 **Key Insights:**
@@ -231,7 +231,7 @@ flowchart TD
 | Dimension | Uptime Kuma | Gatus | OpenStatus | OneUptime | Kener | Upptime | UptimeFlare | Vigil | HertzBeat | Statping-ng |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Runtime Stack** | Node.js + Vue | Go Binary | Next.js + Bun/Node | Node / TS Services | Node.js / SvelteKit | GitHub Actions | CF Workers | Rust Binary | Java / Spring Boot | Go Binary |
-| **External Database** | None (SQLite) | None (or PG) | Turso / Tinybird | PG + ClickHouse | None (SQLite) | None (Git) | Cloudflare KV | None (RAM) | H2 (or PG/MySQL) | None (or PG/MySQL) |
+| **External Database** | None (SQLite) | None (or PG) | Turso / Tinybird | PG + ClickHouse | None (SQLite) | None (Git) | Cloudflare D1 / KV | None (RAM) | H2 (or PG/MySQL) | None (or PG/MySQL) |
 | **Local RAM Footprint** | ~150–300 MB | ⭐ ~15–30 MB | ~250–500 MB | 2–4 GB+ | ~50–150 MB | **0 MB (Serverless)** | **0 MB (Serverless)** | ⭐ ~10–25 MB | ~500 MB – 1 GB | ~50–100 MB |
 | **High Availability (HA)** | — Single writer | ◐ Remote push | ✅ Distributed | ✅ K8s Helm | ◐ Multi-worker | ⭐ GitHub infra | ⭐ Cloudflare edge | ◐ Reporters | ✅ Cluster mode | ◐ |
 | **Server Required?** | Yes (VPS) | Yes (VPS/K8s) | Yes (or Cloud) | Yes (Cluster/VPS) | Yes (VPS) | **No** | **No** | Yes (VPS/Binary) | Yes (VPS/Cluster) | Yes (VPS) |
@@ -349,10 +349,10 @@ Pick **Uptime Kuma** if you prioritize 90+ notification integrations, interactiv
 
 ## Honorable Mentions & Specialized Alternatives
 
-- **[Cachet](https://github.com/cachethq/cachet)** (PHP/Laravel) — The veteran open-source status page system. A major v3 rewrite modernizes the platform for enterprise incident communication.
-- **[cState](https://github.com/cstate/cstate)** (Hugo/Jamstack) — Ultra-fast, minimal static status page generator deployed to Netlify or GitHub Pages without server-side compute.
-- **[Healthchecks](https://github.com/healthchecks/healthchecks)** (Python/Django) — The premier open-source "dead-man's snitch" for monitoring cron jobs, backups, and scheduled tasks.
-- **[Statusnook](https://github.com/goksan/statusnook)** (Go/Docker) — 1-click deployable status page solution for lightweight infrastructure.
+- **Cachet** (PHP/Laravel), The veteran open-source status page system. A major v3 rewrite modernizes the platform for enterprise incident communication.
+- **cState** (Hugo/Jamstack), Ultra-fast, minimal static status page generator deployed to Netlify or GitHub Pages without server-side compute.
+- **Healthchecks** (Python/Django), The premier open-source "dead-man's snitch" for monitoring cron jobs, backups, and scheduled tasks.
+- **[Statusnook](https://github.com/goksan/statusnook)** (Go/Docker), 1-click deployable status page solution for lightweight infrastructure.
 
 ---
 
@@ -360,38 +360,33 @@ Pick **Uptime Kuma** if you prioritize 90+ notification integrations, interactiv
 
 > ### 🧭 The Complete Observability Guide & Comparison Series
 >
-> - **Unified Platforms:** [Open-Source Observability Platforms Compared]({% post_url 2026-09-07-open-source-observability-platform-comparison %})
+> - **Unified Platforms:** Open-Source Observability Platforms Compared
 > - **Hands-On Testing:** [Benchmarking Open-Source Observability: Real Hardware & Ingestion Numbers]({% post_url 2026-09-02-open-source-observability-benchmark %})
-> - **Cost & Licensing Analysis:** [Paid Observability Platforms & Enterprise Pricing Comparison]({% post_url 2026-09-01-paid-observability-platforms-pricing-comparison %})
+> - **Cost & Licensing Analysis:** Paid Observability Platforms & Enterprise Pricing Comparison
 > - **Deep-Dive Specialized Signal Guides:**
 >   - **Logging:** [Open-Source Log Management Tools Compared (Loki, VictoriaLogs, Parseable, CLP)]({% post_url 2026-09-06-open-source-log-management-tools-compared %})
 >   - **Metrics & TSDBs:** [Open-Source Metrics Tools & Time-Series DBs Compared]({% post_url 2026-09-05-open-source-metrics-tools-compared %})
 >   - **Distributed Tracing:** [Open-Source Distributed Tracing Tools Compared (Jaeger, Tempo, Zipkin)]({% post_url 2026-09-04-open-source-distributed-tracing-tools-compared %})
 >   - **Continuous Profiling:** [Open-Source Continuous Profiling Tools Compared (Pyroscope, Parca, Perforator)]({% post_url 2026-09-03-open-source-continuous-profiling-tools-compared %})
->   - **Uptime & Status:** [10 Best Open-Source Uptime Monitoring Tools Compared]({% post_url 2026-10-07-open-source-uptime-monitoring-tools-compared %}) *(This Guide)*
+>   - **Uptime & Status:** **10 Best Open-Source Uptime Monitoring Tools Compared** *(This Guide)*
 {: .prompt-info }
 
 ---
 
 ## References
 
-### Official Projects & Repositories
+GitHub repositories are linked inline on their first mention above. Official project websites and documentation:
 
-- **Uptime Kuma:** [Website](https://uptime.kuma.pet){:target="_blank" rel="noopener"} · [GitHub](https://github.com/louislam/uptime-kuma){:target="_blank" rel="noopener"}
-- **Gatus:** [Website](https://gatus.io/){:target="_blank" rel="noopener"} · [GitHub](https://github.com/TwiN/gatus){:target="_blank" rel="noopener"}
-- **OpenStatus:** [Website](https://openstatus.dev){:target="_blank" rel="noopener"} · [GitHub](https://github.com/openstatusHQ/openstatus){:target="_blank" rel="noopener"} · [Docs](https://docs.openstatus.dev/){:target="_blank" rel="noopener"}
-- **OneUptime:** [Website](https://oneuptime.com){:target="_blank" rel="noopener"} · [GitHub](https://github.com/OneUptime/oneuptime){:target="_blank" rel="noopener"} · [Docs](https://oneuptime.com/docs){:target="_blank" rel="noopener"}
-- **Kener:** [Website](https://kener.ing){:target="_blank" rel="noopener"} · [GitHub](https://github.com/rajnandan1/kener){:target="_blank" rel="noopener"} · [Docs](https://kener.ing/docs){:target="_blank" rel="noopener"}
-- **Upptime:** [Website](https://upptime.js.org){:target="_blank" rel="noopener"} · [GitHub](https://github.com/upptime/upptime){:target="_blank" rel="noopener"}
-- **UptimeFlare:** [GitHub](https://github.com/lyc8503/UptimeFlare){:target="_blank" rel="noopener"}
-- **Vigil:** [GitHub](https://github.com/valeriansaliou/vigil){:target="_blank" rel="noopener"}
-- **Apache HertzBeat:** [Website](https://hertzbeat.apache.org){:target="_blank" rel="noopener"} · [GitHub](https://github.com/apache/hertzbeat){:target="_blank" rel="noopener"}
-- **Statping-ng:** [GitHub](https://github.com/statping-ng/statping-ng){:target="_blank" rel="noopener"}
-- **Prometheus Blackbox Exporter:** [GitHub](https://github.com/prometheus/blackbox_exporter){:target="_blank" rel="noopener"}
-- **Healthchecks:** [Website](https://healthchecks.io){:target="_blank" rel="noopener"} · [GitHub](https://github.com/healthchecks/healthchecks){:target="_blank" rel="noopener"}
-- **Cachet:** [Website](https://cachethq.com){:target="_blank" rel="noopener"} · [GitHub](https://github.com/cachethq/cachet){:target="_blank" rel="noopener"}
-- **cState:** [GitHub](https://github.com/cstate/cstate){:target="_blank" rel="noopener"}
+- **Uptime Kuma:** [Website](https://uptime.kuma.pet){:target="_blank" rel="noopener"}
+- **Gatus:** [Website](https://gatus.io/){:target="_blank" rel="noopener"}
+- **OpenStatus:** [Website](https://openstatus.dev){:target="_blank" rel="noopener"} · [Docs](https://docs.openstatus.dev/){:target="_blank" rel="noopener"}
+- **OneUptime:** [Website](https://oneuptime.com){:target="_blank" rel="noopener"} · [Docs](https://oneuptime.com/docs){:target="_blank" rel="noopener"}
+- **Kener:** [Website](https://kener.ing){:target="_blank" rel="noopener"} · [Docs](https://kener.ing/docs){:target="_blank" rel="noopener"}
+- **Upptime:** [Website](https://upptime.js.org){:target="_blank" rel="noopener"}
+- **Apache HertzBeat:** [Website](https://hertzbeat.apache.org){:target="_blank" rel="noopener"}
+- **Healthchecks:** [Website](https://healthchecks.io){:target="_blank" rel="noopener"}
+- **Cachet:** [Website](https://cachethq.com){:target="_blank" rel="noopener"}
 
 ---
 
-*Last verified: September 2026. Star counts, features, and licensing change — always check official repositories and docs before adopting.*
+*Last verified: September 2026. Star counts, features, and licensing change, always check official repositories and docs before adopting.*

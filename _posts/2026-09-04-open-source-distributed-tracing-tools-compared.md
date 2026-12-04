@@ -12,11 +12,11 @@ image:
   alt: Open Source Distributed Tracing Tools Compared
 ---
 
-Which open-source distributed tracing backend should you self-host in 2026? This article compares dedicated trace backends (Jaeger v2, Grafana Tempo, Zipkin), auto-instrumentation tools (OpenTelemetry Operator, Odigos, eBPF), trace collectors (OpenTelemetry Collector, Alloy), language SDKs, and developer tools — covering architecture, query capabilities, storage backends, sampling strategies, span-derived metrics, and operational complexity.
+Which open-source distributed tracing backend should you self-host in 2026? This article compares dedicated trace backends (Jaeger v2, Grafana Tempo, Zipkin), auto-instrumentation tools (OpenTelemetry Operator, Odigos, eBPF), trace collectors (OpenTelemetry Collector, Alloy), language SDKs, and developer tools, covering architecture, query capabilities, storage backends, sampling strategies, span-derived metrics, and operational complexity.
 
 > A trace is a debugging session you didn't know you'd need. (On commercial APM, trace retention and host surcharges quickly add up; see our [paid observability pricing breakdown]({% post_url 2026-09-01-paid-observability-platforms-pricing-comparison %})). The right self-hosted tracing backend makes the difference between finding root cause in 30 seconds or 30 minutes.
 
-### TL;DR — Quick Recommendations
+## TL;DR — Quick Recommendations
 
 | Use case | Best fit | Runner-up |
 | :--- | :--- | :--- |
@@ -32,9 +32,9 @@ Which open-source distributed tracing backend should you self-host in 2026? This
 
 > Jump to [Section 1](#section-1-dedicated-open-source-tracing-backends) for backend comparison or [When to Use What](#when-to-use-what) for the full decision table.
 
-This article focuses exclusively on **open-source, self-hostable distributed tracing tools** — no mandatory commercial licenses, no mandatory SaaS accounts. The tracing ecosystem includes backends, collectors, auto-instrumentation, SDKs, and developer tools.
+This article focuses exclusively on **open-source, self-hostable distributed tracing tools**, no mandatory commercial licenses, no mandatory SaaS accounts. The tracing ecosystem includes backends, collectors, auto-instrumentation, SDKs, and developer tools.
 
-**Excluded from the primary benchmark:** Multi-signal observability platforms (SigNoz, OpenObserve, ClickStack, Uptrace, Coroot, DeepFlow, Sentry) — these support tracing but are broader APM/observability systems. For full-platform comparisons, see our companion guide [Open-Source Observability Platforms Compared]({% post_url 2026-09-07-open-source-observability-platform-comparison %}). For empirical trace throughput, storage compaction, and span lookup benchmarks under load, see [Benchmarking Open-Source Observability]({% post_url 2026-09-02-open-source-observability-benchmark %}).
+**Excluded from the primary benchmark:** Multi-signal observability platforms (SigNoz, OpenObserve, ClickStack, Uptrace, Coroot, DeepFlow, Sentry), these support tracing but are broader APM/observability systems. For full-platform comparisons, see our companion guide [Open-Source Observability Platforms Compared]({% post_url 2026-09-07-open-source-observability-platform-comparison %}). For empirical trace throughput, storage compaction, and span lookup benchmarks under load, see [Benchmarking Open-Source Observability]({% post_url 2026-09-02-open-source-observability-benchmark %}).
 
 ---
 
@@ -98,7 +98,7 @@ This article focuses exclusively on **open-source, self-hostable distributed tra
 
 ## Section 1: Dedicated Open-Source Tracing Backends
 
-These are the closest equivalents to each other — purpose-built distributed trace storage and query systems.
+These are the closest equivalents to each other, purpose-built distributed trace storage and query systems.
 
 ### The Candidates
 
@@ -203,7 +203,7 @@ flowchart TB
 | **Regex on attributes** | ✅ (ES/OS) | ✅ (TraceQL `=~`) | ◐ |
 | **Query language expressiveness** | Medium | ⭐ (High — TraceQL) | Low |
 
-**Key insight:** Tempo's TraceQL is the most expressive open-source trace query language — it supports structural queries across span relationships (parent/child, sibling), duration comparisons, and aggregation. Jaeger's search power depends heavily on the storage backend (Elasticsearch/OpenSearch >> Cassandra >> Badger). Zipkin keeps it simple.
+**Key insight:** Tempo's TraceQL is the most expressive open-source trace query language, it supports structural queries across span relationships (parent/child, sibling), duration comparisons, and aggregation. Jaeger's search power depends heavily on the storage backend (Elasticsearch/OpenSearch >> Cassandra >> Badger). Zipkin keeps it simple.
 
 ### Storage Backends
 
@@ -230,7 +230,7 @@ flowchart TB
 | **Remote sampling config** | ⭐ (sampling strategies API) | — | ✅ (HTTP endpoint) |
 | **Per-endpoint policies** | ⭐ | ◐ | ◐ |
 
-**Key insight:** Jaeger v2 has the most mature built-in sampling controller — adaptive sampling adjusts per-service/per-endpoint rates based on traffic volume. Tempo and Zipkin delegate most sampling decisions to the OpenTelemetry Collector's `tail_sampling` processor, which is powerful but lives outside the backend.
+**Key insight:** Jaeger v2 has the most mature built-in sampling controller, adaptive sampling adjusts per-service/per-endpoint rates based on traffic volume. Tempo and Zipkin delegate most sampling decisions to the OpenTelemetry Collector's `tail_sampling` processor, which is powerful but lives outside the backend.
 
 ### Span-Derived Metrics & Service Graphs
 
@@ -303,7 +303,7 @@ These support traces but are not trace-only systems. They belong in an "all-in-o
 
 </div>
 
-> **Sentry's tracing niche:** While historically built for error tracking, self-hosted Sentry has expanded into distributed tracing with native OTLP trace ingestion via Sentry Relay. Its core strength is code-level triage — linking a failing span directly to an unhandled exception, stack trace, and frontend Session Replay. However, self-hosting requires significant infrastructure (20+ containers, Kafka, ClickHouse, Snuba) and it uses the source-available FSL-1.1 license rather than pure OSI open-source.
+> **Sentry's tracing niche:** While historically built for error tracking, self-hosted Sentry has expanded into distributed tracing with native OTLP trace ingestion via Sentry Relay. Its core strength is code-level triage, linking a failing span directly to an unhandled exception, stack trace, and frontend Session Replay. However, self-hosting requires significant infrastructure (20+ containers, Kafka, ClickHouse, Snuba) and it uses the source-available FSL-1.1 license rather than pure OSI open-source.
 >
 > **Note:** Do not put these broader multi-signal platforms in the primary Jaeger/Tempo/Zipkin benchmark.
 
@@ -320,11 +320,11 @@ These receive, batch, enrich, filter, sample, and export traces. They do not nor
 | **[OpenTelemetry Collector](https://github.com/open-telemetry/opentelemetry-collector)** | Apache 2.0 | Receive, process, sample, route, export (⭐ 4.7k · Since 2019 · **CNCF Graduated**) |
 | **[OpenTelemetry Collector Contrib](https://github.com/open-telemetry/opentelemetry-collector-contrib)** | Apache 2.0 | Additional receivers, processors, exporters, connectors (⭐ 3.2k · Since 2019 · **CNCF**) |
 | **[Grafana Alloy](https://github.com/grafana/alloy)** | Apache 2.0 | OTel-compatible collection and processing (⭐ 1.5k · Since 2024) |
-| **[Jaeger v2 Collector](https://github.com/jaegertracing/jaeger)** | Apache 2.0 | Trace-specific OTel Collector distribution (⭐ 21k · **CNCF Graduated**) |
+| **Jaeger v2 Collector** | Apache 2.0 | Trace-specific OTel Collector distribution (⭐ 21k · **CNCF Graduated**) |
 | **[Vector](https://github.com/vectordotdev/vector)** | MPL 2.0 | Routes multiple telemetry signals including traces (⭐ 18.5k · Since 2019) |
-| **[Fluent Bit](https://github.com/fluent/fluent-bit)** | Apache 2.0 | Supports OpenTelemetry ingestion and forwarding (⭐ 6k · Since 2014 · **CNCF Incubating**) |
+| **[Fluent Bit](https://github.com/fluent/fluent-bit)** | Apache 2.0 | Supports OpenTelemetry ingestion and forwarding (⭐ 6k · Since 2014 · **CNCF Graduated**) |
 | **[Apache NiFi](https://github.com/apache/nifi)** | Apache 2.0 | Generic pipelines; can transport trace records (⭐ 5k · Since 2014) |
-| **[OpenTelemetry eBPF Instrumentation](https://github.com/open-telemetry/opentelemetry-ebpf-profiler)** | Apache 2.0 / GPL (eBPF) | Zero-code traces and metrics (⭐ 800+ · Since 2023 · **CNCF**) |
+| **[OpenTelemetry eBPF Instrumentation](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation)** | Apache 2.0 / GPL (eBPF) | Zero-code traces and metrics (⭐ 800+ · Since 2023 · **CNCF**) |
 
 ### Important Collector Components
 
@@ -356,7 +356,7 @@ flowchart TD
     D --> F["Prometheus-compatible metrics<br/>(via span-metrics connector)"]
 ```
 
-> **Signal Correlation Note:** Using the OpenTelemetry collector's span-metrics connector allows generating RED (Rate, Errors, Duration) metrics from trace spans, routing them directly into TSDBs like [Prometheus or VictoriaMetrics]({% post_url 2026-09-05-open-source-metrics-tools-compared %}). Furthermore, injecting `trace_id` attributes into log records enables one-click jumps to traces from log platforms like [Loki or VictoriaLogs]({% post_url 2026-09-06-open-source-log-management-tools-compared %}).
+> **Signal Correlation Note:** Using the OpenTelemetry collector's span-metrics connector allows generating RED (Rate, Errors, Duration) metrics from trace spans, routing them directly into TSDBs like [Prometheus or VictoriaMetrics]({% post_url 2026-09-05-open-source-metrics-tools-compared %}). Injecting `trace_id` attributes into log records enables one-click jumps to traces from log platforms like [Loki or VictoriaLogs]({% post_url 2026-09-06-open-source-log-management-tools-compared %}).
 
 ---
 
@@ -370,7 +370,7 @@ flowchart TD
 | :--- | :--- | :--- | :--- |
 | **[OpenTelemetry Operator](https://github.com/open-telemetry/opentelemetry-operator)** | Apache 2.0 | Injects language agents in Kubernetes | Java, .NET, Node.js, Python, Go (⭐ 1.2k · Since 2020 · **CNCF**) |
 | **[Odigos](https://github.com/odigos-io/odigos)** | Apache 2.0 | eBPF + language instrumentation | Java, Python, .NET, Node.js, Go (⭐ 3.4k · Since 2022) |
-| **[OpenTelemetry eBPF Instrumentation (OBI)](https://github.com/open-telemetry/opentelemetry-ebpf-profiler)** | Apache 2.0 / GPL (eBPF) | Kernel-level zero-code instrumentation | Java, .NET, Go, Python, Ruby, Node.js, native (Since 2023 · **CNCF**) |
+| **OpenTelemetry eBPF Instrumentation (OBI)** | Apache 2.0 / GPL (eBPF) | Kernel-level zero-code instrumentation | Java, .NET, Go, Python, Ruby, Node.js, native (Since 2023 · **CNCF**) |
 | **[Grafana Beyla](https://github.com/grafana/beyla)** | Apache 2.0 | eBPF | Being superseded/evolved through OTel eBPF Instrumentation (⭐ 1.5k · Since 2023) |
 | **[Pixie](https://github.com/pixie-io/pixie)** | Apache 2.0 | eBPF-based Kubernetes visibility | Language-independent protocols (⭐ 5.6k · Since 2020 · **CNCF Sandbox**) |
 | **[Cilium Hubble](https://github.com/cilium/hubble)** | Apache 2.0 | eBPF network-flow visibility | Network-level (not full application tracing) (⭐ 3.6k · Since 2019 · **CNCF**) |
@@ -444,7 +444,7 @@ Use Micrometer Tracing when the application is already based on Spring Boot and 
 | **[Malabi](https://github.com/aspecto-io/malabi)** | Apache 2.0 | Trace-based testing for Node.js |
 | **[otel-arrow](https://github.com/open-telemetry/otel-arrow)** | Apache 2.0 | Experimental efficient telemetry transport |
 
-> **Tracetest note:** Tracetest's repository provides an open-source core suitable for local/hobby use. Its current production self-hosted offering has commercial licensing considerations. Qualify before treating as unrestricted OSS. [Tracetest repo](https://github.com/kubeshop/tracetest).
+> **Tracetest note:** Tracetest's repository provides an open-source core suitable for local/hobby use. Its current production self-hosted offering has commercial licensing considerations. Qualify before treating as unrestricted OSS. Tracetest repo.
 
 ---
 
@@ -540,7 +540,7 @@ Alertmanager
 
 ### Unified Observability Platforms with Tracing
 
-- Evaluated in our companion guide [Open-Source Observability Platforms Compared]({% post_url 2026-09-07-open-source-observability-platform-comparison %}): SkyWalking, SigNoz, VictoriaTraces, Uptrace, OpenObserve, ClickStack, Coroot, DeepFlow, Pinpoint, OpenSearch, OneUptime, Sentry.
+- Evaluated in our companion guide Open-Source Observability Platforms Compared: SkyWalking, SigNoz, VictoriaTraces, Uptrace, OpenObserve, ClickStack, Coroot, DeepFlow, Pinpoint, OpenSearch, OneUptime, Sentry.
 
 ---
 
@@ -553,10 +553,10 @@ Alertmanager
 Use **Jaeger v2** if you want a self-contained system with built-in UI, adaptive sampling, and existing Elasticsearch/Cassandra infrastructure. Use **Tempo** if you already use Grafana, want object-storage-native architecture, need TraceQL structural queries, or want built-in span-derived metrics. Both handle 100k+ spans/sec.
 
 **Is Zipkin still relevant in 2026?**
-Zipkin remains the simplest tracing backend — a single JAR file with a built-in UI. It's ideal for small teams, development environments, or organizations that need minimal operational overhead. For production at scale, Jaeger v2 or Tempo offer better query capabilities and throughput.
+Zipkin remains the simplest tracing backend, a single JAR file with a built-in UI. It's ideal for small teams, development environments, or organizations that need minimal operational overhead. For production at scale, Jaeger v2 or Tempo offer better query capabilities and throughput.
 
 **What is TraceQL?**
-TraceQL is Grafana Tempo's purpose-built trace query language. It supports structural queries across span parent/child relationships (`{ .http.method = "GET" } >> { status = error }`), duration filters, regex on attributes, and aggregation — making it the most expressive open-source trace query language available.
+TraceQL is Grafana Tempo's purpose-built trace query language. It supports structural queries across span parent/child relationships (`{ .http.method = "GET" } >> { status = error }`), duration filters, regex on attributes, and aggregation, making it the most expressive open-source trace query language available.
 
 **How do I get alerts from traces?**
 Tracing backends don't alert directly. Use the **OpenTelemetry Collector's span-metrics connector** to generate RED metrics (Rate, Error, Duration) from spans, export them to Prometheus/VictoriaMetrics, and alert via Alertmanager. Tempo also has a built-in metrics-generator for this purpose.
@@ -566,13 +566,13 @@ Jaeger v1 reached end of life on December 31, 2025. Jaeger v2 is a complete rewr
 
 > ### 🧭 The Complete Observability Guide & Comparison Series
 >
-> - **Unified Platforms:** [Open-Source Observability Platforms Compared]({% post_url 2026-09-07-open-source-observability-platform-comparison %})
-> - **Hands-On Testing:** [Benchmarking Open-Source Observability: Real Hardware & Ingestion Numbers]({% post_url 2026-09-02-open-source-observability-benchmark %})
-> - **Cost & Licensing Analysis:** [Paid Observability Platforms & Enterprise Pricing Comparison]({% post_url 2026-09-01-paid-observability-platforms-pricing-comparison %})
+> - **Unified Platforms:** Open-Source Observability Platforms Compared
+> - **Hands-On Testing:** Benchmarking Open-Source Observability: Real Hardware & Ingestion Numbers
+> - **Cost & Licensing Analysis:** Paid Observability Platforms & Enterprise Pricing Comparison
 > - **Deep-Dive Specialized Signal Guides:**
->   - **Logging:** [Open-Source Log Management Tools Compared (Loki, VictoriaLogs, Parseable, CLP)]({% post_url 2026-09-06-open-source-log-management-tools-compared %})
->   - **Metrics & TSDBs:** [Open-Source Metrics Tools & Time-Series DBs Compared]({% post_url 2026-09-05-open-source-metrics-tools-compared %})
->   - **Distributed Tracing:** [Open-Source Distributed Tracing Tools Compared (Jaeger, Tempo, Zipkin)]({% post_url 2026-09-04-open-source-distributed-tracing-tools-compared %})
+>   - **Logging:** Open-Source Log Management Tools Compared (Loki, VictoriaLogs, Parseable, CLP)
+>   - **Metrics & TSDBs:** Open-Source Metrics Tools & Time-Series DBs Compared
+>   - **Distributed Tracing:** **Open-Source Distributed Tracing Tools Compared (Jaeger, Tempo, Zipkin)** *(this guide)*
 >   - **Continuous Profiling:** [Open-Source Continuous Profiling Tools Compared (Pyroscope, Parca, Perforator)]({% post_url 2026-09-03-open-source-continuous-profiling-tools-compared %})
 >   - **Uptime & Status:** [10 Best Open-Source Uptime Monitoring Tools Compared]({% post_url 2026-10-07-open-source-uptime-monitoring-tools-compared %})
 {: .prompt-info }
@@ -581,6 +581,8 @@ Jaeger v1 reached end of life on December 31, 2025. Jaeger v2 is a complete rewr
 
 ## References
 
+Repositories and project homepages are linked inline on their first mention above. Additional official documentation links:
+
 ### Dedicated Trace Backends
 
 - [Jaeger v2 Documentation](https://www.jaegertracing.io/docs/latest/)
@@ -588,23 +590,17 @@ Jaeger v1 reached end of life on December 31, 2025. Jaeger v2 is a complete rewr
 - [Grafana Tempo Documentation](https://grafana.com/docs/tempo/latest/)
 - [Tempo Block Format](https://grafana.com/docs/tempo/latest/reference-tempo-architecture/block-format/)
 - [Zipkin Documentation](https://zipkin.io/)
-- [Zipkin Repository](https://github.com/openzipkin/zipkin)
-- [Hypertrace](https://github.com/hypertrace/hypertrace)
 - [VictoriaTraces](https://github.com/VictoriaMetrics/VictoriaTraces)
 
 ### Collection & Processing
 
 - [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/)
-- [OpenTelemetry Collector Contrib](https://github.com/open-telemetry/opentelemetry-collector-contrib)
 - [Grafana Alloy](https://grafana.com/docs/alloy/latest/)
 - [Vector](https://vector.dev/docs/)
 
 ### Auto-Instrumentation
 
-- [OpenTelemetry Operator](https://github.com/open-telemetry/opentelemetry-operator)
-- [Odigos](https://github.com/odigos-io/odigos)
 - [OpenTelemetry eBPF Instrumentation](https://opentelemetry.io/docs/zero-code/obi/)
-- [OpenTelemetry Zero-Code](https://opentelemetry.io/docs/zero-code/)
 - [Pixie](https://px.dev/)
 
 ### SDKs & Instrumentation
@@ -619,13 +615,6 @@ Jaeger v1 reached end of life on December 31, 2025. Jaeger v2 is a complete rewr
 - [W3C Baggage](https://www.w3.org/TR/baggage/)
 - [OpenTelemetry Specification](https://opentelemetry.io/docs/specs/otel/)
 
-### Testing & Validation
-
-- [Tracetest](https://github.com/kubeshop/tracetest)
-- [telemetrygen](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/cmd/telemetrygen)
-- [OpenTelemetry Demo](https://opentelemetry.io/docs/demo/)
-- [Tempo Vulture](https://grafana.com/docs/tempo/latest/operations/tempo-vulture/)
-
 ### Broader Platforms & APM
 
 - [Apache SkyWalking](https://skywalking.apache.org/docs/)
@@ -635,4 +624,4 @@ Jaeger v1 reached end of life on December 31, 2025. Jaeger v2 is a complete rewr
 
 ---
 
-*Last verified: September 2026. Features, licensing, and performance characteristics change — always check official sources.*
+*Last verified: September 2026. Features, licensing, and performance characteristics change, always check official sources.*

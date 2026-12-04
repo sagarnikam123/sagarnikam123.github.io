@@ -12,11 +12,11 @@ image:
   alt: Open Source Metrics and Time-Series Tools Compared
 ---
 
-Which open-source metrics tool should you use in 2026? This article compares 30+ self-hostable time-series databases, monitoring suites, and metric collectors — from Prometheus-compatible scalable TSDBs like VictoriaMetrics, Mimir, and Thanos to traditional databases like InfluxDB and Graphite, complete monitoring stacks like Zabbix and Netdata, and collection agents like Telegraf and Grafana Alloy.
+Which open-source metrics tool should you use in 2026? This article compares 30+ self-hostable time-series databases, monitoring suites, and metric collectors, from Prometheus-compatible scalable TSDBs like VictoriaMetrics, Mimir, and Thanos to traditional databases like InfluxDB and Graphite, complete monitoring stacks like Zabbix and Netdata, and collection agents like Telegraf and Grafana Alloy.
 
 > Metrics are the first signal you check and the last signal you want to lose. (On commercial SaaS, high-cardinality custom metrics often trigger heavy overage penalties; see our [paid observability pricing guide]({% post_url 2026-09-01-paid-observability-platforms-pricing-comparison %})). Your TSDB choice determines cost at scale, query speed under cardinality pressure, and how long you can retain history.
 
-### TL;DR — Quick Recommendations
+## TL;DR — Quick Recommendations
 
 | Use case | Best fit | Runner-up |
 | :--- | :--- | :--- |
@@ -32,7 +32,7 @@ Which open-source metrics tool should you use in 2026? This article compares 30+
 
 > Jump to [Section 1](#section-1-prometheus-compatible-metrics-systems) for Prometheus-compatible systems or [When to Use What](#when-to-use-what) for the full decision table.
 
-This article focuses exclusively on **open-source, self-hostable metrics tools** — platforms primarily designed for collecting, storing, querying, and alerting on numeric time-series data. No mandatory commercial licenses, no SaaS accounts required.
+This article focuses exclusively on **open-source, self-hostable metrics tools**, platforms primarily designed for collecting, storing, querying, and alerting on numeric time-series data. No mandatory commercial licenses, no SaaS accounts required.
 
 **Excluded:** Managed services (Grafana Cloud Metrics, Amazon Managed Prometheus, Azure Managed Prometheus), logs/traces-focused observability platforms (SigNoz, OpenObserve, ClickStack, Elastic), and commercial-only products.
 
@@ -100,7 +100,7 @@ For full-platform comparisons covering logs + metrics + traces together, see our
 
 ## Section 1: Prometheus-Compatible Metrics Systems
 
-These are the strongest candidates for PromQL-compatible, scrape-oriented, cloud-native metrics — whether you need a single-node TSDB or a horizontally-scalable platform.
+These are the strongest candidates for PromQL-compatible, scrape-oriented, cloud-native metrics, whether you need a single-node TSDB or a horizontally-scalable platform.
 
 ### The Candidates
 
@@ -170,7 +170,7 @@ graph TB
 
 </div>
 
-> **Signal Correlation Note:** Exemplar support across Prometheus, VictoriaMetrics, and Mimir allows you to jump directly from a metric latency spike to individual traces in backends like [Tempo and Jaeger]({% post_url 2026-09-04-open-source-distributed-tracing-tools-compared %}). Furthermore, pairing these metrics backends with dedicated log engines like [Loki or VictoriaLogs]({% post_url 2026-09-06-open-source-log-management-tools-compared %}) completes the standard open-source triage workflow.
+> **Signal Correlation Note:** Exemplar support across Prometheus, VictoriaMetrics, and Mimir allows you to jump directly from a metric latency spike to individual traces in backends like [Tempo and Jaeger]({% post_url 2026-09-04-open-source-distributed-tracing-tools-compared %}). Pairing these metrics backends with dedicated log engines like [Loki or VictoriaLogs]({% post_url 2026-09-06-open-source-log-management-tools-compared %}) completes the standard open-source triage workflow.
 
 ### Cardinality & Scale
 
@@ -273,7 +273,7 @@ These store numeric time-series data but are not necessarily Prometheus-native. 
 | Project | License | Storage architecture | Interface/query | Positioning |
 | :--- | :--- | :--- | :--- | :--- |
 | **[InfluxDB 3 Core](https://github.com/influxdata/influxdb)** | MIT / Apache 2.0 | Columnar / object-store-oriented | SQL, InfluxDB line protocol | Modern general-purpose TSDB (⭐ 31.7k · 👥 527 · Since 2013) |
-| **[InfluxDB OSS 2.x](https://github.com/influxdata/influxdb)** | MIT | Local TSM engine | Flux, InfluxQL | Established but older generation (Since 2013) |
+| **InfluxDB OSS 2.x** | MIT | Local TSM engine | Flux, InfluxQL | Established but older generation (Since 2013) |
 | **[Graphite](https://github.com/graphite-project/graphite-web)** | Apache 2.0 | Whisper files | Graphite functions | Mature, metrics-only, push-based (⭐ 5.9k · 👥 200+ · Since 2008) |
 | **[OpenTSDB](https://github.com/OpenTSDB/opentsdb)** | LGPL / GPL | HBase or Bigtable | OpenTSDB API | Scalable but operationally heavy (⭐ 5.1k · 👥 127 · Since 2010) |
 | **[KairosDB](https://github.com/kairosdb/kairosdb)** | Apache 2.0 | Cassandra | REST and Graphite API | Useful in Cassandra environments (⭐ 1.8k · 👥 58 · Since 2013) |
@@ -340,7 +340,7 @@ These store numeric time-series data but are not necessarily Prometheus-native. 
 
 ## Section 3: Open-Source Metrics Monitoring Suites
 
-Complete monitoring products — they collect, store, alert, and visualize metrics out of the box. Different from bare TSDBs in that they are full operational monitoring solutions.
+Complete monitoring products, they collect, store, alert, and visualize metrics out of the box. Different from bare TSDBs in that they are full operational monitoring solutions.
 
 ### The Candidates
 
@@ -393,7 +393,7 @@ Complete monitoring products — they collect, store, alert, and visualize metri
 
 ## Section 4: Open-Source Metric Collectors and Agents
 
-These do not replace a metrics database — they collect, process, and forward metrics to backends.
+These do not replace a metrics database, they collect, process, and forward metrics to backends.
 
 ### The Candidates
 
@@ -406,15 +406,15 @@ These do not replace a metrics database — they collect, process, and forward m
 | **[Prometheus Blackbox Exporter](https://github.com/prometheus/blackbox_exporter)** | Apache 2.0 | HTTP, TCP, DNS, ICMP probing (⭐ 4.8k · Since 2015 · **CNCF**) |
 | **[Prometheus SNMP Exporter](https://github.com/prometheus/snmp_exporter)** | Apache 2.0 | SNMP metrics for Prometheus (⭐ 1.7k · Since 2016 · **CNCF**) |
 | **[Prometheus JMX Exporter](https://github.com/prometheus/jmx_exporter)** | Apache 2.0 | JVM metrics for Prometheus (⭐ 3k · Since 2013 · **CNCF**) |
-| **[Grafana Beyla](https://github.com/grafana/beyla)** | Apache 2.0 | eBPF-based application metrics (zero-code) (⭐ 1.5k · Since 2023) |
+| **[Grafana Beyla](https://github.com/grafana/beyla)** | Apache 2.0 | eBPF-based application metrics (zero-code; downstream of OpenTelemetry eBPF Instrumentation / OBI donated in May 2025) (⭐ 1.5k · Since 2023) |
 | **[Glouton](https://github.com/bleemeo/glouton)** | Apache 2.0 | Single-binary monitoring agent with auto-discovery, embedded TSDB, and local dashboard (⭐ 61 · 👥 12 · Since 2019) |
 | **[mtail](https://github.com/google/mtail)** | Apache 2.0 | Produces metrics by parsing application logs (⭐ 3.9k · Since 2011) |
 | **[Diamond](https://github.com/python-diamond/Diamond)** | MIT | Python metrics collector (⭐ 1.7k · Since 2011) |
 | **[tcollector](https://github.com/OpenTSDB/tcollector)** | LGPL | Collects and forwards metrics to OpenTSDB (⭐ 500+ · Since 2010) |
 
-> **Note:** OpenTelemetry Collector and Grafana Alloy are open-source and can collect metrics, but they are not metrics-only — they also process logs and traces. They remain the recommended multi-signal collectors for OTel-native environments.
+> **Note:** OpenTelemetry Collector and Grafana Alloy are open-source and can collect metrics, but they are not metrics-only, they also process logs and traces. They remain the recommended multi-signal collectors for OTel-native environments.
 
-> **Key metric-forwarding agents worth knowing:** **Grafana Alloy** (successor to Grafana Agent; collects, transforms, and forwards metrics/logs/traces), **vmagent** (VictoriaMetrics' scraper and remote-write forwarder — often lower resource usage than Prometheus for scraping), and **Prometheus Agent mode** (`--enable-feature=agent` — scrape-only mode that remote-writes without local storage). These sit between "collector" and "backend" in your stack and are often the right choice for edge/satellite collection.
+> **Key metric-forwarding agents worth knowing:** **Grafana Alloy** (successor to Grafana Agent; collects, transforms, and forwards metrics/logs/traces), **vmagent** (VictoriaMetrics' scraper and remote-write forwarder, often lower resource usage than Prometheus for scraping), and **Prometheus Agent mode** (`--enable-feature=agent`, scrape-only mode that remote-writes without local storage). These sit between "collector" and "backend" in your stack and are often the right choice for edge/satellite collection.
 
 ### Comparison
 
@@ -472,7 +472,7 @@ Libraries developers embed inside applications to expose metrics:
 
 ## Section 6: Ecosystem & Complementary Tools
 
-Tools that complement the metrics platforms above — alerting, dashboards, Kubernetes integration, and complete self-hosted monitoring solutions.
+Tools that complement the metrics platforms above, alerting, dashboards, Kubernetes integration, and complete self-hosted monitoring solutions.
 
 | Tool | License | Purpose | GitHub |
 | :--- | :--- | :--- | :--- |
@@ -490,7 +490,7 @@ Tools that complement the metrics platforms above — alerting, dashboards, Kube
 | **[Dashglass](https://github.com/bleemeo/dashglass)** | Apache 2.0 | Lightweight Prometheus-native dashboards with GitOps-first file storage — single Go binary, no database | ⭐ 6 · 👥 1 |
 | **[Bleemeo Community Edition](https://github.com/bleemeo/bleemeo-community-edition)** | Open-source | Complete self-hosted monitoring stack combining Glouton (agent) + SquirrelDB (TSDB) + Grafana, with push model and horizontal scaling | ⭐ 14 · 👥 5 |
 
-> **Community-size note:** Dashglass and Bleemeo Community Edition are included for completeness but have very small communities (<50 stars). Evaluate maintenance risk before adopting in production — bus-factor and long-term support are concerns at this scale.
+> **Community-size note:** Dashglass and Bleemeo Community Edition are included for completeness but have very small communities (<50 stars). Evaluate maintenance risk before adopting in production, bus-factor and long-term support are concerns at this scale.
 
 ---
 
@@ -530,16 +530,16 @@ For a fair performance comparison, only architecturally comparable tools should 
 
 **Not benchmarked together** (different use cases):
 
-- Traditional TSDBs (Graphite, OpenTSDB) — different ingestion model, different query patterns
-- Monitoring suites (Zabbix, Netdata) — full products, not bare TSDBs
-- Collectors (Telegraf, StatsD) — pipeline components, not storage
+- Traditional TSDBs (Graphite, OpenTSDB), different ingestion model, different query patterns
+- Monitoring suites (Zabbix, Netdata), full products, not bare TSDBs
+- Collectors (Telegraf, StatsD), pipeline components, not storage
 
 ---
 
 ## FAQ
 
 **What is the best Prometheus alternative in 2026?**
-**VictoriaMetrics** (single-node) is the most popular drop-in Prometheus alternative — it accepts the same scrape configs, speaks PromQL (via MetricsQL superset), uses less RAM, and handles higher cardinality. For distributed setups, VictoriaMetrics cluster or Grafana Mimir are the leading choices.
+**VictoriaMetrics** (single-node) is the most popular drop-in Prometheus alternative, it accepts the same scrape configs, speaks PromQL (via MetricsQL superset), uses less RAM, and handles higher cardinality. For distributed setups, VictoriaMetrics cluster or Grafana Mimir are the leading choices.
 
 **Should I use Thanos or Mimir for long-term metrics storage?**
 **Thanos** if you want to keep your existing Prometheus instances and add a long-term storage layer non-disruptively. **Mimir** if you're building a new multi-tenant metrics platform from scratch and want a single scalable system (no Prometheus instances needed). Both use object storage (S3/GCS).
@@ -548,23 +548,23 @@ For a fair performance comparison, only architecturally comparable tools should 
 Cortex is a CNCF incubating project with community contributions, but active development has shifted to Grafana Mimir (same team, same architecture). Choose Mimir for new deployments; Cortex is viable only if you're already running it.
 
 **What is MetricsQL vs PromQL?**
-MetricsQL is VictoriaMetrics' superset of PromQL — it adds WITH expressions, label manipulation functions, and extended rollup functions while remaining backwards-compatible. Any valid PromQL query is valid MetricsQL.
+MetricsQL is VictoriaMetrics' superset of PromQL, it adds WITH expressions, label manipulation functions, and extended rollup functions while remaining backwards-compatible. Any valid PromQL query is valid MetricsQL.
 
 **How many active time series can Prometheus handle?**
 On a well-tuned single node (8+ cores, 32+ GB RAM, SSD), Prometheus handles 1–5 million active series. Beyond that, you need VictoriaMetrics cluster, Mimir, or Thanos to shard the load.
 
 **Which metrics tool has the lowest resource usage?**
-**VictoriaMetrics single-node** — it can run on 1 GB RAM and handles millions of series more efficiently than Prometheus due to its custom merge-tree storage engine. **Netdata** is also extremely lightweight for collection (per-host agent at ~50 MB RAM).
+**VictoriaMetrics single-node**, it can run on 1 GB RAM and handles millions of series more efficiently than Prometheus due to its custom merge-tree storage engine. **Netdata** is also extremely lightweight for collection (per-host agent at ~50 MB RAM).
 
 > ### 🧭 The Complete Observability Guide & Comparison Series
 >
-> - **Unified Platforms:** [Open-Source Observability Platforms Compared]({% post_url 2026-09-07-open-source-observability-platform-comparison %})
-> - **Hands-On Testing:** [Benchmarking Open-Source Observability: Real Hardware & Ingestion Numbers]({% post_url 2026-09-02-open-source-observability-benchmark %})
-> - **Cost & Licensing Analysis:** [Paid Observability Platforms & Enterprise Pricing Comparison]({% post_url 2026-09-01-paid-observability-platforms-pricing-comparison %})
+> - **Unified Platforms:** Open-Source Observability Platforms Compared
+> - **Hands-On Testing:** Benchmarking Open-Source Observability: Real Hardware & Ingestion Numbers
+> - **Cost & Licensing Analysis:** Paid Observability Platforms & Enterprise Pricing Comparison
 > - **Deep-Dive Specialized Signal Guides:**
->   - **Logging:** [Open-Source Log Management Tools Compared (Loki, VictoriaLogs, Parseable, CLP)]({% post_url 2026-09-06-open-source-log-management-tools-compared %})
->   - **Metrics & TSDBs:** [Open-Source Metrics Tools & Time-Series DBs Compared]({% post_url 2026-09-05-open-source-metrics-tools-compared %})
->   - **Distributed Tracing:** [Open-Source Distributed Tracing Tools Compared (Jaeger, Tempo, Zipkin)]({% post_url 2026-09-04-open-source-distributed-tracing-tools-compared %})
+>   - **Logging:** Open-Source Log Management Tools Compared (Loki, VictoriaLogs, Parseable, CLP)
+>   - **Metrics & TSDBs:** **Open-Source Metrics Tools & Time-Series DBs Compared** *(this guide)*
+>   - **Distributed Tracing:** Open-Source Distributed Tracing Tools Compared (Jaeger, Tempo, Zipkin)
 >   - **Continuous Profiling:** [Open-Source Continuous Profiling Tools Compared (Pyroscope, Parca, Perforator)]({% post_url 2026-09-03-open-source-continuous-profiling-tools-compared %})
 >   - **Uptime & Status:** [10 Best Open-Source Uptime Monitoring Tools Compared]({% post_url 2026-10-07-open-source-uptime-monitoring-tools-compared %})
 {: .prompt-info }
@@ -572,6 +572,8 @@ On a well-tuned single node (8+ cores, 32+ GB RAM, SSD), Prometheus handles 1–
 ---
 
 ## References
+
+Repositories and project homepages are linked inline on their first mention above. Additional official documentation links:
 
 ### Prometheus-Compatible Systems
 
@@ -581,8 +583,6 @@ On a well-tuned single node (8+ cores, 32+ GB RAM, SSD), Prometheus handles 1–
 - [Thanos Documentation](https://thanos.io/tip/thanos/getting-started.md/)
 - [Cortex Documentation](https://cortexmetrics.io/docs/)
 - [M3 Documentation](https://m3db.io/docs/)
-- [SquirrelDB](https://github.com/bleemeo/squirreldb)
-- [Vulcan](https://github.com/digitalocean/vulcan)
 
 ### Time-Series Databases
 
@@ -592,7 +592,6 @@ On a well-tuned single node (8+ cores, 32+ GB RAM, SSD), Prometheus handles 1–
 - [OpenTSDB Documentation](https://opentsdb.net/docs/build/html/index.html)
 - [KairosDB Documentation](https://kairosdb.github.io/docs/index.html)
 - [Gnocchi Documentation](https://gnocchi.xyz/)
-- [RRDtool Documentation](https://oss.oetiker.ch/rrdtool/)
 - [Performance Co-Pilot](https://pcp.io/)
 - [GreptimeDB Documentation](https://docs.greptime.com/)
 - [QuestDB Documentation](https://questdb.io/docs/)
@@ -613,36 +612,12 @@ On a well-tuned single node (8+ cores, 32+ GB RAM, SSD), Prometheus handles 1–
 
 - [Telegraf Documentation](https://docs.influxdata.com/telegraf/)
 - [collectd Documentation](https://collectd.org/wiki/index.php/Main_Page)
-- [StatsD](https://github.com/statsd/statsd)
 - [Grafana Beyla](https://grafana.com/docs/beyla/latest/)
-- [mtail](https://github.com/google/mtail)
 
 ### Instrumentation Libraries
 
-- [Prometheus Client Libraries](https://prometheus.io/docs/instrumenting/clientlibs/)
 - [Micrometer](https://micrometer.io/docs)
-- [OpenTelemetry Metrics](https://opentelemetry.io/docs/specs/otel/metrics/)
-- [OpenMetrics](https://openmetrics.io/)
-
-### Ecosystem & Complementary Tools
-
-- [Grafana](https://github.com/grafana/grafana)
-- [Prometheus Alertmanager](https://github.com/prometheus/alertmanager)
-- [Karma](https://github.com/prymitive/karma)
-- [kube-state-metrics](https://github.com/kubernetes/kube-state-metrics)
-- [prometheus-operator](https://github.com/prometheus-operator/prometheus-operator)
-- [Dashglass](https://github.com/bleemeo/dashglass)
-- [Bleemeo Community Edition](https://github.com/bleemeo/bleemeo-community-edition)
-- [Glouton](https://github.com/bleemeo/glouton)
-
-### Benchmark & Testing Tools
-
-- [prometheus-benchmark](https://github.com/VictoriaMetrics/prometheus-benchmark)
-- [promqlsmith](https://github.com/cortexproject/promqlsmith)
-- [vmestimator](https://github.com/VictoriaMetrics/vmestimator)
-- [metricsql (Go library)](https://github.com/VictoriaMetrics/metricsql)
-- [vmgather](https://github.com/VictoriaMetrics/vmgather)
 
 ---
 
-*Last verified: September 2026. Features, licensing, and performance characteristics change — always check official sources.*
+*Last verified: September 2026. Features, licensing, and performance characteristics change, always check official sources.*

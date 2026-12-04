@@ -12,13 +12,13 @@ image:
   alt: Paid and Enterprise Observability Platform Pricing Comparison
 ---
 
-Open-source platforms cover a lot of ground, but many teams still buy a managed commercial platform to eliminate backend operational overhead. When evaluating **paid observability platform pricing**, a direct "$/month" comparison is almost meaningless without knowing *what* is being metered — hosts, ingested GB, events, data points, active metric series, users, or compute credits.
+Open-source platforms cover a lot of ground, but many teams still buy a managed commercial platform to eliminate backend operational overhead. When evaluating **paid observability platform pricing**, a direct "$/month" comparison is almost meaningless without knowing *what* is being metered, hosts, ingested GB, events, data points, active metric series, users, or compute credits.
 
-This post provides a comprehensive **enterprise observability pricing comparison** across **29 commercial platforms** supporting logs, metrics, and traces. The unified table below acts as the canonical benchmark: comparing signal coverage, primary pricing meters, public list pricing structures, trial/free tier access, and official vendor documentation. Detailed notes expose the most common pricing traps. For self-hosted alternatives, see our companion [open-source observability platform comparison]({% post_url 2026-09-07-open-source-observability-platform-comparison %}) and [hands-on benchmark study]({% post_url 2026-09-02-open-source-observability-benchmark %}) measuring real hardware and ingestion costs.
+This post compares **enterprise observability pricing** across **29 commercial platforms** supporting logs, metrics, and traces. The unified table below acts as the canonical benchmark: comparing signal coverage, primary pricing meters, public list pricing structures, trial/free tier access, and official vendor documentation. Detailed notes expose the most common pricing traps. For self-hosted alternatives, see our companion [open-source observability platform comparison]({% post_url 2026-09-07-open-source-observability-platform-comparison %}) and [hands-on benchmark study]({% post_url 2026-09-02-open-source-observability-benchmark %}) measuring real hardware and ingestion costs.
 
 > **Pricing changes often.** All figures reflect public list prices as of **September 2026**, sourced directly from vendor pricing cards. Committed-use contracts are typically negotiable and lower. Always verify directly on vendor sites before finalizing infrastructure budgets.
 
-### TL;DR: Quick Recommendations
+## TL;DR: Quick Recommendations
 
 | Use case | Best fit | Why |
 | :--- | :--- | :--- |
@@ -72,7 +72,7 @@ The questions that matter when buying:
 | **OTel support** | Accepts OpenTelemetry (OTLP) |
 | **Scope** | General-purpose observability, not single-signal only |
 
-**Excluded:** single-signal-only tools, pure SIEM, and free-only OSS (covered in our [open-source platform comparison]({% post_url 2026-09-07-open-source-observability-platform-comparison %}), or dedicated guides for [open-source logging]({% post_url 2026-09-06-open-source-log-management-tools-compared %}), [metrics & TSDBs]({% post_url 2026-09-05-open-source-metrics-tools-compared %}), and [distributed tracing]({% post_url 2026-09-04-open-source-distributed-tracing-tools-compared %})).
+**Excluded:** single-signal-only tools, pure SIEM, and free-only OSS (covered in our open-source platform comparison, or dedicated guides for [open-source logging]({% post_url 2026-09-06-open-source-log-management-tools-compared %}), [metrics & TSDBs]({% post_url 2026-09-05-open-source-metrics-tools-compared %}), and [distributed tracing]({% post_url 2026-09-04-open-source-distributed-tracing-tools-compared %})).
 
 ---
 
@@ -188,7 +188,6 @@ graph TB
 
 ### Datadog
 
-- **Link:** <https://www.datadoghq.com/pricing/>
 - **Model:** Modular, metered independently per product.
 - **Short structure:**
   - Infrastructure: ~$15/host/mo (Pro), ~$23/host/mo (Enterprise)
@@ -196,33 +195,30 @@ graph TB
   - Log Management: ~$0.10/GB ingested + ~$1.70 per million events indexed (15-day retention)
   - Custom metrics, RUM, Synthetics billed separately
   - Free tier: up to 5 hosts
-- **Gotcha:** independent meters compound. Real bills often land 2–3× initial estimates once logs, APM, and custom metrics stack up. [Datadog docs — pricing](https://docs.datadoghq.com/account_management/billing/pricing/)
+- **Gotcha:** independent meters compound. Real bills often land 2–3× initial estimates once logs, APM, and custom metrics stack up. [Datadog docs, pricing](https://docs.datadoghq.com/account_management/billing/pricing/)
 
 ### New Relic
 
-- **Link:** <https://newrelic.com/pricing>
 - **Model:** Data ingest + per-user, no per-host charge.
 - **Short structure:**
   - 100 GB/mo free ingest + 1 full-platform user, forever
   - Data: ~$0.40/GB beyond free (Original) or ~$0.60/GB (Data Plus)
   - Users: per full-platform seat (roughly $99–$349/mo depending on edition); core/basic users cheaper or free
   - Editions: Free, Standard, Pro, Enterprise
-- **Gotcha:** bill = data + users + optional compute units; each scales independently. [New Relic — data ingest billing](https://docs.newrelic.com/docs/accounts/accounts-billing/new-relic-one-pricing-billing/data-ingest-billing/)
+- **Gotcha:** bill = data + users + optional compute units; each scales independently. [New Relic, data ingest billing](https://docs.newrelic.com/docs/accounts/accounts-billing/new-relic-one-pricing-billing/data-ingest-billing/)
 
 ### Dynatrace
 
-- **Link:** <https://www.dynatrace.com/pricing/>
 - **Model:** Hourly consumption drawn against a platform commitment (DPS).
 - **Short structure:**
   - Full-Stack Monitoring: ~$0.08/hour per 8 GiB host (billed on RAM, ~$58/mo per 8 GiB host); min 4 GiB/host
   - Infrastructure Monitoring: ~$0.04/hour per host (~$29/mo)
   - Foundation & Discovery: from ~$7/mo per host
   - Logs: ~$0.20/GiB ingest; Real User Monitoring, Synthetics, etc. metered separately
-- **Gotcha:** full-stack cost scales with host RAM, not host count — a 16 GiB host costs 2× an 8 GiB host. [Dynatrace rate card](https://www.dynatrace.com/pricing/rate-card/)
+- **Gotcha:** full-stack cost scales with host RAM, not host count, a 16 GiB host costs 2× an 8 GiB host. [Dynatrace rate card](https://www.dynatrace.com/pricing/rate-card/)
 
 ### Splunk Observability Cloud
 
-- **Link:** <https://www.splunk.com/en_us/products/pricing/observability.html>
 - **Model:** Per host, tiered by bundle; logs can add per-GB.
 - **Short structure:**
   - Infrastructure Monitoring: from ~$15/host/mo (annual)
@@ -234,7 +230,6 @@ graph TB
 
 ### Grafana Cloud
 
-- **Link:** <https://grafana.com/pricing/>
 - **Model:** Per active series (metrics) + per GB (logs, traces), PAYG.
 - **Short structure:**
   - Free: 10k metric series, 50 GB logs, 50 GB traces, 14-day retention
@@ -246,8 +241,7 @@ graph TB
 
 ### Elastic Cloud
 
-- **Link:** <https://www.elastic.co/pricing/>
-- **Model:** Two paths — Hosted (resource-based) or Serverless (ingest + retention + egress).
+- **Model:** Two paths, Hosted (resource-based) or Serverless (ingest + retention + egress).
 - **Short structure:**
   - Hosted: pay for compute/storage resources you provision (RAM, storage, zones)
   - Serverless Observability: per GB ingested + per GB retained/mo + egress (50 GB egress free, then ~$0.05/GB)
@@ -257,7 +251,6 @@ graph TB
 
 ### Sumo Logic
 
-- **Link:** <https://www.sumologic.com/pricing>
 - **Model:** Product configuration plus Flex credits; usage is allocated across observability and security products.
 - **Short structure:**
   - Plans include Free, Essentials, Enterprise Operations, Enterprise Security and Enterprise Suite
@@ -267,34 +260,31 @@ graph TB
 
 ### Honeycomb
 
-- **Link:** <https://honeycomb.io/pricing>
 - **Model:** Event volume plus metric data points.
 - **Short structure:**
   - Free and Pro plans are available; the pricing page currently presents usage limits rather than a universal per-event list rate
   - Free includes Honeycomb Metrics up to 100M data points/month; Pro supports up to 3.75B data points/month
   - Enterprise is custom and adds larger event volumes, SLOs, service maps, private connectivity and support
-- **Gotcha:** high-cardinality fields are central to the product, but event volume still needs sampling and retention controls. [Honeycomb pricing](https://honeycomb.io/pricing)
+- **Gotcha:** high-cardinality fields are central to the product, but event volume still needs sampling and retention controls. Honeycomb pricing
 
 ### Chronosphere
 
-- **Link:** <https://chronosphere.io/platform/>
 - **Model:** Consumption (per persisted metric datapoint) or capacity commitment.
 - **Short structure:**
   - Metrics billed per persisted datapoint; rate varies by effective datapoint resolution (EDR)
   - A Control Plane lets you aggregate/drop data *before* it's persisted, so you pay for what matters
   - Pricing is quote-based (no public per-unit list price); logs and traces also supported
-- **Gotcha:** value is in cost control at massive metric scale (Kubernetes-heavy shops). Requires investment in shaping rules. [Chronosphere consumption licensing](https://docs.chronosphere.io/administer/limits-licensing/concepts/consumption-licensing)
+- **Gotcha:** value is in cost control at massive metric scale (Kubernetes-heavy shops). Requires investment in shaping rules. Note that Palo Alto Networks acquired Chronosphere in January 2026, so factor roadmap integration into long-term vendor evaluations. [Chronosphere consumption licensing](https://docs.chronosphere.io/administer/limits-licensing/concepts/consumption-licensing)
 
 ### SigNoz Cloud
 
-- **Link:** <https://signoz.io/pricing/>
 - **Model:** Usage-based, no per-host or per-user fees.
 - **Short structure:**
   - Logs & traces: ~$0.30/GB ingested
   - Metrics: ~$0.10 per million samples
   - Teams plan starts at ~$49/mo (e.g. ~163 GB logs/traces or ~490M metric samples)
   - Self-hosted OSS (MIT core) remains free
-- **Gotcha:** cheapest metered option and OTel-first, but a younger platform than the incumbents — fewer turnkey integrations. [SigNoz Cloud $49 plan](https://signoz.io/blog/cloud-teams-plan-now-at-49usd/)
+- **Gotcha:** cheapest metered option and OTel-first, but a younger platform than the incumbents, fewer turnkey integrations. [SigNoz Cloud $49 plan](https://signoz.io/blog/cloud-teams-plan-now-at-49usd/)
 
 ---
 
@@ -302,11 +292,11 @@ graph TB
 
 A per-unit rate tells you little until you map it to *your* telemetry shape. Before comparing quotes:
 
-1. **Measure your volumes** — GB/day of logs, active metric series, spans/events per month, host count (including autoscaling peaks).
-2. **Identify the dominant meter** — for most teams, logs dominate (compare self-hosted storage in our [open-source log management guide]({% post_url 2026-09-06-open-source-log-management-tools-compared %})); for Kubernetes-heavy shops, metric cardinality does (see [metrics engines compared]({% post_url 2026-09-05-open-source-metrics-tools-compared %})).
-3. **Add the hidden layers** — per-user seats (New Relic, Datadog full-platform), APM host surcharges, trace retention penalties (see [distributed tracing tools compared]({% post_url 2026-09-04-open-source-distributed-tracing-tools-compared %})), continuous profiling fees (see [continuous profiling tools compared]({% post_url 2026-09-03-open-source-continuous-profiling-tools-compared %})), and indexing/scan fees.
-4. **Model a spike** — a product launch or incident can 3–5× ingest. Host-based (Splunk) and shaped (Chronosphere) models blunt this; pure per-GB/per-event models don't (tip: simulate ingestion spikes in staging using a [synthetic log generator]({% post_url 2025-08-15-generate-fake-logs %})).
-5. **Check the enterprise boundary** — SSO, RBAC, longer retention, and anomaly detection often sit behind higher tiers.
+1. **Measure your volumes**, GB/day of logs, active metric series, spans/events per month, host count (including autoscaling peaks).
+2. **Identify the dominant meter**, for most teams, logs dominate (compare self-hosted storage in our open-source log management guide); for Kubernetes-heavy shops, metric cardinality does (see metrics engines compared).
+3. **Add the hidden layers**, per-user seats (New Relic, Datadog full-platform), APM host surcharges, trace retention penalties (see distributed tracing tools compared), continuous profiling fees (see [continuous profiling tools compared]({% post_url 2026-09-03-open-source-continuous-profiling-tools-compared %})), and indexing/scan fees.
+4. **Model a spike**, a product launch or incident can 3–5× ingest. Host-based (Splunk) and shaped (Chronosphere) models blunt this; pure per-GB/per-event models don't (tip: simulate ingestion spikes in staging using a [synthetic log generator]({% post_url 2025-08-15-generate-fake-logs %})).
+5. **Check the enterprise boundary**, SSO, RBAC, longer retention, and anomaly detection often sit behind higher tiers.
 
 > Rule of thumb: usage-based platforms (SigNoz, Grafana, New Relic) are cheapest at small/medium scale; shaped or committed models (Chronosphere, Dynatrace, Splunk) win when you can control or predict volume at large scale.
 
@@ -320,25 +310,25 @@ For low volume and OTel-native pipelines, **SigNoz Cloud** ($0.30/GB, no seats) 
 **Why do Datadog bills blow up?**
 Independent per-dimension meters (hosts, APM hosts, log ingest, log indexing, custom metrics, RUM) compound. Teams frequently see 2–3× their estimate once every module is enabled.
 
-**Host-based or usage-based — which is safer?**
+**Host-based or usage-based, which is safer?**
 Host-based (Splunk, Datadog infra) is predictable if your fleet is stable, but punishes ephemeral/autoscaling workloads. Usage-based (per GB/event) tracks actual data but can spike during incidents. Match the model to your workload's shape.
 
 **Do these support OpenTelemetry?**
-Yes — all listed platforms accept OTLP. SigNoz, Honeycomb, Grafana Cloud, and Elastic are OTel-first; the incumbents (Datadog, New Relic, Dynatrace, Splunk) accept OTLP alongside their own agents.
+Yes, all listed platforms accept OTLP. SigNoz, Honeycomb, Grafana Cloud, and Elastic are OTel-first; the incumbents (Datadog, New Relic, Dynatrace, Splunk) accept OTLP alongside their own agents.
 
 **Can I self-host any of these?**
 Elastic (AGPL core), SigNoz (MIT core), Grafana (LGTM OSS), and Splunk Enterprise offer self-managed options. Dynatrace, Datadog, New Relic, Honeycomb, and Chronosphere are SaaS-first.
 
 > ### 🧭 The Complete Observability Guide & Comparison Series
 >
-> - **Unified Platforms:** [Open-Source Observability Platforms Compared]({% post_url 2026-09-07-open-source-observability-platform-comparison %})
-> - **Hands-On Testing:** [Benchmarking Open-Source Observability: Real Hardware & Ingestion Numbers]({% post_url 2026-09-02-open-source-observability-benchmark %})
-> - **Cost & Licensing Analysis:** [Paid Observability Platforms & Enterprise Pricing Comparison]({% post_url 2026-09-01-paid-observability-platforms-pricing-comparison %})
+> - **Unified Platforms:** Open-Source Observability Platforms Compared
+> - **Hands-On Testing:** Benchmarking Open-Source Observability: Real Hardware & Ingestion Numbers
+> - **Cost & Licensing Analysis:** **Paid Observability Platforms & Enterprise Pricing Comparison** *(this guide)*
 > - **Deep-Dive Specialized Signal Guides:**
->   - **Logging:** [Open-Source Log Management Tools Compared (Loki, VictoriaLogs, Parseable, CLP)]({% post_url 2026-09-06-open-source-log-management-tools-compared %})
->   - **Metrics & TSDBs:** [Open-Source Metrics Tools & Time-Series DBs Compared]({% post_url 2026-09-05-open-source-metrics-tools-compared %})
->   - **Distributed Tracing:** [Open-Source Distributed Tracing Tools Compared (Jaeger, Tempo, Zipkin)]({% post_url 2026-09-04-open-source-distributed-tracing-tools-compared %})
->   - **Continuous Profiling:** [Open-Source Continuous Profiling Tools Compared (Pyroscope, Parca, Perforator)]({% post_url 2026-09-03-open-source-continuous-profiling-tools-compared %})
+>   - **Logging:** Open-Source Log Management Tools Compared (Loki, VictoriaLogs, Parseable, CLP)
+>   - **Metrics & TSDBs:** Open-Source Metrics Tools & Time-Series DBs Compared
+>   - **Distributed Tracing:** Open-Source Distributed Tracing Tools Compared (Jaeger, Tempo, Zipkin)
+>   - **Continuous Profiling:** Open-Source Continuous Profiling Tools Compared (Pyroscope, Parca, Perforator)
 >   - **Uptime & Status:** [10 Best Open-Source Uptime Monitoring Tools Compared]({% post_url 2026-10-07-open-source-uptime-monitoring-tools-compared %})
 {: .prompt-info }
 
@@ -346,34 +336,8 @@ Elastic (AGPL core), SigNoz (MIT core), Grafana (LGTM OSS), and Splunk Enterpris
 
 ## References
 
-- [Datadog pricing](https://www.datadoghq.com/pricing/) · [billing docs](https://docs.datadoghq.com/account_management/billing/pricing/)
-- [New Relic pricing](https://newrelic.com/pricing) · [data ingest billing](https://docs.newrelic.com/docs/accounts/accounts-billing/new-relic-one-pricing-billing/data-ingest-billing/)
-- [Dynatrace pricing](https://www.dynatrace.com/pricing/) · [rate card](https://www.dynatrace.com/pricing/rate-card/)
-- [Splunk Observability pricing](https://www.splunk.com/en_us/products/pricing/observability.html)
-- [Grafana Cloud pricing](https://grafana.com/pricing/) · [contract terms](https://grafana.com/docs/grafana-cloud/billing-and-usage/contract-pricing-terms/)
-- [Elastic Cloud pricing](https://www.elastic.co/pricing/) · [serverless observability](https://www.elastic.co/pricing/serverless-observability)
-- [Sumo Logic pricing](https://www.sumologic.com/pricing) · [Flex accounts](https://www.sumologic.com/help/docs/manage/manage-subscription/sumo-logic-flex-accounts/)
-- [Honeycomb pricing](https://honeycomb.io/pricing) · [2026 Pro plan changes](https://docs.honeycomb.io/get-started/honeycomb/2026-pro-plan-changes)
-- [Chronosphere platform](https://chronosphere.io/platform/) · [consumption licensing](https://docs.chronosphere.io/administer/limits-licensing/concepts/consumption-licensing)
-- [SigNoz pricing](https://signoz.io/pricing/)
-- [IBM Instana pricing](https://www.ibm.com/products/instana/pricing)
-- [SolarWinds Observability SaaS pricing](https://www.solarwinds.com/solarwinds-observability/pricing)
-- [LogicMonitor LM Envision](https://www.logicmonitor.com/platform/)
-- [Observe by Snowflake](https://www.snowflake.com/en/product/observe/)
-- [Kloudfuse](https://www.kloudfuse.com/)
-- [Coralogix pricing](https://www.coralogix.com/pricing/)
-- [Sematext pricing](https://sematext.com/pricing/)
-- [Site24x7 pricing](https://www.site24x7.com/site24x7-pricing.html)
-- [Apica](https://www.apica.io/)
-- [ScienceLogic pricing](https://sciencelogic.com/why-sciencelogic/pricing)
-- [BMC Helix observability](https://www.bmc.com/it-solutions/observability-aiops.html)
-- [Splunk AppDynamics](https://www.splunk.com/en_us/products/splunk-appdynamics.html)
-- [groundcover pricing](https://www.groundcover.com/pricing)
-- [Metoro pricing](https://metoro.io/pricing)
-- [Edge Delta pricing](https://edgedelta.com/pricing)
-- [Managed ClickStack](https://clickhouse.com/cloud/clickstack) · [ClickHouse Cloud billing](https://clickhouse.com/docs/cloud/manage/billing/overview)
-- [OpenObserve Cloud pricing](https://openobserve.ai/pricing/)
-- [Sentry pricing](https://sentry.io/pricing)
-- [Better Stack pricing](https://betterstack.com/pricing) · [metrics billing](https://betterstack.com/docs/logs/billing-for-metrics/)
+Primary vendor pricing pages are linked in the unified table above. Additional billing and rate-card documentation:
 
-> List prices as of September 2026. Verify on vendor sites before committing — observability pricing changes frequently.
+- [2026 Pro plan changes](https://docs.honeycomb.io/get-started/honeycomb/2026-pro-plan-changes)
+
+> List prices as of September 2026. Verify on vendor sites before committing, observability pricing changes frequently.

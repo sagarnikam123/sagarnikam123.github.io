@@ -22,13 +22,16 @@ This guide maps **seven open-source (or OSS-core) local installers**, explains *
 1. **[minikube](https://github.com/kubernetes/minikube)** — Official local cluster with many drivers and addons.
 2. **[kind](https://github.com/kubernetes-sigs/kind)** — Kubernetes-in-Docker; CI-friendly multi-node topologies.
 3. **[k3d](https://github.com/k3d-io/k3d)** — Runs [k3s](https://github.com/k3s-io/k3s) nodes in Docker; very fast and light.
-4. **[k3s](https://github.com/k3s-io/k3s)** — Lightweight single-binary Kubernetes (native install, not only Docker).
+4. **k3s** — Lightweight single-binary Kubernetes (native install, not only Docker).
 5. **[MicroK8s](https://github.com/canonical/microk8s)** — Canonical snap; local cluster plus easy node join.
 6. **[Rancher Desktop](https://github.com/rancher-sandbox/rancher-desktop)** — Desktop app with an optional embedded k3s cluster.
 7. **[Podman Desktop](https://github.com/containers/podman-desktop)** — Desktop GUI with one-click kind/minikube creation and Compose-to-K8s manifest export.
 
-> **Two-part series (Cluster vs. Runtime):** This guide covers **Layer 2 (Kubernetes Installers)** and **Layer 3 (Cluster UIs)**. Installers like **kind**, **k3d**, and **minikube** (`--driver=docker`) need a working container runtime first — see Part 1, [Open-Source Container Runtimes Compared](/_drafts/open-source-container-runtimes-compared.md) (Colima, Finch, Kiri, Rancher Desktop, Podman, Apple `container`), for choosing and installing your Layer 1 engine.
+> **Two-part series (Cluster vs. Runtime):** This guide covers **Layer 2 (Kubernetes Installers)** and **Layer 3 (Cluster UIs)**. Installers like **kind**, **k3d**, and **minikube** (`--driver=docker`) need a working container runtime first — see Part 1, *Open-Source Container Runtimes Compared* (Colima, Finch, Kiri, Rancher Desktop, Podman, Apple `container`), for choosing and installing your Layer 1 engine.
 {: .prompt-info }
+
+> **Ecosystem & verification note:** Tool statuses, archive notices (`kubernetes/dashboard` retired Jan 2026), and install commands were checked against upstream docs in late 2026. *(Author note: add your local OS, runtime, and tool versions here—e.g., macOS / Ubuntu version, Docker/Colima, kind, and kubectl—before publishing.)*
+{: .prompt-tip }
 
 For broader cloud-native context, see [Open-Source Observability Platforms Compared]({% post_url 2026-09-07-open-source-observability-platform-comparison %}).
 
@@ -71,11 +74,11 @@ Tools in the primary comparison had to meet most of the following:
 1. **Managed Kubernetes (EKS, GKE, AKS, DigitalOcean, etc.):** Production cloud control planes — out of scope.
 2. **Full bare-metal HA production installers:** [kubeadm](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/) / [kubespray](https://github.com/kubernetes-sigs/kubespray) / [OpenShift](https://www.redhat.com/en/technologies/cloud-computing/openshift) for datacenter HA get only honorable-mention treatment.
 3. **Primary proprietary desktop clients:** Mirantis **Lens Desktop** and **Aptakube** are **not** open source. They appear only under [Commercial / proprietary contrast](#commercial--proprietary-contrast-lens--aptakube) for comparison with Freelens/Headlamp — they are not primary recommendations in this OSS-first guide.
-4. **[Docker Desktop](https://www.docker.com/products/docker-desktop/) Kubernetes:** Convenient but proprietary for many commercial uses; listed under honorable mentions, not as a primary installer.
+4. **Docker Desktop Kubernetes:** Convenient but proprietary for many commercial uses; listed under honorable mentions, not as a primary installer.
 5. **Archived or stalled UIs:** **Kubernetes Dashboard** (archived Jan 2026 — prefer Headlamp), **Skooner** (CNCF-archived), **Kubevious** dashboard (stalled releases), and **Monokle** (upstream maintenance pause) are documented with caveats — do not treat them as default picks.
 
 
-> **Mac prerequisite:** Linux containers (and most local Kubernetes installers) need a Linux kernel. On Apple Silicon, pick a **container/VM path first** — then create the cluster. Deep comparison of shared-VM engines vs Apple’s per-container micro-VMs lives in the companion [Open-Source Container Runtimes Compared](/_drafts/open-source-container-runtimes-compared.md) draft.
+> **Mac prerequisite:** Linux containers (and most local Kubernetes installers) need a Linux kernel. On Apple Silicon, pick a **container/VM path first** — then create the cluster. Deep comparison of shared-VM engines vs Apple’s per-container micro-VMs lives in the companion *Open-Source Container Runtimes Compared* draft.
 >
 > | Need | Typical path |
 > | ---- | ------------ |
@@ -212,8 +215,13 @@ minikube start --help | less        # full flag list
 
 | Driver                        | Linux   | macOS                    | Windows            | Notes                                                                                                                                                                                                                                                                                                |
 | ----------------------------- | ------- | ------------------------ | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+<<<<<<< HEAD
 | **docker**                    | Yes     | Yes                      | Yes                | Most common when [Docker Engine](https://docs.docker.com/engine/) / [Docker Desktop](https://www.docker.com/products/docker-desktop/) / [Colima](https://github.com/abiosoft/colima) is installed; **not** for eBPF tooling |
 | **podman**                    | Yes     | Yes                      | Limited            | Prefer rootful [Podman](https://podman.io/) for fewer surprises; **not** for eBPF tooling (same as docker)                                                                                                                                                          |
+=======
+| **docker**                    | Yes     | Yes                      | Yes                | Most common when [Docker Engine](https://docs.docker.com/engine/) / Docker Desktop / Colima is installed |
+| **podman**                    | Yes     | Yes                      | Limited            | Prefer rootful Podman for fewer surprises                                                                                                                                                                                                     |
+>>>>>>> 6fa4169540e8036db854e9e98f8edb8da5e3d40f
 | **qemu** (alias: **qemu2**)   | Yes     | Yes                      | Yes (experimental) | Needs [QEMU](https://www.qemu.org/); prefer `--driver=qemu` — `qemu2` is the same driver under the old name ([docs](https://minikube.sigs.k8s.io/docs/drivers/qemu/))                                                              |
 | **virtualbox**                | Yes     | Yes                      | Yes                | Needs [VirtualBox](https://www.virtualbox.org/); works everywhere but heavier                                                                                                                                                                                       |
 | **kvm2**                      | Yes     | —                        | —                  | Needs [KVM](https://www.linux-kvm.org/)/[libvirt](https://libvirt.org/); strong native Linux VM driver                                                                                                                             |
@@ -262,7 +270,11 @@ kubectl get nodes -o wide   # CONTAINER-RUNTIME column shows the runtime
 minikube profile list
 ```
 
+<<<<<<< HEAD
 **Recreate the default profile on a different runtime** (delete first — in-place switch on a reused VM/container is unreliable):
+=======
+> **Tip:** On Apple Silicon Macs, prefer **docker** (Colima / Docker Desktop / Rancher Desktop backend), **qemu**, or **vfkit**. Avoid assuming HyperKit. On Windows Home without Hyper-V, use **docker** or **virtualbox** / **qemu**. On Linux laptops, **docker** or **kvm2** are the usual choices.
+>>>>>>> 6fa4169540e8036db854e9e98f8edb8da5e3d40f
 
 ```bash
 minikube delete
@@ -368,19 +380,15 @@ You can run **multiple profiles** side by side (different drivers) if the machin
 
 #### 8. Advanced: vfkit multi-node on macOS
 
-The vfkit driver has two networks ([docs](https://minikube.sigs.k8s.io/docs/drivers/vfkit/)):
+The vfkit driver defaults to `nat` (fine for single-node, but workers fail `kubeadm join` with `connect: no route to host`). Multi-node requires `--network=vmnet-shared` and [vmnet-helper](https://github.com/nirs/vmnet-helper) ([vfkit docs](https://minikube.sigs.k8s.io/docs/drivers/vfkit/)). For multi-node without `vmnet-helper`, prefer `--driver=docker` or `--driver=qemu`.
+
+<details markdown="1">
+<summary>Show vfkit multi-node setup &amp; vmnet-helper commands</summary>
 
 | Network | Multi-node? | Notes |
 | ------- | ----------- | ----- |
 | **`nat`** (default) | **No** | Fine for single-node; workers cannot reach the control-plane API |
-| **`vmnet-shared`** | **Yes** | Requires [vmnet-helper](https://github.com/nirs/vmnet-helper); nodes can talk to each other |
-
-If you start multi-node vfkit on `nat`, the control plane comes up, then workers fail `kubeadm join` with:
-
-```text
-dial tcp 192.168.64.2:8443: connect: no route to host
-# or: Get "https://control-plane.minikube.internal:8443/...": connect: no route to host
-```
+| **`vmnet-shared`** | **Yes** | Requires `vmnet-helper`; nodes can talk to each other |
 
 ```bash
 # Install vmnet-helper (macOS 26+ example — see vfkit docs for your OS version)
