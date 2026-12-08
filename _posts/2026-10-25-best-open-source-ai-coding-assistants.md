@@ -9,7 +9,7 @@ toc: true
 mermaid: true
 image:
   path: assets/img/posts/20261025/open-source-ai-coding-assistants-compared.webp
-  lqip: data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQBACdASogABEAPzmQu1WvKiYjMBgIAeAnCWNdgFSzB4d7FqBD+gvcgAD+6NG6i33Ukpdex/B4uhp0Kg4A2JQk1KRSEtHiv6Xzp8i7IAA=
+  lqip: data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACwBACdASogACAAPzmIulYvKKWjsBgIAeAnCWgAAR7rQIqkl/ZdFmrJybkBhxJwAP74rVgV53C9/OTg/2IU1krRJ8wGe3+/WXhZeQQGxWNmRNPpeSPt2VagiFHwR8ERTM5h4PaJKFSFXpg4b/ESmeqoY0icBGXAALnbsAAA
   alt: "10 Best Open-Source AI Coding Assistants and Autonomous Agents Compared"
 ---
 
