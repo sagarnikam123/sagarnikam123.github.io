@@ -1,6 +1,6 @@
 ---
 title: "Go Programming Tutorial: Complete Beginner to Expert Guide"
-description: "Master Go programming from scratch with our comprehensive guide. Covers Go 1.23+, modern patterns, cloud-native development, and production-ready examples."
+description: "Master Go programming from scratch with this step-by-step guide. Covers Go 1.23+, modern patterns, cloud-native development, and production-ready examples."
 author: sagarnikam123
 date: 2018-12-02 12:00:00 +0530
 categories: [Programming, Go]
@@ -12,7 +12,7 @@ image:
   alt: Go Programming Tutorial - Complete Beginner to Expert Guide with Golang
 ---
 
-**Go programming** (also known as **Golang**) is Google's modern programming language designed for building scalable, cloud-native applications. This comprehensive **Go tutorial** covers everything from **Go installation** and **Go basics** to advanced **production patterns**, including modern features like enhanced **Go generics**, improved performance, and **cloud-native development** practices.
+**Go programming** (also known as **Golang**) is Google's modern programming language designed for building scalable, cloud-native applications. This **Go tutorial** covers everything from **Go installation** and **Go basics** to advanced **production patterns**, including modern features like enhanced **Go generics**, improved performance, and **cloud-native development** practices.
 
 **What you'll learn in this Go programming guide:**
 
@@ -83,7 +83,7 @@ source ~/.bashrc
 
 #### Windows Manual Installation
 
-1. Download the `.msi` installer from [go.dev/dl](https://go.dev/dl/){:target="_blank" rel="noopener"}
+1. Download the `.msi` installer from go.dev/dl
 2. Run the installer (automatically adds to PATH)
 3. Restart command prompt/PowerShell
 
@@ -149,16 +149,16 @@ go install github.com/google/pprof@latest           # Profiling tool
 # Development productivity
 go install github.com/air-verse/air@latest          # Hot reload
 go install github.com/swaggo/swag/cmd/swag@latest   # API documentation
-go install github.com/golang/mock/mockgen@latest    # Mock generation
+go install go.uber.org/mock/mockgen@latest        # Mock generation (maintained fork)
 go install github.com/matryer/moq@latest            # Alternative mock tool
 ```
 
 ### **AI-Powered Development**
 
 - **GitHub Copilot** - AI pair programming
-- **Codeium** - Free AI code completion
+- **Windsurf (formerly Codeium)** - Free AI code completion
 - **Tabnine** - AI assistant for Go
-- **Amazon CodeWhisperer** - AWS-powered AI coding
+- **Amazon Q Developer** - AWS-powered AI coding
 
 ### **Container & Cloud Tools**
 
@@ -487,11 +487,11 @@ gosec ./...
 
 ### **Video Courses & Channels**
 
-- [FreeCodeCamp Go Course](https://www.youtube.com/watch?v=YS4e4q9oBaU){:target="_blank" rel="noopener"} - 7-hour comprehensive course
+- [FreeCodeCamp Go Course](https://www.youtube.com/watch?v=YS4e4q9oBaU){:target="_blank" rel="noopener"} - 7-hour full-length course
 - [Traversy Media Go Crash Course](https://www.youtube.com/watch?v=SqrbIlUwR0U){:target="_blank" rel="noopener"} - Quick start guide
 - [TechWorld with Nana](https://www.youtube.com/c/TechWorldwithNana){:target="_blank" rel="noopener"} - DevOps with Go
 - [Codecademy Go Course](https://www.codecademy.com/learn/learn-go){:target="_blank" rel="noopener"} - Interactive course
-- [Udemy Go Courses](https://www.udemy.com/topic/go-programming-language/){:target="_blank" rel="noopener"} - Paid comprehensive courses
+- [Udemy Go Courses](https://www.udemy.com/topic/go-programming-language/){:target="_blank" rel="noopener"} - Paid structured courses
 
 ### **Books & Documentation**
 
@@ -740,7 +740,8 @@ func processWithContext(ctx context.Context, data []int) error {
     return nil
 }
 
-// Modern worker pool with error handling
+// Modern worker pool with error handling.
+// Note: Drain results and errors concurrently when submitting more jobs than workers.
 type WorkerPool[T, R any] struct {
     workers int
     jobs    chan T
@@ -955,7 +956,7 @@ jobs:
         govulncheck ./...
 
     - name: Lint
-      uses: golangci/golangci-lint-action@v4
+      uses: golangci/golangci-lint-action@v6
       with:
         version: latest
 ```
@@ -1095,22 +1096,22 @@ flowchart TD
 
 - [Go Official Website](https://go.dev/){:target="_blank" rel="noopener"} - Official homepage and downloads
 - [Go Documentation](https://go.dev/doc/){:target="_blank" rel="noopener"} - Complete official documentation
-- [Go Blog](https://go.dev/blog/){:target="_blank" rel="noopener"} - Latest Go news and updates
-- [Effective Go](https://go.dev/doc/effective_go){:target="_blank" rel="noopener"} - Writing clear, idiomatic Go code
-- [Go Playground](https://go.dev/play/){:target="_blank" rel="noopener"} - Try Go in your browser
+- Go Blog - Latest Go news and updates
+- Effective Go - Writing clear, idiomatic Go code
+- Go Playground - Try Go in your browser
 - [pkg.go.dev](https://pkg.go.dev/){:target="_blank" rel="noopener"} - Go package discovery
 
 ### Learning Platforms
 
-- [Go by Example](https://gobyexample.com/){:target="_blank" rel="noopener"} - Hands-on introduction with examples
-- [Exercism Go Track](https://exercism.org/tracks/go){:target="_blank" rel="noopener"} - Practice exercises
-- [Codecademy Go](https://www.codecademy.com/learn/learn-go){:target="_blank" rel="noopener"} - Interactive course
+- Go by Example - Hands-on introduction with examples
+- Exercism Go Track - Practice exercises
+- Codecademy Go - Interactive course
 
 ### Community & Support
 
 - [Go Community](https://go.dev/community/){:target="_blank" rel="noopener"} - Official community hub
-- [Go Forum](https://forum.golangbridge.org/){:target="_blank" rel="noopener"} - Discussion forum
-- [Stack Overflow Go Questions](https://stackoverflow.com/questions/tagged/go){:target="_blank" rel="noopener"} - Q&A platform
+- Go Forum - Discussion forum
+- Stack Overflow Go Questions - Q&A platform
 - [Gophers Slack](https://invite.slack.golangbridge.org/){:target="_blank" rel="noopener"} - Real-time chat
 
 ### Tools & Libraries
@@ -1180,11 +1181,11 @@ flowchart TD
 
 ### Related Tutorials on This Blog
 
-- [Best Coding Challenge Platforms](/posts/best-coding-challenge-platforms/) - Practice Go with coding challenges and competitions
-- [Automation Testing Tools & Resources Guide](/posts/automation-testing-tools-resources-guide/) - Learn testing frameworks that work well with Go
-- [Git Workflows Guide](/posts/git-workflows-guide/) - Version control best practices for Go projects
-- [Ubuntu Fresh Install Setup Guide](/posts/ubuntu-fresh-install-setup-guide/) - Set up your development environment
-- [macOS Fresh Install Setup Guide](/posts/macos-fresh-install-setup-guide/) - macOS development setup
+- [Best Coding Challenge Platforms]({% post_url 2015-10-14-best-coding-challenge-platforms %}) - Practice Go with coding challenges and competitions
+- [Automation Testing Tools & Resources Guide]({% post_url 2019-01-15-automation-testing-tools-resources-guide %}) - Learn testing frameworks that work well with Go
+- [Git Workflows Guide]({% post_url 2023-01-31-git-workflows-guide %}) - Version control best practices for Go projects
+- [Ubuntu Fresh Install Setup Guide]({% post_url 2021-08-20-ubuntu-fresh-install-setup-guide %}) - Set up your development environment
+- [macOS Fresh Install Setup Guide]({% post_url 2022-03-23-macos-fresh-install-setup-guide %}) - macOS development setup
 
 ### Browse More Content
 
@@ -1193,7 +1194,7 @@ flowchart TD
 
 ## Conclusion
 
-This comprehensive **Go programming tutorial** has taken you through everything needed to become proficient in **Go development** - from basic **Go installation** to advanced **production patterns**. You've learned about modern **Go features** like generics, enhanced for-range loops, and structured logging, plus essential tools for **Go web development** and **cloud-native applications**.
+This **Go programming tutorial** has taken you through everything needed to become proficient in **Go development** - from basic **Go installation** to advanced **production patterns**. You've learned about modern **Go features** like generics, enhanced for-range loops, and structured logging, plus essential tools for **Go web development** and **cloud-native applications**.
 
 **Key takeaways from this Go guide:**
 
@@ -1218,19 +1219,3 @@ Start building with Go today - the language that powers some of the world's most
 ---
 
 *Last updated: Keep this Go tutorial bookmarked as we regularly update it with the latest Go features and best practices.*
-
-<!-- Mobile-Friendly Formatting -->
-<style>
-  pre, code {
-    white-space: pre-wrap;
-    word-break: break-word;
-    font-size: 1em;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-  .faq-section {
-    padding: 1em;
-    margin: 0 auto;
-    max-width: 700px;
-  }
-</style>

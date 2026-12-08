@@ -11,7 +11,7 @@ image:
   alt: Ubuntu Fresh Install Setup Guide - Essential Developer Environment Configuration
 ---
 
-Setting up Ubuntu after a fresh installation requires installing essential development software and configuring your programming environment. This comprehensive Ubuntu setup guide covers everything from system cleanup and security configuration to Java, Node.js, Docker installation, helping you create a productive Ubuntu development workstation optimized for modern software development.
+Setting up Ubuntu after a fresh installation requires installing essential development software and configuring your programming environment. This Ubuntu setup guide covers everything from system cleanup and security configuration to Java, Node.js, and Docker installation, helping you create a productive Ubuntu development workstation optimized for modern software development.
 
 ## Table of Contents
 
@@ -38,9 +38,10 @@ Setting up Ubuntu after a fresh installation requires installing essential devel
 
 | Ubuntu Version | LTS | Support Until | Tested | Release Info |
 |----------------|-----|---------------|--------|-------------|
+| [24.04 LTS](https://releases.ubuntu.com/24.04/){:target="_blank"} | ✅  | April 2029    | ✅     | [Release Notes](https://discourse.ubuntu.com/t/noble-numbat-release-notes/39890){:target="_blank"} |
 | [22.04 LTS](https://releases.ubuntu.com/22.04/){:target="_blank"} | ✅  | April 2027    | ✅     | [Release Notes](https://wiki.ubuntu.com/JammyJellyfish/ReleaseNotes){:target="_blank"} |
-| [20.04 LTS](https://releases.ubuntu.com/20.04/){:target="_blank"} | ✅  | April 2025    | ✅     | [Release Notes](https://wiki.ubuntu.com/FocalFossa/ReleaseNotes){:target="_blank"} |
-| [18.04 LTS](https://releases.ubuntu.com/18.04/){:target="_blank"} | ✅  | April 2023    | ⚠️     | [Release Notes](https://wiki.ubuntu.com/BionicBeaver/ReleaseNotes){:target="_blank"} |
+| [20.04 LTS](https://releases.ubuntu.com/20.04/){:target="_blank"} | ✅  | April 2025 (Standard EOL) | ✅ | [Release Notes](https://wiki.ubuntu.com/FocalFossa/ReleaseNotes){:target="_blank"} |
+| [18.04 LTS](https://releases.ubuntu.com/18.04/){:target="_blank"} | ✅  | April 2023 (EOL) | ⚠️  | [Release Notes](https://wiki.ubuntu.com/BionicBeaver/ReleaseNotes){:target="_blank"} |
 
 **Verify Your Version:**
 ```bash
@@ -67,7 +68,7 @@ Ubuntu follows a predictable release schedule with two types of releases:
 - Released every **6 months** (April and October)
 - **9 months** of support until the next interim release
 - Latest features and software versions
-- Suitable for **desktop users** wanting cutting-edge features
+- Suitable for **desktop users** wanting the newest features
 
 **Release Schedule Pattern:**
 ```
@@ -82,7 +83,7 @@ Ubuntu follows a predictable release schedule with two types of releases:
 
 **Learn More:**
 
-- **[Ubuntu Release Cycle](https://ubuntu.com/about/release-cycle){:target="_blank"}** - Official release information
+- **Ubuntu Release Cycle{:target="_blank"}** - Official release information
 - **[Ubuntu Pro](https://ubuntu.com/pro){:target="_blank"}** - Extended security maintenance and enterprise support
 
 ---
@@ -147,7 +148,7 @@ sudo apt purge thunderbird*
 Install codecs and media players for complete multimedia support:
 
 ```bash
-# Install restricted extras (codecs, fonts, Flash)
+# Install restricted extras (codecs, fonts)
 sudo apt install ubuntu-restricted-extras
 
 # Install VLC media player
@@ -217,7 +218,6 @@ chsh -s $(which zsh)
 ### Web Browsers & Communication
 
 - **[Google Chrome](https://www.google.com/chrome/){:target="_blank"}** - Popular web browser
-- **[Skype](https://www.skype.com/en/get-skype/download-skype-for-desktop/){:target="_blank"}** - Video calling
 - **[Zoom](https://zoom.us/download){:target="_blank"}** - Video conferencing
 
 ### Development Tools
@@ -256,16 +256,16 @@ Choose from multiple OpenJDK distributions for Ubuntu development:
 | [Azul Zulu](https://www.azul.com/downloads/?package=jdk#zulu){:target="_blank"} | Azul Systems | Download .deb package |
 | [Microsoft Build of OpenJDK](https://www.microsoft.com/openjdk){:target="_blank"} | Microsoft | Download .deb package |
 | [Red Hat OpenJDK](https://developers.redhat.com/products/openjdk/download){:target="_blank"} | Red Hat | `sudo apt install openjdk-11-jdk` |
-| [Oracle Java JDK](https://www.oracle.com/java/technologies/javase-downloads.html){:target="_blank"} | Oracle Corporation | Manual installation |
+| Oracle Java JDK{:target="_blank"} | Oracle Corporation | Manual installation |
 
 #### Method 1: Ubuntu Repository (Recommended)
 
 ```bash
 # Install OpenJDK from Ubuntu repositories
 sudo apt update
-sudo apt install openjdk-11-jdk  # Java 11 LTS
-# or
 sudo apt install openjdk-17-jdk  # Java 17 LTS
+# or
+sudo apt install openjdk-21-jdk  # Java 21 LTS
 
 # Verify installation
 java -version
@@ -275,22 +275,23 @@ javac -version
 #### Method 2: Eclipse Adoptium (Temurin)
 
 ```bash
-# Add Adoptium repository
-wget -O - https://packages.adoptium.net/artifactory/api/gpg/key/public | sudo apt-key add -
-echo "deb https://packages.adoptium.net/artifactory/deb $(awk -F= '/^VERSION_CODENAME/{print$2}' /etc/os-release) main" | sudo tee /etc/apt/sources.list.d/adoptium.list
+# Add Adoptium repository key (modern signed-by keyring method)
+sudo install -m 0755 -d /etc/apt/keyrings
+wget -qO - https://packages.adoptium.net/artifactory/api/gpg/key/public | sudo tee /etc/apt/keyrings/adoptium.asc > /dev/null
+echo "deb [signed-by=/etc/apt/keyrings/adoptium.asc] https://packages.adoptium.net/artifactory/deb $(awk -F= '/^VERSION_CODENAME/{print$2}' /etc/os-release) main" | sudo tee /etc/apt/sources.list.d/adoptium.list
 
 # Install Temurin JDK
 sudo apt update
-sudo apt install temurin-11-jdk  # Java 11 LTS
-# or
 sudo apt install temurin-17-jdk  # Java 17 LTS
+# or
+sudo apt install temurin-21-jdk  # Java 21 LTS
 ```
 
 #### Method 3: Manual Installation (Oracle JDK)
 
 **Download Oracle JDK:**
 
-1. Visit [Oracle Java Downloads](https://www.oracle.com/java/technologies/javase-downloads.html){:target="_blank"}
+1. Visit Oracle Java Downloads{:target="_blank"}
 2. Accept the license agreement
 3. Download the Linux x64 tar.gz file (e.g., `jdk-17_linux-x64_bin.tar.gz`)
 
@@ -540,11 +541,11 @@ node --version
 # Install SSH client and server
 sudo apt install openssh-client openssh-server
 
-# Generate SSH key pair
-ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
+# Generate SSH key pair (Ed25519 recommended)
+ssh-keygen -t ed25519 -C "your_email@example.com"
 
 # Enable SSH access (optional)
-cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
 ```
 
@@ -597,7 +598,7 @@ sudo apt install r-base r-base-dev
 
 # Install additional development libraries
 sudo apt install libcurl4-openssl-dev libssl-dev libxml2-dev
-sudo apt install libmariadbclient-dev build-essential
+sudo apt install libmariadb-dev build-essential
 
 # Install essential R packages
 R -e "install.packages(c('devtools', 'rmarkdown', 'tidyverse'), repos='https://cran.rstudio.com/')"
@@ -732,7 +733,7 @@ sudo docker run hello-world
 ```bash
 # Install Docker from Ubuntu repositories
 sudo apt update
-sudo apt install docker.io docker-compose
+sudo apt install docker.io docker-compose-v2
 
 # Start and enable Docker service
 sudo systemctl start docker
@@ -768,9 +769,9 @@ aws --version
 
 **Google Cloud CLI:**
 ```bash
-# Add Google Cloud SDK repository
-echo "deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main" | sudo tee -a /etc/apt/sources.list.d/google-cloud-sdk.list
-curl https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key --keyring /usr/share/keyrings/cloud.google.gpg add -
+# Add Google Cloud SDK repository (modern signed-by keyring method)
+curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/cloud.google.gpg
+echo "deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main" | sudo tee /etc/apt/sources.list.d/google-cloud-sdk.list
 
 # Install Google Cloud CLI
 sudo apt-get update && sudo apt-get install google-cloud-cli
@@ -798,8 +799,8 @@ sudo apt autoclean
 # Reset repository sources
 sudo apt update --fix-missing
 
-# Refresh GPG keys
-sudo apt-key update
+# Refresh repository metadata and verify keyring permissions
+sudo apt update && sudo chmod a+r /etc/apt/keyrings/*.gpg 2>/dev/null || true
 ```
 
 ### Development Environment Issues
@@ -882,7 +883,7 @@ brew install --cask visual-studio-code
 
 - **[SDKMAN](https://sdkman.io/){:target="_blank"}**: SDK version management for Java, Scala, Kotlin, Maven, Gradle
 - **[asdf](https://asdf-vm.com/){:target="_blank"}**: Multi-language version manager
-- **[Docker](https://docs.docker.com/engine/install/ubuntu/){:target="_blank"}**: Containerized development environments
+- **Docker{:target="_blank"}**: Containerized development environments
 
 **SDKMAN Installation for Java Management:**
 ```bash
@@ -912,14 +913,12 @@ sdk default java 17.0.7-tem
 
 ### Performance Optimization
 
-**System Performance Metrics:**
+**What Optimization Achieves:**
 
-- Boot time: ~45s → ~35s (after cleanup)
-- Memory usage: ~1.2GB → ~800MB (post-optimization)
-- Available storage: +2GB (after removing unnecessary packages)
-- Package installation: 20% faster with apt vs snap
-
-*Performance may vary based on hardware specifications and installed applications.*
+- **Faster startup:** Disabling unused background services reduces boot overhead
+- **Lower idle RAM usage:** Removing unneeded preinstalled apps frees memory for IDEs and containers
+- **More free disk space:** Running `apt autoremove` and `apt autoclean` reclaims gigabytes of package cache
+- **Predictable updates:** Native `.deb`/APT packages avoid Snap confinement overhead for CLI/dev tools
 
 **Performance Monitoring Commands:**
 ```bash
@@ -955,7 +954,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
 
 **Security Checklist:**
 
-- ✅ Use strong SSH keys (RSA 4096-bit minimum)
+- ✅ Use strong SSH keys (Ed25519 or RSA 4096-bit)
 - ✅ Enable UFW firewall with restrictive rules
 - ✅ Regular security updates via `apt update && apt upgrade`
 - ✅ Verify package signatures before installation
@@ -993,7 +992,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
       "name": "Which Java version should I install for Ubuntu development?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Java 11 LTS or Java 17 LTS for most development work. Java 11 has broader compatibility with legacy projects, while Java 17 offers modern features and performance improvements. For new projects, choose Java 17 LTS."
+        "text": "Java 17 LTS or Java 21 LTS for most development work. Java 17 has broad ecosystem compatibility, while Java 21 offers virtual threads and modern LTS features."
       }
     },
     {
@@ -1025,7 +1024,7 @@ sudo dpkg-reconfigure -plow unattended-upgrades
       "name": "What's the difference between Ubuntu LTS and regular releases?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "LTS (Long Term Support) releases are supported for 5 years and recommended for production use. Regular releases have 9 months of support and include the latest features. Choose LTS for stability, regular releases for cutting-edge features."
+        "text": "LTS (Long Term Support) releases are supported for 5 years and recommended for production use. Regular releases have 9 months of support and include the latest features. Choose LTS for stability, regular releases for the newest features."
       }
     }
   ]
@@ -1038,7 +1037,7 @@ A: **Not recommended for most users.** Snap packages have significantly improved
 
 **Q: Which Java version should I install for Ubuntu development?**
 
-A: **Java 11 LTS or Java 17 LTS** for most development work. Java 11 has broader compatibility with legacy projects, while Java 17 offers modern features and performance improvements. For new projects, choose Java 17 LTS. Check [Oracle Java support roadmap](https://www.oracle.com/java/technologies/java-se-support-roadmap.html){:target="_blank"} for long-term support details.
+A: **Java 17 LTS or Java 21 LTS** for most development work. Java 17 has broad ecosystem compatibility, while Java 21 offers virtual threads and modern LTS features. Check [Oracle Java support roadmap](https://www.oracle.com/java/technologies/java-se-support-roadmap.html){:target="_blank"} for long-term support details.
 
 **Q: Should I use OpenJDK or Oracle JDK on Ubuntu?**
 
@@ -1054,7 +1053,7 @@ A: **Weekly for security updates, monthly for full system updates.** Enable [aut
 
 **Q: What's the difference between Ubuntu LTS and regular releases?**
 
-A: **LTS (Long Term Support)** releases are supported for 5 years and recommended for production use. Regular releases have 9 months of support and include the latest features. Choose LTS for stability, regular releases for cutting-edge features.
+A: **LTS (Long Term Support)** releases are supported for 5 years and recommended for production use. Regular releases have 9 months of support and include the latest features. Choose LTS for stability, regular releases for the newest features.
 
 ### Quick Reference Commands
 
@@ -1120,13 +1119,13 @@ After completing this setup:
 ### Development Resources
 
 - **[Ubuntu for Developers](https://ubuntu.com/desktop/developers){:target="_blank"}** - Development tools and workflows
-- **[Snap Store](https://snapcraft.io/store){:target="_blank"}** - Universal Linux packages
+- **Snap Store{:target="_blank"}** - Universal Linux packages
 - **[Launchpad](https://launchpad.net/){:target="_blank"}** - Ubuntu development platform
 - **[Ubuntu Packages Search](https://packages.ubuntu.com/){:target="_blank"}** - Find and verify packages
 
 ### Security & Support
 
-- **[Ubuntu Security Notices](https://ubuntu.com/security/notices){:target="_blank"}** - Latest security updates
+- **Ubuntu Security Notices{:target="_blank"}** - Latest security updates
 - **[Ubuntu Forums](https://ubuntuforums.org/){:target="_blank"}** - Community support
 - **[Ask Ubuntu](https://askubuntu.com/){:target="_blank"}** - Q&A platform
 
@@ -1134,7 +1133,7 @@ After completing this setup:
 
 ## Conclusion
 
-This comprehensive **Ubuntu fresh install setup guide** provides everything needed for creating a productive development environment. From essential software installation to security configuration, you now have a complete roadmap for setting up Ubuntu after a fresh installation.
+This **Ubuntu fresh install setup guide** provides everything needed for creating a productive development environment. From essential software installation to security configuration, you now have a complete roadmap for setting up Ubuntu after a fresh installation.
 
 ### Key Takeaways
 
@@ -1146,8 +1145,8 @@ This comprehensive **Ubuntu fresh install setup guide** provides everything need
 
 ### Related Ubuntu Resources
 
-- **[Linux Troubleshooting Commands Guide]({% post_url 2016-06-14-linux-troubleshooting-commands %}){:target="_blank"}** - Essential commands for Ubuntu system administration
-- **[Complete Git Workflows Guide]({% post_url 2023-01-31-git-workflows-guide %}){:target="_blank"}** - Version control setup for your Ubuntu development environment
+- **[Linux Troubleshooting Commands Guide]({% post_url 2016-06-14-linux-troubleshooting-commands %})** - Essential commands for Ubuntu system administration
+- **[Complete Git Workflows Guide]({% post_url 2023-01-31-git-workflows-guide %})** - Version control setup for your Ubuntu development environment
 
 This setup provides a solid foundation for Ubuntu development and daily use. Customize further based on your specific needs and workflow preferences.
 

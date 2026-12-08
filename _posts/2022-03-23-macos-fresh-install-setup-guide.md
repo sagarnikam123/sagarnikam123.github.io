@@ -1,6 +1,6 @@
 ---
 title: "macOS Fresh Install Setup: Complete Developer Tools & Apps Guide"
-description: "Comprehensive guide for setting up macOS after fresh installation. Install essential developer tools, configure Homebrew, Git, Python, Java, and must-have apps."
+description: "Step-by-step guide for setting up macOS after fresh installation. Install essential developer tools, configure Homebrew, Git, Python, Java, and must-have apps."
 author: sagarnikam123
 date: 2022-03-23 12:00:00 +0530
 categories: [DevOps, Setup]
@@ -13,7 +13,7 @@ image:
 
 Setting up a **fresh macOS installation** can be overwhelming for developers and power users. This **complete macOS setup guide** covers essential **developer tools**, **Homebrew installation**, and **productivity apps** to get your Mac development-ready quickly.
 
-Whether you're a seasoned developer or just starting your coding journey, this comprehensive guide provides step-by-step instructions for configuring the perfect development environment on your new Mac. From package managers to programming languages, we'll cover everything you need for a productive workflow.
+Whether you're a seasoned developer or just starting your coding journey, this guide provides step-by-step instructions for configuring the perfect development environment on your new Mac. From package managers to programming languages, we'll cover everything you need for a productive workflow.
 
 ## Table of Contents
 
@@ -91,7 +91,7 @@ Enable right-click functionality on trackpad:
 
 **Why Homebrew?** Simplifies software installation, handles dependencies automatically, and keeps packages updated.
 
-> **Tip — Upgrade Bash:** macOS ships with Bash 3.2 (2007) due to licensing. Many modern scripts require Bash 4+. Install the latest version via Homebrew:
+> **Tip (Upgrade Bash):** macOS ships with Bash 3.2 (2007) due to licensing. Many modern scripts require Bash 4+. Install the latest version via Homebrew:
 > ```bash
 > brew install bash
 > ```
@@ -162,7 +162,7 @@ bash --version   # Should show 5.x
 which bash        # Should show /opt/homebrew/bin/bash
 ```
 
-> **Tip — Portable shebangs:** Use `#!/usr/bin/env bash` instead of `#!/bin/bash` in your shell scripts. `env` looks up `bash` in PATH, so the same script works on macOS (Homebrew bash) and Linux (`/usr/bin/bash`) without changes.
+> **Tip (Portable shebangs):** Use `#!/usr/bin/env bash` instead of `#!/bin/bash` in your shell scripts. `env` looks up `bash` in PATH, so the same script works on macOS (Homebrew bash) and Linux (`/usr/bin/bash`) without changes.
 {: .prompt-tip }
 
 ### Install Oh My Zsh (Recommended)
@@ -244,10 +244,13 @@ brew install --cask gpt4all lm-studio
 curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash
 ```
 
+> For model recommendations by Mac unified memory (8 GB to 64 GB+), see our [Run AI Models Locally for Free guide]({% post_url 2026-07-04-run-ai-models-locally-free-complete-guide %}).
+{: .prompt-tip }
+
 #### Git Tools
 
 ```bash
-brew install --cask github-desktop sourcetree git-credential-manager --cask sourcetree
+brew install --cask github-desktop sourcetree git-credential-manager
 ```
 
 #### Programming Languages & Runtimes
@@ -390,7 +393,6 @@ brew install --cask homebrew-app
 - [Discord](https://discord.com/download) (Developer communities)
 - [WhatsApp](https://www.whatsapp.com/download) (Messaging)
 - [Telegram](https://telegram.org/apps) (Messaging)
-- [Skype](https://www.skype.com/en/get-skype/download-skype-for-desktop/)
 
 #### Database Tools
 
@@ -468,9 +470,9 @@ brew install openjdk@21 openjdk@25
 Add the following to your `~/.zshrc`:
 
 ```bash
-# Java version paths
-export JAVA_21_HOME=/opt/homebrew/Cellar/openjdk@21/21.0.10/libexec/openjdk.jdk/Contents/Home
-export JAVA_25_HOME=/opt/homebrew/Cellar/openjdk/25.0.2/libexec/openjdk.jdk/Contents/Home
+# Java version paths (resolved dynamically across patch updates)
+export JAVA_21_HOME=$(/usr/libexec/java_home -v 21)
+export JAVA_25_HOME=$(/usr/libexec/java_home -v 25)
 
 # Default to Java 21 (LTS)
 export JAVA_HOME=$JAVA_21_HOME
@@ -497,8 +499,8 @@ java25   # switch to Java 25
 java -version   # confirm active version
 ```
 
-> **Note:** The path versions (e.g. `21.0.10`, `25.0.2`) may differ based on what Homebrew installs.
-> Run `/usr/libexec/java_home -V` to get the exact paths on your machine.
+> **Note:** `/usr/libexec/java_home -v <version>` resolves the exact path automatically even after Homebrew patch updates. Run `/usr/libexec/java_home -V` to list all installed JDKs on your machine.
+{: .prompt-info }
 
 ### Python Development
 
@@ -506,7 +508,7 @@ Choose from multiple Python installation methods:
 
 #### Option 1: UV Package Manager (Recommended for Developers)
 
-[UV](https://docs.astral.sh/uv/) is a fast, modern Python package and project manager — handles multiple Python versions, virtual environments, and package installs in one tool:
+[UV](https://docs.astral.sh/uv/) is a fast, modern Python package and project manager that handles multiple Python versions, virtual environments, and package installs in one tool:
 
 ```bash
 # Install UV
@@ -587,7 +589,7 @@ pip3 --version
 
 #### pipx (Global Tool Installation / pip3 Fallback)
 
-[pipx](https://pipx.pypa.io/) installs Python tools in isolated environments — useful when `pip3` fails due to system restrictions or conflicts:
+[pipx](https://pipx.pypa.io/) installs Python tools in isolated environments, which is useful when `pip3` fails due to system restrictions or conflicts:
 
 ```bash
 # Install pipx
@@ -604,23 +606,25 @@ pipx list
 
 #### Essential Python Packages
 
-Install commonly used Python packages:
+Install commonly used Python packages inside a virtual environment (recommended on modern macOS/Homebrew Python due to PEP 668 `externally-managed-environment` protection):
 
 ```bash
-# Upgrade pip first
-pip3 install --upgrade pip
+# Create and activate a virtual environment first
+uv venv ~/.venvs/dev && source ~/.venvs/dev/bin/activate
+
+# Upgrade pip inside the venv
+pip install --upgrade pip
 
 # Essential packages
-pip3 install virtualenv virtualenvwrapper
-pip3 install jupyter notebook ipython
-pip3 install requests pandas numpy matplotlib
-pip3 install black flake8 pytest  # Development tools
+pip install jupyter notebook ipython
+pip install requests pandas numpy matplotlib
+pip install black flake8 pytest  # Development tools
 
 # For web development
-pip3 install django flask fastapi
+pip install django flask fastapi
 
 # For data science
-pip3 install scikit-learn tensorflow pytorch
+pip install scikit-learn tensorflow torch
 ```
 
 #### Configure Virtual Environments
@@ -673,19 +677,14 @@ echo 'export PATH=$PATH:$MAVEN_HOME/bin' >> ~/.zshrc
 
 ### Protocol Buffers
 
-[Download Protocol Buffers](https://github.com/protocolbuffers/protobuf/releases) and configure:
+Install natively via Homebrew (recommended for Apple Silicon and Intel):
 
 ```bash
-unzip protoc-3.20.0-osx-x86_64.zip
-sudo mv protoc-3.20.0-osx-x86_64 /opt/
-
-# Configure protoc path
-PROTOC_HOME=/opt/protoc-3.20.0-osx-x86_64
-export PATH=$PATH:$PROTOC_HOME/bin
-
-# Verify installation
+brew install protobuf
 protoc --version
 ```
+
+Or [Download Protocol Buffers](https://github.com/protocolbuffers/protobuf/releases) manually if you need a pinned release.
 
 ### Jekyll & Ruby
 
@@ -721,7 +720,7 @@ git config --global user.email "you@example.com"
 git config --global user.name "Your Name"
 ```
 
-After setting up your identity, choose one of the authentication methods below. GitHub no longer supports password authentication — you must use either SSH keys or a Personal Access Token.
+After setting up your identity, choose one of the authentication methods below. GitHub no longer supports password authentication, so you must use either SSH keys or a Personal Access Token. For branching strategies, rebasing, and team workflows, see our [Complete Git Workflows Guide]({% post_url 2023-01-31-git-workflows-guide %}).
 
 ### Authentication Methods
 
@@ -784,16 +783,14 @@ If you prefer HTTPS, use a [Personal Access Token (PAT)](https://github.com/sett
 git config --global credential.helper osxkeychain
 ```
 
-**Clone or push — enter your PAT when prompted for password:**
+**Clone or push (enter your PAT when prompted for password):**
 ```bash
 git clone https://github.com/username/repo.git
 # Username: your-github-username
 # Password: <paste your Personal Access Token>
 ```
 
-The token will be cached in the Keychain automatically for future operations.
-
-[Generate Personal Access Token here](https://github.com/settings/personal-access-tokens)
+The token will be cached in the Keychain automatically for future operations. Create tokens from GitHub Settings -> Developer settings -> Personal access tokens.
 
 ### Switch Existing Repo from HTTPS to SSH
 
@@ -830,7 +827,7 @@ brew install --cask lens  # Kubernetes IDE
 
 ### Monitoring & Observability
 
-- [Grafana](https://grafana.com/grafana/download?edition=oss)
+- [Grafana](https://grafana.com/grafana/download?edition=oss) (see also: [Complete Grafana Automation with Ansible]({% post_url 2025-10-18-grafana-ansible-automation-complete-guide %}))
 - [Prometheus](https://prometheus.io/download/)
 - [Jenkins](https://www.jenkins.io/download/)
 
@@ -844,7 +841,7 @@ brew install --cask lens  # Kubernetes IDE
 
 ## Quick Setup Script
 
-For experienced users, here's a comprehensive setup script:
+For experienced users, here's a quick setup script:
 
 ```bash
 #!/usr/bin/env bash
@@ -896,8 +893,9 @@ echo "Setup complete! Please restart your terminal."
   # Use sudo for system-level installations
   sudo command_name
 
-  # Fix Homebrew permissions
-  sudo chown -R $(whoami) /usr/local/share/zsh
+  # Fix Homebrew permissions (Apple Silicon / Intel)
+  sudo chown -R $(whoami) /opt/homebrew/share/zsh  # Apple Silicon
+  # sudo chown -R $(whoami) /usr/local/share/zsh   # Intel Macs
   ```
 
 ### Git Authentication
@@ -968,9 +966,9 @@ Run `brew update && brew upgrade` monthly to update Homebrew packages. Use `soft
 
 ### What if I encounter permission errors during installation?
 
-Use `sudo` for system-level installations, but avoid using `sudo` with Homebrew. If you get Homebrew permission errors, run `sudo chown -R $(whoami) /usr/local/share/zsh` to fix ownership issues.
+Use `sudo` for system-level installations, but avoid using `sudo` with Homebrew. If you get Homebrew permission errors, run `sudo chown -R $(whoami) /opt/homebrew/share/zsh` on Apple Silicon (or `/usr/local/share/zsh` on Intel Macs) to fix ownership issues.
 
-### Can I use this guide for Apple Silicon (M1/M2) Macs?
+### Can I use this guide for Apple Silicon (M1–M4+) Macs?
 
 Yes, this guide works for both **Intel and Apple Silicon Macs**. Homebrew automatically detects your architecture and installs the appropriate versions. Some older software may require Rosetta 2 for compatibility.
 
@@ -980,7 +978,7 @@ Use `brew bundle dump` to create a Brewfile listing all installed packages. Expo
 
 ## Conclusion
 
-This comprehensive **macOS setup guide** provides everything needed for a productive development environment on your fresh Mac installation. From essential **developer tools** like Homebrew and Git to programming languages like Python and Java, you now have a solid foundation for any development project.
+This **macOS setup guide** provides everything needed for a productive development environment on your fresh Mac installation. From essential **developer tools** like Homebrew and Git to programming languages like Python and Java, you now have a solid foundation for any development project.
 
 Key takeaways from this guide:
 

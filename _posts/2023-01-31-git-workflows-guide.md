@@ -7,12 +7,12 @@ categories: [Programming, Git]
 tags: [git-workflows-guide, git-commands-cheat-sheet, git-branching-strategies, git-merge-conflict, gitflow-vs-trunk-based]
 mermaid: true
 image:
-  path: /assets/img/posts/20230131/git-workflows-guide.webp
+  path: assets/img/posts/20230131/git-workflows-guide.webp
   lqip: data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAwCdASogACAAPy2EuFOuqSWisAwB0CWJY2iTAHB5aROwjuJkG4AA/vDmb/UxjB9HgOcYYMQUfEq506PFw/ATtpahN+jgwNRg0ibB+9EtguHEHqmP038sWuDgAA==
   alt: Complete Git workflows and commands visualization guide
 ---
 
-Master **Git workflows** from basic commands to advanced techniques. This comprehensive **Git guide** covers everything developers need for efficient **version control** and team collaboration.
+Master **Git workflows** from basic commands to advanced techniques. This **Git guide** covers everything developers need for efficient **version control** and team collaboration.
 
 Whether you're a beginner learning your first `git commit` or an expert implementing complex **Git workflows**, this guide provides 48 essential Git commands, troubleshooting solutions, and best practices for modern software development.
 
@@ -59,10 +59,12 @@ Git is a distributed version control system that tracks changes in files and coo
 | 💾 `git commit`                    | Save changes           | Create snapshot with message              |
 | 📜 `git log`                       | View history           | Browse commit history and messages        |
 | 🔍 `git diff`                      | See changes            | Compare working directory with staging    |
-| **Branch Management (6)**         |                        |                                           |
+| **Branch Management (8)**         |                        |                                           |
 | 🌿 `git branch`                    | List/create branches   | Manage branch operations                  |
 | 🔄 `git checkout`                  | Switch branches        | Change active branch                      |
 | ✨ `git checkout -b`               | Create & switch        | New branch in one command                 |
+| 🔄 `git switch`                    | Switch branches (Git 2.23+) | Modern way to switch branches        |
+| ✨ `git switch -c`                 | Create & switch (Git 2.23+) | Modern create and switch             |
 | 🔀 `git merge`                     | Merge branches         | Combine branch changes                    |
 | 🗑️ `git branch -d`                 | Delete branch          | Remove local branch                       |
 | 📝 `git branch -m`                 | Rename branch          | Change branch name                        |
@@ -89,13 +91,16 @@ Git is a distributed version control system that tracks changes in files and coo
 | 🔍 `git log --author`              | Filter by author       | Find commits by specific author           |
 | 🔍 `git log --since`               | Filter by date         | Find commits in date range                |
 | 🔍 `git bisect`                    | Find bug introduction  | Binary search for problematic commit      |
-| **Advanced Techniques (6)**       |                        |                                           |
+| **Advanced Techniques (9)**       |                        |                                           |
 | 🔄 `git rebase`                    | Rewrite history        | Create linear commit history              |
 | 🍒 `git cherry-pick`               | Apply specific commit  | Copy commit to current branch             |
 | ⏪ `git reset`                     | Undo commits           | Move HEAD to previous state               |
 | 🏷️ `git tag`                       | Mark versions          | Create release markers                    |
 | 🔄 `git revert`                    | Safe undo              | Create new commit that undoes changes     |
 | 🔄 `git rebase -i`                 | Interactive rebase     | Edit commit history interactively         |
+| 🌳 `git worktree`                  | Multiple worktrees     | Check out multiple branches simultaneously |
+| 📦 `git submodule`                 | Nested repositories    | Track external repos inside a repository  |
+| 📁 `git lfs`                       | Large File Storage     | Track large binaries efficiently          |
 
 ### Initial Git Setup
 
@@ -489,7 +494,7 @@ git bisect run ./test_script.sh    # script returns 0 for good, 1 for bad
 ```shell
 # temporarily save changes
 git stash
-git stash save "work in progress"
+git stash push -m "work in progress"
 
 # apply stashed changes
 git stash pop
@@ -1174,8 +1179,8 @@ git config --global credential.helper osxkeychain
 **Generate Personal Access Token:**
 
 1. Go to [GitHub Settings > Personal Access Tokens](https://github.com/settings/personal-access-tokens){:target="_blank"}
-2. Click "Generate new token (classic)"
-3. Select required scopes: `repo`, `workflow`, `write:packages`
+2. Click "Generate new token" (prefer **Fine-grained tokens** for repository-scoped permissions; use classic tokens only when required by legacy tools)
+3. Select required scopes/permissions (e.g., Contents, Workflows, or `repo`, `workflow` for classic)
 4. Copy the generated token (save it securely)
 5. Use this token as your password when Git prompts for authentication
 
@@ -1193,6 +1198,16 @@ git config --global commit.gpgsign true
 
 # sign commits
 git commit -S -m "signed commit"
+```
+
+#### SSH Commit Signing (Git 2.34+)
+
+If you already use SSH keys for GitHub authentication, you can sign commits with your SSH key instead of managing a separate GPG key:
+
+```shell
+git config --global gpg.format ssh
+git config --global user.signingkey ~/.ssh/id_ed25519.pub
+git config --global commit.gpgsign true
 ```
 
 #### Credential Management
@@ -1315,7 +1330,7 @@ Create `.pre-commit-config.yaml` in your repository root:
 ```yaml
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.4.0
+    rev: v5.0.0
     hooks:
       - id: trailing-whitespace        # removes trailing whitespace
       - id: end-of-file-fixer          # ensures files end with newline
@@ -1809,14 +1824,14 @@ git commit -m "Stop tracking filename.txt"
 
 ## Conclusion
 
-Mastering **Git workflows** is essential for modern software development and team collaboration. This comprehensive guide has covered everything from basic Git commands to advanced techniques, providing you with 48 essential Git commands and the knowledge to handle any version control scenario.
+Mastering **Git workflows** is essential for modern software development and team collaboration. This guide has covered everything from basic Git commands to advanced techniques, providing you with 48 essential Git commands and the knowledge to handle any version control scenario.
 
 ### Key Takeaways
 
 - **Start with fundamentals**: Master basic Git operations before advancing to complex workflows
 - **Choose the right workflow**: Git Flow for structured releases, GitHub Flow for continuous deployment
-- **Prioritize security**: Use Personal Access Tokens and GPG signing for secure development
-- **Optimize performance**: Leverage Git LFS, shallow clones, and proper configuration
+- **Prioritize security**: Use Personal Access Tokens and GPG or SSH signing for secure development
+- **Optimize performance**: Use Git LFS, shallow clones, and proper configuration
 - **Troubleshoot effectively**: Know how to recover from common Git issues
 - **Maintain repositories**: Regular cleanup and optimization keeps Git running smoothly
 - **Search efficiently**: Use git grep, git log filters, and git bisect for effective debugging
@@ -1830,9 +1845,9 @@ Mastering **Git workflows** is essential for modern software development and tea
 
 ### Related Developer Resources
 
-- **[macOS Fresh Install Setup Guide]({% post_url 2022-03-23-macos-fresh-install-setup-guide %}){:target="_blank"}** - Complete development environment setup including Git configuration
-- **[Ubuntu Fresh Install Setup Guide]({% post_url 2021-08-20-ubuntu-fresh-install-setup-guide %}){:target="_blank"}** - Essential Ubuntu development environment with Git, Java, and DevOps tools
-- **[Linux Troubleshooting Commands Guide]({% post_url 2016-06-14-linux-troubleshooting-commands %}){:target="_blank"}** - Essential Linux commands for managing Git servers and development environments
+- **[macOS Fresh Install Setup Guide]({% post_url 2022-03-23-macos-fresh-install-setup-guide %})** - Complete development environment setup including Git configuration
+- **[Ubuntu Fresh Install Setup Guide]({% post_url 2021-08-20-ubuntu-fresh-install-setup-guide %})** - Essential Ubuntu development environment with Git, Java, and DevOps tools
+- **[Linux Troubleshooting Commands Guide]({% post_url 2016-06-14-linux-troubleshooting-commands %})** - Essential Linux commands for managing Git servers and development environments
 
 **Ready to level up your Git skills?** Bookmark this guide, share it with your team, and start implementing these workflows in your projects today. Efficient version control is the foundation of successful software development.
 

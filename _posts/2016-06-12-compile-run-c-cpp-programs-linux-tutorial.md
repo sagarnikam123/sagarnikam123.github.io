@@ -61,7 +61,7 @@ image:
 }
 </script>
 
-Learn how to compile and run C/C++ programs on Linux with this comprehensive guide. From installing GCC to advanced compilation techniques, this tutorial covers everything you need to start programming in C/C++ on Linux systems.
+Learn how to compile and run C/C++ programs on Linux with this step-by-step guide. From installing GCC to advanced compilation techniques, this tutorial covers everything you need to start programming in C/C++ on Linux systems.
 
 ## Why GCC Installation is Needed
 
@@ -303,7 +303,7 @@ int main()
 g++ -o helloWorld helloWorld.cpp
 ```
 
-**Alternative compilation:**
+**Alternative compilation (if `helloWorld.c` is not in the same directory):**
 ```shell
 make helloWorld
 ```
@@ -400,7 +400,7 @@ graph LR
 | `-O0` | No optimization | Larger | Slower | Yes |
 | `-O1` | Basic optimization | Medium | Faster | Partial |
 | `-O2` | Standard optimization | Smaller | Much Faster | Limited |
-| `-O3` | Maximum optimization | Smallest | Fastest | No |
+| `-O3` | Maximum optimization | Larger (inlining; use `-Os` for smallest) | Fastest | No |
 
 ### Linking External Libraries
 
@@ -454,27 +454,27 @@ all: $(TARGET_C) $(TARGET_CPP)
 
 # Compile C program
 $(TARGET_C): $(C_SOURCES)
- $(CC) $(CFLAGS) -o $@ $<
+	$(CC) $(CFLAGS) -o $@ $<
 
 # Compile C++ program
 $(TARGET_CPP): $(CPP_SOURCES)
- $(CXX) $(CXXFLAGS) -o $@ $<
+	$(CXX) $(CXXFLAGS) -o $@ $<
 
 # Clean compiled files
 clean:
- rm -f $(TARGET_C) $(TARGET_CPP) *.o
+	rm -f $(TARGET_C) $(TARGET_CPP) *.o
 
 # Install dependencies (example)
 install:
- sudo apt-get install build-essential
+	sudo apt-get install build-essential
 
 # Show help
 help:
- @echo "Available targets:"
- @echo "  all     - Build all programs"
- @echo "  clean   - Remove compiled files"
- @echo "  install - Install dependencies"
- @echo "  help    - Show this help"
+	@echo "Available targets:"
+	@echo "  all     - Build all programs"
+	@echo "  clean   - Remove compiled files"
+	@echo "  install - Install dependencies"
+	@echo "  help    - Show this help"
 
 .PHONY: all clean install help
 ```
@@ -517,19 +517,19 @@ HEADERS = calculator.h utils.h
 
 # Default target
 $(TARGET): $(OBJECTS)
- $(CXX) $(OBJECTS) -o $(TARGET) $(LDFLAGS)
+	$(CXX) $(OBJECTS) -o $(TARGET) $(LDFLAGS)
 
 # Compile object files
 %.o: %.cpp $(HEADERS)
- $(CXX) $(CXXFLAGS) -c $< -o $@
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 # Clean
 clean:
- rm -f $(OBJECTS) $(TARGET)
+	rm -f $(OBJECTS) $(TARGET)
 
 # Install
 install: $(TARGET)
- sudo cp $(TARGET) /usr/local/bin/
+	sudo cp $(TARGET) /usr/local/bin/
 
 .PHONY: clean install
 ```
@@ -597,7 +597,7 @@ chmod +x helloWorld
 ```shell
 # Install development libraries
 sudo apt-get install libc6-dev
-sudo apt-get install libstdc++-dev
+sudo apt-get install g++  # installs the matching libstdc++ dev package
 ```
 
 #### ❌ Error: "Compilation errors"
@@ -672,7 +672,7 @@ sudo apt-get install --reinstall build-essential
 
 ## Conclusion
 
-🎉 **Congratulations!** You've successfully completed this comprehensive guide to compiling and running C/C++ programs on Linux.
+🎉 **Congratulations!** You've successfully completed this guide to compiling and running C/C++ programs on Linux.
 
 ### 🎯 **What You've Accomplished:**
 
@@ -717,7 +717,7 @@ sudo apt-get install --reinstall build-essential
 
 ### 💡 **Key Takeaways:**
 
-- **GCC is powerful** - Learn to leverage its full potential
+- **GCC is powerful** - Learn to use its full potential
 - **Makefiles save time** - Automate repetitive compilation tasks
 - **Debugging is essential** - Always compile with `-g` during development
 - **Optimization matters** - Use appropriate `-O` flags for production code
@@ -739,14 +739,14 @@ Remember: **The best way to learn is by doing**. Start with simple programs, gra
 
 **C/C++ Standards:**
 
-- [C Standard (ISO/IEC 9899)](https://www.iso.org/standard/74528.html){:target="_blank" rel="noopener"} - Current C standard (C18)
+- [C Standard (ISO/IEC 9899)](https://www.iso.org/standard/74528.html){:target="_blank" rel="noopener"} - C18 standard (succeeded by C23)
 - [C++20 Standard](https://isocpp.org/std/the-standard){:target="_blank" rel="noopener"} - Modern C++ features
-- [cppreference.com](https://en.cppreference.com/){:target="_blank" rel="noopener"} - Comprehensive C/C++ reference
+- [cppreference.com](https://en.cppreference.com/){:target="_blank" rel="noopener"} - Complete C/C++ reference
 
 **Learning Resources:**
 
 - [Learn C](https://www.learn-c.org/){:target="_blank" rel="noopener"} - Interactive C tutorial
-- [C++ Tutorial](https://www.cplusplus.com/doc/tutorial/){:target="_blank" rel="noopener"} - Comprehensive C++ guide
+- [Learn C++](https://www.learncpp.com/){:target="_blank" rel="noopener"} - Modern C++ tutorial
 - [Linux Command Line](https://linuxcommand.org/){:target="_blank" rel="noopener"} - Terminal basics
 
 **Practice Projects:**
@@ -760,6 +760,12 @@ Remember: **The best way to learn is by doing**. Start with simple programs, gra
 - [r/C_Programming](https://reddit.com/r/C_Programming){:target="_blank" rel="noopener"} - Reddit community
 - [r/cpp](https://reddit.com/r/cpp){:target="_blank" rel="noopener"} - C++ Reddit community
 
+**Related Tutorials on This Blog:**
+
+- [Ubuntu Fresh Install Setup Guide]({% post_url 2021-08-20-ubuntu-fresh-install-setup-guide %}) - Set up compilers, editors, and dev tools on Ubuntu
+- [Essential Linux Troubleshooting Commands]({% post_url 2016-06-14-linux-troubleshooting-commands %}) - Debug processes, memory, and system services
+- [Complete Git Workflows Guide]({% post_url 2023-01-31-git-workflows-guide %}) - Version control your C/C++ projects
+
 ---
 
-> 💬 **Found this tutorial helpful?** Share it with fellow developers and check out our other [programming tutorials](https://sagarnikam123.github.io/categories/programming/).
+> 💬 **Found this tutorial helpful?** Share it with fellow developers and check out our other [programming tutorials](/categories/programming/).

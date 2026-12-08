@@ -53,7 +53,7 @@ flowchart TD
 
 ---
 
-# 🟢 Beginner Level
+## 🟢 Beginner Level
 
 ## What is Apache Kafka?
 
@@ -78,12 +78,12 @@ Apache Kafka is a distributed streaming platform that acts as a high-throughput 
 
 Kafka decouples data producers from consumers, enabling scalable real-time data processing and reliable message delivery. It provides durability, high availability, and can handle millions of messages per second across distributed systems.
 
-### Performance Benchmarks
+### Performance Characteristics
 
-- **Throughput**: 2M+ messages/sec per broker
-- **Latency**: <10ms end-to-end
-- **Storage**: Petabyte-scale retention
-- **Availability**: 99.99% uptime in production
+- **High Throughput**: Scales horizontally across partitions and brokers for millions of events per second
+- **Low Latency**: Sequential disk I/O and zero-copy transfers keep end-to-end latency in the single-digit millisecond range under healthy cluster loads
+- **Storage**: Configurable time/size retention up to petabyte-scale tiered storage
+- **High Availability**: Partition replication and automatic leader election tolerate broker failures without downtime
 
 ### Kafka Architecture Overview
 
@@ -177,8 +177,8 @@ Kafka's new consensus protocol that eliminates the dependency on Apache Zookeepe
 **Download and Setup:**
 
 ```bash
-# Download latest Kafka
-wget https://downloads.apache.org/kafka/2.13-3.8.0/kafka_2.13-3.8.0.tgz
+# Download Kafka (check https://kafka.apache.org/downloads for the latest release)
+wget https://downloads.apache.org/kafka/3.8.0/kafka_2.13-3.8.0.tgz
 tar -xzf kafka_2.13-3.8.0.tgz
 cd kafka_2.13-3.8.0
 ```
@@ -215,7 +215,6 @@ netstat -an | grep 9092
 
 ```yaml
 # docker-compose.yml
-version: '3.8'
 services:
   kafka:
     image: apache/kafka:3.8.0
@@ -229,8 +228,8 @@ services:
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: 'CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT'
       KAFKA_ADVERTISED_LISTENERS: 'PLAINTEXT://localhost:9092'
       KAFKA_PROCESS_ROLES: 'broker,controller'
-      KAFKA_CONTROLLER_QUORUM_VOTERS: '1@kafka:29093'
-      KAFKA_LISTENERS: 'PLAINTEXT://kafka:29092,CONTROLLER://kafka:29093'
+      KAFKA_CONTROLLER_QUORUM_VOTERS: '1@kafka:9093'
+      KAFKA_LISTENERS: 'PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093'
       KAFKA_INTER_BROKER_LISTENER_NAME: 'PLAINTEXT'
       KAFKA_CONTROLLER_LISTENER_NAMES: 'CONTROLLER'
       KAFKA_LOG_DIRS: '/tmp/kraft-combined-logs'
@@ -238,7 +237,7 @@ services:
     volumes:
       - kafka-data:/tmp/kraft-combined-logs
     healthcheck:
-      test: ["CMD-SHELL", "kafka-topics.sh --bootstrap-server localhost:9092 --list"]
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -251,11 +250,11 @@ volumes:
 
 ```bash
 # Start services
-docker-compose up -d
+docker compose up -d
 
 # Check health
-docker-compose ps
-docker-compose logs kafka
+docker compose ps
+docker compose logs kafka
 ```
 
 ### 🚫 Common Installation Issues
@@ -287,7 +286,6 @@ kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test-topic -
 
 ```bash
 # Start Kafka (KRaft mode - no Zookeeper needed)
-bin/kafka-server-start.sh config/kraft/server.propertiesd)
 bin/kafka-server-start.sh config/kraft/server.properties
 
 # Start in background
@@ -430,7 +428,7 @@ echo "Hello Kafka!" | kafka-console-producer.sh --bootstrap-server localhost:909
 
 ---
 
-# 🟡 Intermediate Level
+## 🟡 Intermediate Level
 
 ## Apache Kafka Ecosystem 🌐
 
@@ -504,14 +502,14 @@ flowchart LR
 
 **Core Platform:**
 
-- **[Kafka Brokers](https://kafka.apache.org/documentation/#brokerconfigs)**: Message storage and distribution
+- **Kafka Brokers**: Message storage and distribution
 - **[KRaft](https://kafka.apache.org/documentation/#kraft)**: Self-managing consensus (replaces Zookeeper)
 
 **Data Integration:**
 
 - **[Kafka Connect](https://kafka.apache.org/documentation/#connect)**: Framework for connecting external systems
 - **[Source Connectors](https://www.confluent.io/hub/)**: Import data from databases, files, APIs
-- **[Sink Connectors](https://www.confluent.io/hub/)**: Export data to warehouses, search engines, storage
+- **Sink Connectors**: Export data to warehouses, search engines, storage
 
 **Stream Processing:**
 
@@ -600,6 +598,9 @@ log.retention.check.interval.ms=300000
 
 ## Monitoring & Observability
 
+> **Building a monitoring stack for Kafka?** Compare Prometheus backends in our [Open-Source Metrics Tools Comparison]({% post_url 2026-09-05-open-source-metrics-tools-compared %}) and automate your Grafana dashboards with [Complete Grafana Automation with Ansible]({% post_url 2025-10-18-grafana-ansible-automation-complete-guide %}).
+{: .prompt-tip }
+
 ### Modern Monitoring with Prometheus
 
 ```yaml
@@ -623,7 +624,7 @@ kafka:
 
 ---
 
-# 🟠 Advanced Level
+## 🟠 Advanced Level
 
 ## Kafka Connect
 
@@ -670,7 +671,7 @@ Properties props = new Properties();
 props.put(StreamsConfig.APPLICATION_ID_CONFIG, "streams-example");
 props.put(StreamsConfig.BOOTSTRAP_SERVERS_CONFIG, "localhost:9092");
 
-StreamBuilder builder = new StreamBuilder();
+StreamsBuilder builder = new StreamsBuilder();
 KStream<String, String> source = builder.stream("input-topic");
 
 source.filter((key, value) -> value.length() > 5)
@@ -758,7 +759,7 @@ ssl.truststore.password=password
 
 ---
 
-# 🔴 Expert Level
+## 🔴 Expert Level
 
 ## Production Architecture
 
@@ -938,7 +939,7 @@ bin/kafka-dump-log.sh --files /tmp/kraft-combined-logs/my-topic-0/00000000000000
 
 ---
 
-# 🛠️ Tools & Utilities
+## 🛠️ Tools & Utilities
 
 ## Kafka UI Tools Comparison
 
@@ -1005,7 +1006,7 @@ kcg --group my-group --describe
 
 ---
 
-# 🌍 Real-World Examples
+## 🌍 Real-World Examples
 
 ## E-commerce Order Processing Pipeline
 
@@ -1080,7 +1081,7 @@ flowchart TD
 **IoT Data Processing:**
 
 ```java
-StreamBuilder builder = new StreamBuilder();
+StreamsBuilder builder = new StreamsBuilder();
 
 // Temperature anomaly detection
 KStream<String, SensorReading> temperatureStream = builder
@@ -1089,7 +1090,7 @@ KStream<String, SensorReading> temperatureStream = builder
 
 KTable<Windowed<String>, Double> avgTemperature = temperatureStream
     .groupByKey()
-    .windowedBy(TimeWindows.of(Duration.ofMinutes(5)))
+    .windowedBy(TimeWindows.ofSizeWithNoGrace(Duration.ofMinutes(5)))
     .aggregate(
         () -> new TemperatureAggregate(),
         (key, reading, aggregate) -> aggregate.add(reading.getValue()),
@@ -1133,7 +1134,7 @@ C4Context
 
 ---
 
-# 🔗 Resources
+## 🔗 Resources
 
 ## Community & Learning
 
@@ -1144,7 +1145,7 @@ C4Context
 
 ## Books & Courses
 
-- **["Kafka: The Definitive Guide"](https://www.oreilly.com/library/view/kafka-the-definitive/9781491936153/)** by Neha Narkhede - O'Reilly comprehensive guide
+- **["Kafka: The Definitive Guide"](https://www.oreilly.com/library/view/kafka-the-definitive/9781491936153/)** by Neha Narkhede - O'Reilly definitive guide
 - **["Kafka Streams in Action"](https://www.manning.com/books/kafka-streams-in-action)** by William Bejeck - Manning practical guide
 - **[Confluent Fundamentals Course](https://developer.confluent.io/courses/)** (Free) - Official training
 - **[Udemy Kafka Courses](https://www.udemy.com/course/apache-kafka/)** by Stephane Maarek - Hands-on tutorials
@@ -1157,7 +1158,7 @@ C4Context
 - **[IntelliJ Kafka Plugin](https://plugins.jetbrains.com/plugin/12275-kafka)**: JetBrains IDE integration
 - **[Postman Kafka](https://learning.postman.com/docs/sending-requests/supported-api-frameworks/kafka/)**: API testing with Kafka
 - **[Terraform Kafka Provider](https://registry.terraform.io/providers/Mongey/kafka/latest/docs)**: Infrastructure as Code
-- **[Kafka Tool](https://kafkatool.com/)**: GUI for managing Kafka clusters
+- **Kafka Tool**: GUI for managing Kafka clusters
 - **[Conduktor](https://www.conduktor.io/)**: Modern Kafka desktop client
 
 ## Conference Talks & Videos
@@ -1170,8 +1171,8 @@ C4Context
 
 ## Next Steps & Modern Ecosystem
 
-- **[Kafka 4.0 Roadmap](https://cwiki.apache.org/confluence/display/KAFKA/KIP-833%3A+Mark+KRaft+as+Production+Ready)**: Complete Zookeeper removal, improved KRaft
-- **[Apache Flink](https://flink.apache.org/)**: Modern stream processing alternative to Kafka Streams
+- **[Kafka 4.0 & KRaft](https://cwiki.apache.org/confluence/display/KAFKA/KIP-833%3A+Mark+KRaft+as+Production+Ready)**: Complete Zookeeper removal and KRaft-only architecture (Kafka 4.0+)
+- **Apache Flink**: Modern stream processing alternative to Kafka Streams
 - **[Redpanda](https://redpanda.com/)**: Kafka-compatible platform written in C++
 - **Cloud Solutions**:
   - **[Amazon MSK Serverless](https://aws.amazon.com/msk/features/msk-serverless/)**
@@ -1183,6 +1184,6 @@ C4Context
 
 ---
 
-*This comprehensive guide reflects current Kafka best practices as of 2024. KRaft mode is now production-ready and recommended for all new deployments. 🚀*
+*KRaft mode is production-ready and standard for all new Kafka deployments (and mandatory in Kafka 4.0+ with ZooKeeper removed). 🚀*
 
-**Found this helpful?** ⭐ Star the repository and share with your team!
+**Found this helpful?** Bookmark this guide and share it with your team!

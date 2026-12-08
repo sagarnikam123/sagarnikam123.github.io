@@ -11,11 +11,12 @@ image:
   alt: Best Coding Challenge Platforms - LeetCode, HackerRank & More for Interview Prep
 ---
 
-Whether you're preparing for **coding interviews**, improving your **programming skills**, or competing in **algorithmic challenges**, the right platform can accelerate your learning journey. This comprehensive guide covers the **best coding challenge platforms**, from beginner-friendly sites to advanced competitive programming arenas.
+Whether you're preparing for **coding interviews**, improving your **programming skills**, or competing in **algorithmic challenges**, the right platform can accelerate your learning journey. This guide covers the **best coding challenge platforms**, from beginner-friendly sites to advanced competitive programming arenas.
 
-From **LeetCode** and **HackerRank** for interview preparation to **Codeforces** for competitive programming, we'll explore 200+ platforms to help you master algorithms, data structures, and programming fundamentals.
+From **LeetCode** and **HackerRank** for interview preparation to **Codeforces** for competitive programming, we'll explore 100+ platforms to help you master algorithms, data structures, and programming fundamentals.
 
-> **Updated 2025**: All links verified and modern platforms added
+> **Updated 2026**: All links verified and active platforms updated.
+{: .prompt-info }
 
 ## Table of Contents
 
@@ -39,7 +40,7 @@ Start your coding journey with these beginner-friendly platforms that offer stru
 
 ### Essential Starting Points
 - **[LeetCode](https://leetcode.com/)** - The gold standard for interview preparation with 2000+ problems, detailed solutions, and company-specific question sets
-- **[HackerRank](https://www.hackerrank.com/)** - Comprehensive skill certification, interview prep, and coding challenges across multiple domains
+- **[HackerRank](https://www.hackerrank.com/)** - Skill certification, interview prep, and coding challenges across multiple domains
 - **[Codewars](https://www.codewars.com/)** - Gamified learning with kata-based challenges and community-driven solutions
 - **[Exercism](https://exercism.org/)** - Mentored code practice in 60+ programming languages with personalized feedback
 - **[Edabit](https://edabit.com/)** - Bite-sized coding challenges perfect for daily practice
@@ -51,7 +52,7 @@ Start your coding journey with these beginner-friendly platforms that offer stru
 
 ## Interview Preparation Platforms
 
-Land your dream job with platforms specifically designed for technical interview success. Build fundamentals with [Top Platforms for Beginners](#top-platforms-for-beginners) first, then advance to these specialized interview prep resources.
+Land your dream job with platforms specifically designed for technical interview success. Build fundamentals with [Top Platforms for Beginners](#top-platforms-for-beginners) first, then advance to these specialized interview prep resources (and pair them with our [How to Find Jobs Online guide]({% post_url 2016-07-31-find-job-online-complete-guide %})).
 
 ### Technical Interview Prep
 - **[InterviewBit](https://www.interviewbit.com/)** - Structured interview preparation with company-specific tracks
@@ -84,12 +85,12 @@ Challenge yourself with algorithmic competitions and join the global competitive
 - **[DMOJ](https://dmoj.ca/)** - Modern online judge with clean interface
 
 ### International Competitions
-- **[Google Code Jam](https://github.com/google/coding-competitions-archive)** - Google's premier coding competition
-- **[Meta Hacker Cup](https://www.facebook.com/codingcompetitions/hacker-cup)** - Facebook's global programming contest
+- **[Google Code Jam Archive](https://github.com/google/coding-competitions-archive)** - Archive of Google's classic coding competition problems (discontinued in 2023)
+- **[Meta Hacker Cup](https://www.facebook.com/codingcompetitions/hacker-cup)** - Meta's global programming contest
 - **[ICPC](https://icpc.global/)** - International Collegiate Programming Contest
 - **[IOI](https://ioinformatics.org/)** - International Olympiad in Informatics
 - **[USACO](https://usaco.org/)** - USA Computing Olympiad with training materials
-- **[USACO Guide](https://usaco.guide/)** - Comprehensive competitive programming curriculum and USACO preparation
+- **[USACO Guide](https://usaco.guide/)** - Structured competitive programming curriculum and USACO preparation
 
 ### Specialized Contests
 - **[Advent of Code](https://adventofcode.com/)** - December programming puzzles
@@ -134,7 +135,7 @@ Apply your programming skills to real-world data science and machine learning pr
 ### AI & Machine Learning
 - **[Papers With Code](https://huggingface.co/papers/trending)** - State-of-the-art benchmarks and leaderboards
 - **[Hugging Face](https://huggingface.co/spaces)** - ML model competitions and spaces
-- **[OpenAI Gym](https://openai.com/index/openai-gym-beta/)** - Reinforcement learning environments
+- **[Gymnasium (formerly OpenAI Gym)](https://gymnasium.farama.org/)** - Maintained reinforcement learning environments
 
 ## Language-Specific Practice
 
@@ -147,7 +148,7 @@ Focus on specific programming languages with targeted challenges and exercises. 
 
 ### JavaScript & Web Development
 - **[JavaScript30](https://javascript30.com/)** - 30-day vanilla JavaScript challenge
-- **[The Modern JavaScript Tutorial](https://javascript.info/)** - Comprehensive JavaScript learning resource
+- **[The Modern JavaScript Tutorial](https://javascript.info/)** - In-depth JavaScript learning resource
 - **[JavaScript MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript)** - Official JavaScript documentation and tutorials
 - **[freeCodeCamp](https://www.freecodecamp.org/)** - Full-stack web development curriculum
 - **[Frontend Mentor](https://www.frontendmentor.io/)** - Real-world frontend challenges
@@ -188,18 +189,19 @@ Support your coding journey with educational platforms and developer communities
 - **[The Odin Project](https://www.theodinproject.com/)** - Open-source web development course
 - **[JetBrains Academy](https://hyperskill.org/curriculum)** - Project-based programming learning
 - **[Educative](https://www.educative.io/learn)** - Interactive coding courses with hands-on practice
-- **[Google Tech Dev Guide](https://techdevguide.withgoogle.com/)** - Google's comprehensive programming curriculum
+- **[Google Tech Dev Guide](https://techdevguide.withgoogle.com/)** - Google's curated programming curriculum
 - **[Pluralsight](https://www.pluralsight.com/)** - Technology skills platform
 
 ### Communities
 - **[Stack Overflow](https://stackoverflow.com/)** - Programming Q&A community
 - **[Dev.to](https://dev.to/)** - Developer community and blogging platform
 - **[Reddit Programming](https://www.reddit.com/r/programming/)** - Programming discussions
-- **[r/dailyprogrammer](https://www.reddit.com/r/dailyprogrammer/)** - Daily programming challenges
+- **[r/dailyprogrammer](https://www.reddit.com/r/dailyprogrammer/)** - Classic archive of community programming challenges (inactive since 2021)
 
 ### Developer Tools & Version Control
-- **[Learn Git Branching](https://learngitbranching.js.org/)** - Interactive Git tutorial with visual learning
+- **[Learn Git Branching](https://learngitbranching.js.org/)** - Interactive Git tutorial with visual learning (see also: [Complete Git Workflows Guide]({% post_url 2023-01-31-git-workflows-guide %}))
 - **[GitHub Skills](https://skills.github.com/)** - Interactive GitHub and development skills courses
+- **[Go Programming Tutorial]({% post_url 2018-12-2-go-getting-started-guide %})** - Practice Go alongside coding challenge platforms
 
 ### Code Golf & Fun
 - **[Code Golf Stack Exchange](https://codegolf.stackexchange.com/)** - Programming puzzles and code golf
@@ -240,7 +242,7 @@ Support your coding journey with educational platforms and developer communities
 
 The journey to becoming a skilled programmer requires consistent practice and the right resources. Whether you're preparing for interviews, competing in algorithmic challenges, or exploring specialized domains, these platforms provide structured paths to improve your coding skills.
 
-Start with beginner-friendly platforms like LeetCode and HackerRank, then gradually explore competitive programming, hackathons, and specialized challenges. Remember, consistency is key – even 30 minutes of daily practice can lead to significant improvement over time.
+Start with beginner-friendly platforms like LeetCode and HackerRank, then gradually explore competitive programming, hackathons, and specialized challenges. Remember, consistency is key: even 30 minutes of daily practice can lead to significant improvement over time.
 
 **Next Steps:**
 

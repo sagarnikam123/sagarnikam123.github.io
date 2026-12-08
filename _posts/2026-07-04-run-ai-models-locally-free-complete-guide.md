@@ -12,7 +12,7 @@ image:
   alt: Complete guide to running AI models locally for free organized by RAM size from 8 GB to 64 GB
 ---
 
-You don't need a cloud subscription or an expensive GPU to use AI in your daily workflow. Open-source models have matured to the point where a regular laptop can run capable AI for coding, writing, image generation, audio transcription, and more — completely free, completely private.
+You don't need a cloud subscription or an expensive GPU to use AI in your daily workflow. Open-source models have matured to the point where a regular laptop can run capable AI for coding, writing, image generation, audio transcription, and more, completely free, completely private.
 
 This guide covers everything: how to pick the right model for your hardware, how to set it up, and how to integrate it into your actual workflow.
 
@@ -50,13 +50,13 @@ This guide covers everything: how to pick the right model for your hardware, how
 
 Before diving into models and setup, here's why local AI is worth your time:
 
-- **Zero cost** — no API fees, no subscriptions, no token limits
-- **Full privacy** — your code, documents, and data never leave your machine
-- **Works offline** — airports, trains, remote locations — no internet needed
-- **No rate limits** — run as many queries as your hardware allows
-- **Customizable** — fine-tune models, adjust parameters, create custom system prompts
+- **Zero cost**: no API fees, no subscriptions, no token limits
+- **Full privacy**: your code, documents, and data never leave your machine
+- **Works offline**: airports, trains, remote locations, no internet needed
+- **No rate limits**: run as many queries as your hardware allows
+- **Customizable**: fine-tune models, adjust parameters, create custom system prompts
 
-The trade-off is straightforward: local models are smaller and less capable than cloud giants like GPT-4o or Claude. But for 80% of daily tasks — code completions, explaining errors, summarizing documents, generating images — they're more than enough.
+The trade-off is straightforward: local models are smaller and less capable than frontier cloud models like OpenAI's GPT series or Anthropic's Claude. But for 80% of daily tasks (code completions, explaining errors, summarizing documents, generating images), they're more than enough.
 
 ---
 
@@ -64,8 +64,8 @@ The trade-off is straightforward: local models are smaller and less capable than
 
 Before diving into the technical details, here's the big picture. Running AI locally requires two things:
 
-1. **A runtime** — software that loads and serves models on your machine
-2. **A workflow tool** — the interface you actually interact with (editor extension, terminal command, chat UI)
+1. **A runtime**: software that loads and serves models on your machine
+2. **A workflow tool**: the interface you actually interact with (editor extension, terminal command, chat UI)
 
 Pick one from each table, install them, then scroll to [your RAM tier](#model-recommendations-by-ram-and-use-case) to choose the right model.
 
@@ -77,16 +77,16 @@ Pick one from each table, install them, then scroll to [your RAM tier](#model-re
 
 | Tool | Type | Best For | Platform | Open Source | Install |
 | ------ | ------ | ---------- | ---------- | ------------- | --------- |
-| [**Ollama**](https://ollama.com) | CLI + API server | Most users — simplest setup, massive ecosystem | Mac, Linux, Windows | ✅ | `brew install ollama` or [download](https://ollama.com/download) |
-| [**LM Studio**](https://lmstudio.ai) | Desktop GUI + CLI (`lms`) | Beginners, model browsing, headless `lms` server | Mac, Linux, Windows | ❌ (free) | [Download app](https://lmstudio.ai) |
-| [**oMLX**](https://omlx.ai) | CLI server | Apple Silicon speed demons, coding agents (5x TTFT) | Mac only | ✅ (Apache 2.0) | [GitHub](https://omlx.ai) |
+| **Ollama** | CLI + API server | Most users: simplest setup, massive ecosystem | Mac, Linux, Windows | ✅ | `brew install ollama` or [download](https://ollama.com/download) |
+| [**LM Studio**](https://lmstudio.ai) | Desktop GUI + CLI (`lms`) | Beginners, model browsing, headless `lms` server | Mac, Linux, Windows | ❌ (free) | Official app download |
+| [**oMLX**](https://omlx.ai) | CLI server | Apple Silicon speed demons, coding agents (5x TTFT) | Mac only | ✅ (Apache 2.0) | [GitHub](https://github.com/jundot/omlx) |
 | [**Unsloth Studio**](https://unsloth.ai/docs/new/studio) | Web GUI | Model comparison arena, fine-tuning, observability | Mac, Linux, Windows | ✅ (AGPL-3.0) | [GitHub](https://github.com/unslothai/unsloth) |
-| [**Pinokio**](https://pinokio.co) | App store | Non-technical — one-click install for 160+ AI tools | Mac, Linux, Windows | ✅ | [Download](https://pinokio.co) |
+| [**Pinokio**](https://pinokio.co) | App store | Non-technical: one-click install for 160+ AI tools | Mac, Linux, Windows | ✅ | Official site download |
 | [**LocalAI**](https://localai.io) | API server | Multi-modal (text, image, audio, embeddings) in one API | Mac, Linux, Windows | ✅ | [Docs](https://localai.io/basics/getting_started/) |
 
 </div>
 
-> **Start here:** If you're unsure, install **Ollama**. It's the most widely supported runtime — nearly every tool in the next table connects to it.
+> **Start here:** If you're unsure, install **Ollama**. It's the most widely supported runtime, nearly every tool in the next table connects to it.
 
 ### Workflow Tools: How You Use the Models
 
@@ -99,7 +99,7 @@ Pick one from each table, install them, then scroll to [your RAM tier](#model-re
 | [**Aider**](https://aider.chat/) | AI pair programming | Edits files directly, auto-commits with git | `pipx install aider-chat` | Ollama, LM Studio, cloud |
 | [**Fabric**](https://github.com/danielmiessler/fabric) | Prompt patterns (summarize, extract, write) | 100+ crowdsourced prompt templates, pipe anything | `go install github.com/danielmiessler/fabric@latest` | Ollama |
 | [**ShellGPT**](https://github.com/TheR1D/shell_gpt) | Shell command generation | Forgot a `ffmpeg` flag? Just ask | `pip install shell-gpt` | Ollama (OpenAI-compat) |
-| [**Mods**](https://github.com/charmbracelet/mods) | Pipe stdin → LLM → formatted output | Unix philosophy — compose with any CLI | `brew install charmbracelet/tap/mods` | Ollama |
+| [**Mods**](https://github.com/charmbracelet/mods) | Pipe stdin → LLM → formatted output | Unix philosophy: compose with any CLI | `brew install charmbracelet/tap/mods` | Ollama |
 | [**Chatblade**](https://github.com/npiv/chatblade) | Scripting & JSON output | Chain prompts in bash, structured responses | `pip install chatblade` | Ollama (OpenAI-compat) |
 
 </div>
@@ -110,7 +110,7 @@ Pick one from each table, install them, then scroll to [your RAM tier](#model-re
 
 | Tool | Editor | Best For | Key Feature | Install |
 | ------ | -------- | ---------- | ------------- | --------- |
-| [**Continue**](https://github.com/continuedev/continue) | VS Code | Code chat + tab autocomplete | @file context, inline edits, multi-model | [Marketplace](https://marketplace.visualstudio.com/items?itemName=Continue.continue) |
+| [**Continue**](https://github.com/continuedev/continue) | VS Code | Code chat + tab autocomplete | @file context, inline edits, multi-model | Marketplace |
 | [**Cline**](https://github.com/cline/cline) | VS Code | Agentic coding (creates/edits files autonomously) | Runs terminal, iterates on errors | [Marketplace](https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev) |
 | [**Roo Code**](https://github.com/RooVetGit/Roo-Code) | VS Code | Cline fork with extra features | Same workflow, community-driven | [Marketplace](https://marketplace.visualstudio.com/items?itemName=RooVet.roo-code) |
 
@@ -123,10 +123,10 @@ Pick one from each table, install them, then scroll to [your RAM tier](#model-re
 | Tool | Best For | Key Feature | Install | Connects To |
 | ------ | ---------- | ------------- | --------- | ------------- |
 | [**Open WebUI**](https://github.com/open-webui/open-webui) | ChatGPT-like UI, PDF/doc upload | Multi-model, history, RAG built-in | `docker run` ([docs](https://docs.openwebui.com)) | Ollama |
-| [**Goose**](https://goose-docs.ai) | Autonomous agent, MCP extensions | Desktop + CLI, 70+ extensions, subagents | [Download](https://goose-docs.ai) | Ollama |
-| [**Joanium**](https://www.joanium.com) | File-aware automations, scheduling | Reads project files, GitHub/Gmail/Calendar integrations | [Download](https://www.joanium.com) | Ollama + 10 providers |
-| [**Jan**](https://jan.ai) | Simple offline ChatGPT alternative | Clean chat UI, zero cloud dependency | [Download](https://jan.ai) | Built-in + Ollama |
-| [**GPT4All**](https://gpt4all.io) | One-click local chat + document Q&A | Minimal setup, non-technical friendly | [Download](https://gpt4all.io) | Built-in |
+| [**Goose**](https://goose-docs.ai) | Autonomous agent, MCP extensions | Desktop + CLI, 70+ extensions, subagents | Official site download | Ollama |
+| [**Joanium**](https://www.joanium.com) | File-aware automations, scheduling | Reads project files, GitHub/Gmail/Calendar integrations | Official site download | Ollama + 10 providers |
+| [**Jan**](https://jan.ai) | Simple offline ChatGPT alternative | Clean chat UI, zero cloud dependency | Official site download | Built-in + Ollama |
+| [**GPT4All**](https://gpt4all.io) | One-click local chat + document Q&A | Minimal setup, non-technical friendly | Official site download | Built-in |
 | [**Enchanted**](https://github.com/gluonfield/enchanted) | iOS/macOS native chat | Free on App Store, smooth native UX | [App Store](https://apps.apple.com/app/enchanted-llm/id6474268307) | Ollama |
 
 </div>
@@ -139,14 +139,14 @@ Pick one from each table, install them, then scroll to [your RAM tier](#model-re
 
 | Tool | Best For | Key Feature | Install | Connects To |
 | ------ | ---------- | ------------- | --------- | ------------- |
-| [**OpenCode**](https://opencode.ai) | Terminal + VS Code + desktop agent | 75+ providers, MIT license, 153k+ stars | `curl -fsSL https://opencode.ai/install.sh \| bash` | Ollama |
+| [**OpenCode**](https://opencode.ai) | Terminal + VS Code + desktop agent | 75+ providers, MIT license, active community | `curl -fsSL https://opencode.ai/install.sh \| bash` | Ollama |
 | [**OpenHands**](https://www.all-hands.dev) | Sandboxed autonomous coding | Reads repos, edits files, runs tests, iterates | `pip install openhands` or Docker | Ollama |
-| [**OpenHuman**](https://www.openhuman.dev) | Personal AI with memory + app integrations | Gmail, Slack, Notion, GitHub — desktop app (Rust) | [Download](https://www.openhuman.dev) | Ollama, LM Studio |
-| [**Hermes Agent**](https://github.com/NousResearch/hermes-agent) | Self-improving personal AI | Learns from experience, persistent memory, scheduling | [Install script](https://github.com/NousResearch/hermes-agent) | Ollama |
+| [**OpenHuman**](https://www.openhuman.dev) | Personal AI with memory + app integrations | Gmail, Slack, Notion, GitHub: desktop app (Rust) | Official site download | Ollama, LM Studio |
+| [**Hermes Agent**](https://github.com/NousResearch/hermes-agent) | Self-improving personal AI | Learns from experience, persistent memory, scheduling | GitHub install script | Ollama |
 
 </div>
 
-> **Looking for a deep dive into AI coding tools?** See our comprehensive guide to the [10 Best Open-Source AI Coding Assistants & Agents Compared]({% post_url 2026-10-25-best-open-source-ai-coding-assistants %}).
+> **Looking for a deep dive into AI coding tools?** See our guide to the [10 Best Open-Source AI Coding Assistants & Agents Compared]({% post_url 2026-10-25-best-open-source-ai-coding-assistants %}).
 {: .prompt-tip }
 
 ### Non-Text Tools (Audio, Image, TTS)
@@ -160,7 +160,7 @@ Pick one from each table, install them, then scroll to [your RAM tier](#model-re
 | Text-to-speech | [**Piper**](https://github.com/OHF-Voice/piper1-gpl) | CLI | `pip install piper-tts` | Ultra-fast on low-spec CPUs / Raspberry Pi |
 | Image generation | [**Draw Things**](https://drawthings.ai) | macOS app | Mac App Store (free) | Native Metal acceleration |
 | Image generation | [**ComfyUI**](https://github.com/comfyanonymous/ComfyUI) | Web UI | `git clone` + `pip install` | Linux/Windows, node-based |
-| Image generation | [**Stability Matrix**](https://lykos.ai) | Desktop | [Download](https://lykos.ai) | One-click SD installer |
+| Image generation | [**Stability Matrix**](https://lykos.ai) | Desktop | Official site download | One-click SD installer |
 
 </div>
 
@@ -181,12 +181,12 @@ graph LR
 When you run a model locally:
 
 1. The **model weights** (a large file, typically 2-20 GB) are loaded into your RAM or GPU memory
-2. A **runtime** like [Ollama](https://ollama.com) manages the model, accepts prompts via an API, and returns responses
-3. **Inference** (generating the response) happens on your CPU or GPU — Apple Silicon Macs use the unified memory GPU, which is efficient for this
+2. A **runtime** like Ollama manages the model, accepts prompts via an API, and returns responses
+3. **Inference** (generating the response) happens on your CPU or GPU, Apple Silicon Macs use the unified memory GPU, which is efficient for this
 
 ### Key Concept: Quantization
 
-Quantization is compressing a model's weights from high-precision numbers (16-bit floats) to lower-precision ones (4-bit integers). Think of it like reducing image quality from PNG to JPEG — the file gets much smaller, you lose some detail, but it's usually good enough. Without quantization, a 14B model would be ~28 GB (won't fit on most laptops). Quantized to Q4, it's ~9 GB — fits comfortably on 16 GB RAM.
+Quantization is compressing a model's weights from high-precision numbers (16-bit floats) to lower-precision ones (4-bit integers). Think of it like reducing image quality from PNG to JPEG (the file gets much smaller, you lose some detail, but it's usually good enough. Without quantization, a 14B model would be ~28 GB (won't fit on most laptops). Quantized to Q4, it's ~9 GB) fits comfortably on 16 GB RAM.
 
 Models come in different **quantization levels** that trade quality for size:
 
@@ -203,11 +203,11 @@ Models come in different **quantization levels** that trade quality for size:
 
 </div>
 
-Most models on Ollama default to **Q4_K_M** — a good balance. You don't need to worry about this unless you're optimizing for a specific RAM budget.
+Most models on Ollama default to **Q4_K_M**, a good balance. You don't need to worry about this unless you're optimizing for a specific RAM budget.
 
 > **Pro tip**: A bigger model at lower quantization (e.g., 14B at Q3) often outperforms a smaller model at higher quantization (e.g., 7B at Q8). When a model barely fits your RAM, try the next smaller quantization rather than dropping to a smaller model.
 
-> **Look for "Unsloth Dynamic" GGUFs**: When downloading models from Hugging Face, you'll often see versions uploaded by [Unsloth](https://unsloth.ai). Their "Dynamic 2.0" quantization intelligently varies precision per layer — giving important layers higher precision and less critical ones lower. The result: better quality at the same file size (benchmarks show +1% accuracy while being 2 GB smaller than standard quants). If you see both a regular GGUF and an Unsloth GGUF for the same model, prefer the Unsloth version.
+> **Look for "Unsloth Dynamic" GGUFs**: When downloading models from Hugging Face, you'll often see versions uploaded by [Unsloth](https://unsloth.ai). Their "Dynamic 2.0" quantization intelligently varies precision per layer, giving important layers higher precision and less critical ones lower. The result: better quality at the same file size (benchmarks show +1% accuracy while being 2 GB smaller than standard quants). If you see both a regular GGUF and an Unsloth GGUF for the same model, prefer the Unsloth version.
 
 ---
 
@@ -229,19 +229,19 @@ Not all your RAM is available for AI models. Here's the realistic breakdown:
 
 > **Rule of thumb**: The model file size (shown by `ollama list`) should be **at most 80%** of your available RAM. Going beyond that causes memory swapping, which makes inference painfully slow.
 
-> **Got 36-48 GB?** MacBook Pros with M4 Pro/Max chips come in 36, 48, 64, and 128 GB configurations. At 36-48 GB, follow the 32 GB recommendations with more headroom — you can use larger context windows or keep two models loaded simultaneously. At 64 GB, use the [64 GB section](#64-gb-ram--cloud-killer-territory). At 128 GB+, you can run truly massive models like Llama 3.3 70B, Qwen3.8 27B at Q8/BF16, or Qwen3-Coder-Next with large context.
+> **Got 36-48 GB?** MacBook Pros with M4 Pro/Max chips come in 36, 48, 64, and 128 GB configurations. At 36-48 GB, follow the 32 GB recommendations with more headroom, you can use larger context windows or keep two models loaded simultaneously. At 64 GB, use the [64 GB section](#64-gb-ram--cloud-killer-territory). At 128 GB+, you can run truly massive models like Llama 3.3 70B, Qwen3.8 27B at Q8/BF16, or Qwen3-Coder-Next with large context.
 
 ---
 
 ## Got a GPU? How It Changes Everything
 
-The rest of this guide is organized by RAM because that's the universal constraint — everyone has RAM, not everyone has a dedicated GPU. But if you **do** have a GPU, it fundamentally changes what you can run and how fast.
+The rest of this guide is organized by RAM because that's the universal constraint, everyone has RAM, not everyone has a dedicated GPU. But if you **do** have a GPU, it fundamentally changes what you can run and how fast.
 
 ### Why GPU Matters for AI
 
-GPUs have hundreds of parallel cores optimized for the matrix math that drives AI inference. A model loaded into GPU memory (VRAM) runs **3-10x faster** than the same model on CPU. The key constraint shifts from total RAM to **VRAM** — your GPU's dedicated memory.
+GPUs have hundreds of parallel cores optimized for the matrix math that drives AI inference. A model loaded into GPU memory (VRAM) runs **3-10x faster** than the same model on CPU. The key constraint shifts from total RAM to **VRAM**, your GPU's dedicated memory.
 
-> **What is VRAM?** VRAM (Video RAM) is memory physically built into your graphics card — separate from your system RAM. It's ultra-fast memory that only the GPU can access directly. When people say "my RTX 4070 has 12 GB," they mean 12 GB of VRAM. Your system RAM (16/32 GB) and VRAM (8/12/24 GB) are independent pools — a model loaded into VRAM runs dramatically faster because the GPU doesn't need to fetch data over the slower system bus.
+> **What is VRAM?** VRAM (Video RAM) is memory physically built into your graphics card (separate from your system RAM. It's ultra-fast memory that only the GPU can access directly. When people say "my RTX 4070 has 12 GB," they mean 12 GB of VRAM. Your system RAM (16/32 GB) and VRAM (8/12/24 GB) are independent pools) a model loaded into VRAM runs dramatically faster because the GPU doesn't need to fetch data over the slower system bus.
 
 ```mermaid
 graph TD
@@ -255,7 +255,7 @@ graph TD
 
 #### macOS (Apple Silicon)
 
-Apple Silicon (M1/M2/M3/M4) uses **unified memory** — the GPU and CPU share the same RAM pool. There's no separate VRAM. This is actually an advantage: your entire RAM is available to the GPU.
+Apple Silicon (M1/M2/M3/M4) uses **unified memory**, the GPU and CPU share the same RAM pool. There's no separate VRAM. This is actually an advantage: your entire RAM is available to the GPU.
 
 ```bash
 # Check your chip and memory
@@ -266,9 +266,9 @@ system_profiler SPHardwareDataType | grep -E "Chip|Memory"
 # Memory: 16 GB
 ```
 
-Your "GPU memory" = your total RAM. Ollama and llama.cpp automatically use the Metal GPU on Apple Silicon — no setup needed.
+Your "GPU memory" = your total RAM. Ollama and llama.cpp automatically use the Metal GPU on Apple Silicon, no setup needed.
 
-> **What is Metal?** Metal is Apple's GPU programming framework — the equivalent of NVIDIA's CUDA. It lets software (like Ollama, llama.cpp, Whisper.cpp) run AI computations directly on Apple Silicon's built-in GPU cores. You don't install it separately — it's part of macOS. When you see "Metal acceleration," it simply means the tool is using your Mac's GPU instead of just the CPU, which makes inference 2-4x faster.
+> **What is Metal?** Metal is Apple's GPU programming framework (the equivalent of NVIDIA's CUDA. It lets software (like Ollama, llama.cpp, Whisper.cpp) run AI computations directly on Apple Silicon's built-in GPU cores. You don't install it separately) it's part of macOS. When you see "Metal acceleration," it simply means the tool is using your Mac's GPU instead of just the CPU, which makes inference 2-4x faster.
 
 #### Linux (NVIDIA)
 
@@ -328,7 +328,7 @@ nvidia-smi
 
 | Scenario | What Determines Model Size | Speed |
 | ---------- | --------------------------- | ------- |
-| **Apple Silicon** (M1-M4) | Total unified RAM (shared between CPU & GPU) | Fast — GPU uses all available memory |
+| **Apple Silicon** (M1-M4) | Total unified RAM (shared between CPU & GPU) | Fast: GPU uses all available memory |
 | **Dedicated NVIDIA GPU** | VRAM is primary; system RAM is backup for overflow | Fastest when model fits fully in VRAM |
 | **AMD GPU (ROCm)** | VRAM (same as NVIDIA, but Linux-only) | Fast when supported |
 | **Intel Arc GPU** | VRAM (limited Ollama support) | Moderate |
@@ -362,7 +362,7 @@ If you have a dedicated NVIDIA/AMD GPU, choose models based on **VRAM**, not sys
 Ollama (and llama.cpp) automatically handles GPU offloading:
 
 - **Full offload**: Model fits entirely in VRAM → maximum speed
-- **Partial offload**: Model is split — some layers on GPU, rest on CPU → faster than CPU-only, slower than full GPU
+- **Partial offload**: Model is split, some layers on GPU, rest on CPU → faster than CPU-only, slower than full GPU
 - **No offload**: No compatible GPU or VRAM too small → CPU-only
 
 You can control this with environment variables:
@@ -409,10 +409,10 @@ graph TD
 | Model size limited by RAM | Model size limited by VRAM (for full speed) |
 | 5-25 tok/s typical | 30-150 tok/s typical |
 | All RAM recommendations in this guide apply directly | Use VRAM table above for model sizing |
-| Larger context windows eat into available RAM | Context window uses VRAM too — budget accordingly |
+| Larger context windows eat into available RAM | Context window uses VRAM too: budget accordingly |
 | One model at a time on ≤16 GB | Can keep model in VRAM + run apps normally (system RAM stays free) |
 
-> **Apple Silicon users**: You already have the GPU advantage built-in — Metal acceleration is automatic. The RAM-based tables in this guide already account for GPU usage via unified memory. No extra setup needed.
+> **Apple Silicon users**: You already have the GPU advantage built-in, Metal acceleration is automatic. The RAM-based tables in this guide already account for GPU usage via unified memory. No extra setup needed.
 
 > **No GPU? No problem.** Every model in this guide runs on CPU. A GPU makes things faster, but it's not required. If you're on an Intel/AMD laptop without a discrete GPU, follow the RAM-based recommendations and expect slower speeds.
 
@@ -420,7 +420,7 @@ graph TD
 
 ## Context Window: Why It Matters
 
-The **context window** is how much text a model can "see" at once — your prompt, the conversation history, and the response all share this window. For coding, this is critical:
+The **context window** is how much text a model can "see" at once, your prompt, the conversation history, and the response all share this window. For coding, this is critical:
 
 | Context Size | What It Means | Good For |
 | ------------- | --------------- | ---------- |
@@ -464,9 +464,9 @@ Always override the default if you need more context for coding or document anal
 
 ## Model Recommendations by RAM and Use Case
 
-> **Updated November 2026.** Picks below are **open-weight models you can run locally** via [Ollama](https://ollama.com/search) (Apache 2.0 / MIT / Gemma where noted). [OpenRouter rankings](https://openrouter.ai/rankings) are useful for *usage popularity*, but the current leaders there (DeepSeek V4.1 Flash, GLM 5.3 Flash, Hy4, GPT-6, Claude) are mostly **API/cloud** — Ollama lists several as cloud-only and they do not fit a laptop. Prefer the local tags in this section.
+> **Updated November 2026.** Picks below are **open-weight models you can run locally** via [Ollama](https://ollama.com/search) (Apache 2.0 / MIT / Gemma where noted). [OpenRouter rankings](https://openrouter.ai/rankings) are useful for *usage popularity*, but the current leaders there (DeepSeek V4.1 Flash, GLM 5.3 Flash, Hy4, GPT-6, Claude) are mostly **API/cloud**, Ollama lists several as cloud-only and they do not fit a laptop. Prefer the local tags in this section.
 
-> **Audio & TTS (all RAM tiers):** For speech-to-text, use [Whisper.cpp](#setup-guide-whispercpp-audio-transcription) — the `large-v3-turbo q5` model (~0.57 GB) is the best value at any RAM tier. On 8 GB use `small` (~0.5 GB) if RAM is tight. For text-to-speech, use [Kokoro or Piper](#setup-guide-text-to-speech-kokoro--piper) (Kokoro for natural human prosody, Piper for ultra-low RAM on CPU). Both are lightweight and run alongside any LLM without conflict.
+> **Audio & TTS (all RAM tiers):** For speech-to-text, use [Whisper.cpp](#setup-guide-whispercpp-audio-transcription), the `large-v3-turbo q5` model (~0.57 GB) is the best value at any RAM tier. On 8 GB use `small` (~0.5 GB) if RAM is tight. For text-to-speech, use [Kokoro or Piper](#setup-guide-text-to-speech-kokoro--piper) (Kokoro for natural human prosody, Piper for ultra-low RAM on CPU). Both are lightweight and run alongside any LLM without conflict.
 
 ### 8 GB RAM — The Essentials
 
@@ -478,9 +478,9 @@ With 8 GB, you can run one small model at a time. Close unnecessary apps (especi
 
 | Model | Size | Command | Context | Strengths |
 | ------- | ------ | --------- | --------- | ----------- |
-| **Qwen3.5 4B** | ~3.3–4.0 GB | `ollama pull qwen3.5:4b` | 256K | Best 8 GB default — multimodal (text+image), tools, Apache 2.0 |
-| **Ministral 3 3B** | ~3.0 GB | `ollama pull ministral-3:3b` | 256K | Mistral edge model — vision, agents, very light footprint |
-| **Gemma 4 E2B** | ~4.6–7.5 GB | `ollama pull gemma4:e2b` | 128K | Google edge model with vision. ⚠️ Upper size is tight on 8 GB — close apps |
+| **Qwen3.5 4B** | ~3.3–4.0 GB | `ollama pull qwen3.5:4b` | 256K | Best 8 GB default: multimodal (text+image), tools, Apache 2.0 |
+| **Ministral 3 3B** | ~3.0 GB | `ollama pull ministral-3:3b` | 256K | Mistral edge model: vision, agents, very light footprint |
+| **Gemma 4 E2B** | ~4.6–7.5 GB | `ollama pull gemma4:e2b` | 128K | Google edge model with vision. ⚠️ Upper size is tight on 8 GB: close apps |
 | **Phi-4 Mini 3.8B** | ~2.5 GB | `ollama pull phi4-mini` | 16K | Tiny reasoning model when disk/RAM is extremely tight |
 
 </div>
@@ -492,7 +492,7 @@ With 8 GB, you can run one small model at a time. Close unnecessary apps (especi
 | Model | Size | Command | Context | Strengths |
 |-------|------|---------|---------|-----------|
 | **Qwen3.5 4B** | ~3.3–4.0 GB | `ollama pull qwen3.5:4b` | 256K | Strongest small coding + tool-use model that still fits 8 GB |
-| **Qwen2.5-Coder 3B** | ~2 GB | `ollama pull qwen2.5-coder:3b` | 32K | Dedicated coder with fill-in-the-middle — great for tab autocomplete |
+| **Qwen2.5-Coder 3B** | ~2 GB | `ollama pull qwen2.5-coder:3b` | 32K | Dedicated coder with fill-in-the-middle: great for tab autocomplete |
 | **DeepSeek-Coder 1.3B** | ~0.8 GB | `ollama pull deepseek-coder:1.3b` | 16K | Ultra-light autocomplete when every megabyte counts |
 
 </div>
@@ -503,7 +503,7 @@ With 8 GB, you can run one small model at a time. Close unnecessary apps (especi
 
 | Model | Size | Command | Strengths |
 |-------|------|---------|-----------|
-| **Qwen3.5 4B** | ~3.3–4.0 GB | `ollama pull qwen3.5:4b` | Native vision + text in one model — best everyday pick |
+| **Qwen3.5 4B** | ~3.3–4.0 GB | `ollama pull qwen3.5:4b` | Native vision + text in one model: best everyday pick |
 | **Ministral 3 3B** | ~3.0 GB | `ollama pull ministral-3:3b` | Light multimodal alternative |
 | **Gemma 4 E2B** | ~4.6–7.5 GB | `ollama pull gemma4:e2b` | Stronger vision when you can free enough RAM |
 
@@ -523,10 +523,10 @@ This is where local AI becomes genuinely useful. You can run ~7–14B-class mode
 
 | Model | Size | Command | Context | Strengths |
 | ------- | ------ | --------- | --------- | ----------- |
-| **Gemma 4 12B** | ~7.7–8.0 GB | `ollama pull gemma4:12b` | 256K | Top local agent scores at this tier — vision, tools, thinking |
+| **Gemma 4 12B** | ~7.7–8.0 GB | `ollama pull gemma4:12b` | 256K | Top local agent scores at this tier: vision, tools, thinking |
 | **Qwen3.5 9B** | ~6.6–7.6 GB | `ollama pull qwen3.5:9b` | 256K | Strong all-rounder (text+image), fast, Apache 2.0 |
 | **Gemma 4 E4B** | ~6.6–9.5 GB | `ollama pull gemma4:e4b` | 128K | Excellent edge/agent model; default `gemma4` tag |
-| **gpt-oss 20B** | ~14 GB | `ollama pull gpt-oss:20b` | 128K | OpenAI open weights (Apache 2.0) — strong agents; tight fit on 16 GB |
+| **gpt-oss 20B** | ~14 GB | `ollama pull gpt-oss:20b` | 128K | OpenAI open weights (Apache 2.0): strong agents; tight fit on 16 GB |
 | **Ministral 3 14B** | ~9.1 GB | `ollama pull ministral-3:14b` | 256K | Solid Mistral multimodal option with room to spare |
 
 </div>
@@ -539,7 +539,7 @@ This is where local AI becomes genuinely useful. You can run ~7–14B-class mode
 | ------- | ------ | --------- | --------- | ----------- |
 | **MiMo-V2.6 9B** | ~6.6–8.7 GB | `ollama pull mimo-v2.6` | 256K | Xiaomi distill of Qwen3.5-9B tuned for code + agents (MIT) |
 | **Qwen3.5 9B** | ~6.6–7.6 GB | `ollama pull qwen3.5:9b` | 256K | Best general coding chat at this RAM without a dedicated coder |
-| **Qwen3 14B** | ~9.3 GB | `ollama pull qwen3:14b` | 40K | Dense Qwen3 with thinking mode — strong refactor/explain |
+| **Qwen3 14B** | ~9.3 GB | `ollama pull qwen3:14b` | 40K | Dense Qwen3 with thinking mode: strong refactor/explain |
 | **Qwen2.5-Coder 7B** | ~4.7 GB | `ollama pull qwen2.5-coder:7b` | 32K | Still the best lightweight tab-autocomplete companion |
 
 </div>
@@ -551,7 +551,7 @@ This is where local AI becomes genuinely useful. You can run ~7–14B-class mode
 | Model | Size | Command | Strengths |
 | ------- | ------ | --------- | ----------- |
 | **Gemma 4 12B** | ~7.7–8.0 GB | `ollama pull gemma4:12b` | Best local vision quality at 16 GB |
-| **Qwen3.5 9B** | ~6.6–7.6 GB | `ollama pull qwen3.5:9b` | Native multimodal — chat + screenshots in one model |
+| **Qwen3.5 9B** | ~6.6–7.6 GB | `ollama pull qwen3.5:9b` | Native multimodal: chat + screenshots in one model |
 | **Gemma 4 E4B** | ~6.6–9.5 GB | `ollama pull gemma4:e4b` | Capable vision with smaller active parameter count |
 
 </div>
@@ -570,10 +570,10 @@ You can run 26–30B-class models and even keep a chat model + small autocomplet
 
 | Model | Size | Command | Context | Strengths |
 | ------- | ------ | --------- | --------- | ----------- |
-| **Gemma 4 26B (MoE)** | ~16–19 GB | `ollama pull gemma4:26b` | 256K | Often #1 on local agent benches — MoE (~4B active), vision built-in |
-| **Qwen3.8 27B** | ~18 GB | `ollama pull qwen3.8:27b` | 256K | Newest Qwen dense local flagship — coding, agents, vision (Apache 2.0) |
+| **Gemma 4 26B (MoE)** | ~16–19 GB | `ollama pull gemma4:26b` | 256K | Often #1 on local agent benches: MoE (~4B active), vision built-in |
+| **Qwen3.8 27B** | ~18 GB | `ollama pull qwen3.8:27b` | 256K | Newest Qwen dense local flagship: coding, agents, vision (Apache 2.0) |
 | **Qwen3.6 27B** | ~18–19 GB | `ollama pull qwen3.6:27b` | 256K | Strong agentic coding + thinking preservation |
-| **Qwen3 30B-A3B** | ~18–21 GB | `ollama pull qwen3:30b-a3b` | 256K | MoE speed champion — 30B knowledge, ~3B active |
+| **Qwen3 30B-A3B** | ~18–21 GB | `ollama pull qwen3:30b-a3b` | 256K | MoE speed champion: 30B knowledge, ~3B active |
 | **gpt-oss 20B** | ~14 GB | `ollama pull gpt-oss:20b` | 128K | Leaves headroom for dual-model setups |
 
 </div>
@@ -598,7 +598,7 @@ You can run 26–30B-class models and even keep a chat model + small autocomplet
 | Model | Size | Command | Strengths |
 |-------|------|---------|-----------|
 | **Gemma 4 26B** | ~16–19 GB | `ollama pull gemma4:26b` | Best vision at this tier, 256K context |
-| **Qwen3.8 27B** | ~18 GB | `ollama pull qwen3.8:27b` | Native vision-language — diagrams, docs, screenshots |
+| **Qwen3.8 27B** | ~18 GB | `ollama pull qwen3.8:27b` | Native vision-language: diagrams, docs, screenshots |
 | **Devstral Small 2** | ~15 GB | `ollama pull devstral-small-2` | Vision + coding agents (UI screenshots → code) |
 
 </div>
@@ -629,8 +629,8 @@ This is the best consumer-level experience. You can run the strongest open works
 
 | Model | Size | Command | Context | Strengths |
 | ------- | ------ | --------- | --------- | ----------- |
-| **Qwen3.8 27B** | ~18 GB | `ollama pull qwen3.8:27b` | 256K | Best value daily driver — room for large context + second model |
-| **Gemma 4 31B (Dense)** | ~19–20 GB | `ollama pull gemma4:31b` | 256K | Highest-quality Gemma 4 — reasoning, vision, tools |
+| **Qwen3.8 27B** | ~18 GB | `ollama pull qwen3.8:27b` | 256K | Best value daily driver: room for large context + second model |
+| **Gemma 4 31B (Dense)** | ~19–20 GB | `ollama pull gemma4:31b` | 256K | Highest-quality Gemma 4: reasoning, vision, tools |
 | **Qwen3.6 35B-A3B** | ~23 GB | `ollama pull qwen3.6:35b` | 256K | MoE (~3B active) tuned for agentic coding + vision |
 | **Gemma 4 26B (MoE)** | ~16–19 GB | `ollama pull gemma4:26b` | 256K | Faster MoE alternative when latency matters |
 | **Qwen3 30B-A3B** | ~18–21 GB | `ollama pull qwen3:30b-a3b` | 256K | Still excellent speed/quality MoE pick |
@@ -657,7 +657,7 @@ This is the best consumer-level experience. You can run the strongest open works
 | Model | Size | Command | Strengths |
 | ------- | ------ | --------- | ----------- |
 | **Gemma 4 31B** | ~19–20 GB | `ollama pull gemma4:31b` | Best local vision quality in the 32 GB class |
-| **Qwen3.6 35B** | ~23 GB | `ollama pull qwen3.6:35b` | Multimodal MoE — vision + agentic coding |
+| **Qwen3.6 35B** | ~23 GB | `ollama pull qwen3.6:35b` | Multimodal MoE: vision + agentic coding |
 | **Qwen3.8 27B** | ~18 GB | `ollama pull qwen3.8:27b` | Leaves RAM for long context or a second model |
 
 </div>
@@ -688,10 +688,10 @@ With 64 GB of unified memory (M4 Max, M3 Ultra) or system RAM + VRAM, you can ru
 
 | Model | Size | Command | Context | Strengths |
 | ------- | ------ | --------- | --------- | ----------- |
-| **Qwen3.8 27B (Q8)** | ~30 GB | `ollama pull qwen3.8:27b-q8_0` | 256K | Near-lossless Qwen3.8 — best quality/speed balance |
-| **Llama 3.3 70B** | ~43 GB | `ollama pull llama3.3:70b` | 128K | Meta's 70B instruction model — strong chat & multilingual |
+| **Qwen3.8 27B (Q8)** | ~30 GB | `ollama pull qwen3.8:27b-q8_0` | 256K | Near-lossless Qwen3.8: best quality/speed balance |
+| **Llama 3.3 70B** | ~43 GB | `ollama pull llama3.3:70b` | 128K | Meta's 70B instruction model: strong chat & multilingual |
 | **Qwen3.6 35B (Q8)** | ~39 GB | `ollama pull qwen3.6:35b-a3b-q8_0` | 256K | Full-quality MoE for agentic coding + vision |
-| **gpt-oss 120B** | ~65 GB | `ollama pull gpt-oss:120b` | 128K | OpenAI open weights — needs ~80 GB ideally; tight on 64 GB |
+| **gpt-oss 120B** | ~65 GB | `ollama pull gpt-oss:120b` | 128K | OpenAI open weights: needs ~80 GB ideally; tight on 64 GB |
 | **Gemma 4 31B (Q8)** | ~33 GB | `ollama pull gemma4:31b-q8_0` | 256K | Full-quality Gemma vision + reasoning |
 
 </div>
@@ -702,7 +702,7 @@ With 64 GB of unified memory (M4 Max, M3 Ultra) or system RAM + VRAM, you can ru
 
 | Model | Size | Command | Context | Strengths |
 | ------- | ------ | --------- | --------- | ----------- |
-| **Qwen3-Coder-Next** | ~52 GB | `ollama pull qwen3-coder-next` | 256K | 80B MoE / ~3B active — top local coding-agent model |
+| **Qwen3-Coder-Next** | ~52 GB | `ollama pull qwen3-coder-next` | 256K | 80B MoE / ~3B active: top local coding-agent model |
 | **Qwen3-Coder 30B (Q8)** | ~32 GB | `ollama pull qwen3-coder:30b-q8_0` | 256K | Full-quality dedicated coder with headroom for context |
 | **Qwen3.6 35B** | ~23 GB | `ollama pull qwen3.6:35b` | 256K | Fast agentic model; leave RAM for huge repos |
 | **Qwen3.8 27B (Q8)** | ~30 GB | `ollama pull qwen3.8:27b-q8_0` | 256K | High-fidelity general coding without a specialist model |
@@ -749,7 +749,7 @@ ollama pull llama3.3:70b
 
 ## Setup Guide: Ollama (Text, Code, Vision Models)
 
-[Ollama](https://ollama.com) is the easiest way to run LLMs locally. It handles model downloading, quantization, and serves an API — all in one tool.
+Ollama is the easiest way to run LLMs locally. It handles model downloading, quantization, and serves an API, all in one tool.
 
 ### Step 1: Install Ollama
 
@@ -761,7 +761,7 @@ ollama pull llama3.3:70b
 
 After install, verify with `ollama --version`. The API runs at `http://localhost:11434`.
 
-> **Storage**: Models live in `~/.ollama/models/` (macOS/Linux) or `%HOMEPATH%\.ollama\models` (Windows). Budget 20-50 GB free disk space. On Windows, set the `OLLAMA_MODELS` env var to move models to another drive. See platform-specific docs for [macOS](https://docs.ollama.com/macos), [Linux](https://docs.ollama.com/linux), [Windows](https://docs.ollama.com/windows).
+> **Storage**: Models live in `~/.ollama/models/` (macOS/Linux) or `%HOMEPATH%\.ollama\models` (Windows). Budget 20-50 GB free disk space. On Windows, set the `OLLAMA_MODELS` env var to move models to another drive. See platform-specific docs for [macOS](https://docs.ollama.com/macos), Linux, [Windows](https://docs.ollama.com/windows).
 
 ### Step 2: Pull a Model
 
@@ -816,7 +816,7 @@ ollama cp <src> <dest>   # Copy a model (useful for custom Modelfile configs)
 ollama pull <model>      # Download or update a model
 ```
 
-> **Prefer a visual API explorer?** The [Ollama REST API Postman Collection](https://www.postman.com/postman-student-programs/ollama-api/documentation/suc47x8/ollama-rest-api) has pre-built requests for generate, chat, structured output, JSON mode, and model management — great for testing before writing code. For programmatic use, see the official [Python](https://github.com/ollama/ollama-python) and [JavaScript](https://github.com/ollama/ollama-js) client libraries.
+> **Prefer a visual API explorer?** The [Ollama REST API Postman Collection](https://www.postman.com/postman-student-programs/ollama-api/documentation/suc47x8/ollama-rest-api) has pre-built requests for generate, chat, structured output, JSON mode, and model management, great for testing before writing code. For programmatic use, see the official [Python](https://github.com/ollama/ollama-python) and [JavaScript](https://github.com/ollama/ollama-js) client libraries.
 
 ### Local Vector Embeddings for RAG (Zero API Cost)
 
@@ -851,7 +851,7 @@ The [Quick Decision table](#quick-decision-pick-your-tools) above covers the mos
 | Tool | What It Is | Best For | Open Source |
 | ------ | ----------- | ---------- | ------------- |
 | [**llama.cpp**](https://github.com/ggml-org/llama.cpp) | The C/C++ inference engine Ollama is built on | Maximum control over quantization, context, and parameters | ✅ Yes |
-| [**MLX / mlx-lm**](https://github.com/ml-explore/mlx) | Apple's native framework for Apple Silicon | Fastest inference on Macs — up to 4x faster than llama.cpp for some models | ✅ Yes |
+| [**MLX / mlx-lm**](https://github.com/ml-explore/mlx) | Apple's native framework for Apple Silicon | Fastest inference on Macs: up to 4x faster than llama.cpp for some models | ✅ Yes |
 
 </div>
 
@@ -879,8 +879,8 @@ The [Quick Decision table](#quick-decision-pick-your-tools) above covers the mos
 
 | Tool | What It Is | Best For | Open Source |
 | ------ | ----------- | ---------- | ------------- |
-| [**Docker Model Runner**](https://docs.docker.com) | Run GGUF models directly from Docker Desktop | Teams already in container workflows — pull models like Docker images | Partial |
-| [**Lemonade**](https://github.com/amd/lemonade) | AMD's tool for Ryzen AI NPU hardware | AMD laptop users with dedicated NPUs — includes MCP tool calling | ✅ Yes |
+| [**Docker Model Runner**](https://docs.docker.com) | Run GGUF models directly from Docker Desktop | Teams already in container workflows: pull models like Docker images | Partial |
+| [**Lemonade**](https://github.com/amd/lemonade) | AMD's tool for Ryzen AI NPU hardware | AMD laptop users with dedicated NPUs: includes MCP tool calling | ✅ Yes |
 
 </div>
 
@@ -888,7 +888,7 @@ The [Quick Decision table](#quick-decision-pick-your-tools) above covers the mos
 
 ## Setup Guide: Whisper.cpp (Audio Transcription)
 
-[Whisper.cpp](https://github.com/ggerganov/whisper.cpp) runs OpenAI's Whisper speech-to-text model locally using optimized C++ code. It's fast on Apple Silicon and modern CPUs.
+Whisper.cpp runs OpenAI's Whisper speech-to-text model locally using optimized C++ code. It's fast on Apple Silicon and modern CPUs.
 
 ### Step 1: Install via Homebrew
 
@@ -900,7 +900,7 @@ brew install whisper-cpp
 whisper-cli --help
 ```
 
-> **Note**: The Homebrew package installs the binary as `whisper-cli`, not `whisper-cpp`. It does **not** include a model download script — you need to download GGML model files manually.
+> **Note**: The Homebrew package installs the binary as `whisper-cli`, not `whisper-cpp`. It does **not** include a model download script, you need to download GGML model files manually.
 
 ### Step 2: Download a Model
 
@@ -925,12 +925,12 @@ curl -L -o ~/.local/share/whisper-cpp/ggml-large-v3-turbo-q5_0.bin \
 | `ggml-base.bin` | 148 MB | Very fast | Decent | Clear speech, low RAM |
 | `ggml-small.bin` | 488 MB | Fast | Good | Meetings, podcasts |
 | `ggml-medium.bin` | 1.53 GB | Moderate | Very good | Accented speech, noisy audio |
-| `ggml-large-v3-turbo-q5_0.bin` | 574 MB | Fast | Excellent | **Best pick — large quality at medium speed** |
+| `ggml-large-v3-turbo-q5_0.bin` | 574 MB | Fast | Excellent | **Best pick: large quality at medium speed** |
 | `ggml-large-v3.bin` | 3.1 GB | Slow | Best | Professional transcription |
 
 </div>
 
-> **Pro tip**: The `large-v3-turbo` model is a distilled version of large-v3 — nearly the same accuracy but ~4x faster. The `q5_0` quantized variant (574 MB) is the sweet spot for most users.
+> **Pro tip**: The `large-v3-turbo` model is a distilled version of large-v3, nearly the same accuracy but ~4x faster. The `q5_0` quantized variant (574 MB) is the sweet spot for most users.
 
 **Multilingual vs English-only**: Files with `.en` in the name (e.g., `ggml-medium.en.bin`) are English-only and slightly more accurate for English. Files without `.en` support all languages. The `large-v3-turbo` is multilingual only.
 
@@ -981,7 +981,7 @@ For generating speech locally without cloud fees, two open-weight tools lead the
 
 ### Kokoro (82M) — Studio-Quality Natural Speech
 
-[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) is the breakthrough local TTS model of 2025/2026. At just 82 million parameters, it produces speech with near-human prosody, natural pauses, and realistic emotional inflection — running at **5x real-time on standard CPUs**.
+Kokoro-82M is the breakthrough local TTS model of 2025/2026. At just 82 million parameters, it produces speech with near-human prosody, natural pauses, and realistic emotional inflection, running at **5x real-time on standard CPUs**.
 
 * **License:** Apache 2.0 (fully open for commercial use)
 * **Model Size:** ~82M parameters (~330 MB)
@@ -1016,7 +1016,7 @@ for i, (gs, ps, audio) in enumerate(generator):
 
 ### Piper — Ultra-Fast, Low-Resource Edge TTS
 
-[Piper](https://github.com/OHF-Voice/piper1-gpl) is built for speed and low-power devices. It runs comfortably on older CPUs and Raspberry Pis, with voice models under 60–100 MB.
+Piper is built for speed and low-power devices. It runs comfortably on older CPUs and Raspberry Pis, with voice models under 60–100 MB.
 
 * **License:** GPL-3.0
 * **Best For:** Smart home voice alerts, Raspberry Pi projects, and instant terminal notifications.
@@ -1063,11 +1063,11 @@ echo "Build succeeded with zero errors." | \
 
 ### Use Cases for Local TTS
 
-- **Accessibility** — screen reader alternative for your own tools
-- **Content creation** — narrate blog posts or documentation
-- **Notifications** — audio alerts from CI/CD pipelines or monitoring
-- **Language learning** — hear pronunciation in 30+ languages
-- **Proofreading** — hearing your writing read aloud catches errors your eyes miss
+- **Accessibility**: screen reader alternative for your own tools
+- **Content creation**: narrate blog posts or documentation
+- **Notifications**: audio alerts from CI/CD pipelines or monitoring
+- **Language learning**: hear pronunciation in 30+ languages
+- **Proofreading**: hearing your writing read aloud catches errors your eyes miss
 
 ---
 
@@ -1077,16 +1077,16 @@ For generating images locally, use **Stable Diffusion** via tools optimized for 
 
 ### On macOS (Apple Silicon)
 
-[Draw Things](https://drawthings.ai) is a free, native macOS/iOS app that runs Stable Diffusion models efficiently on Apple Silicon:
+Draw Things is a free, native macOS/iOS app that runs Stable Diffusion models efficiently on Apple Silicon:
 
 - Download from the Mac App Store (free)
-- Built-in model browser — download SDXL, SD 1.5, or FLUX models
-- Uses Metal GPU acceleration — fast on M1/M2/M3/M4 chips
+- Built-in model browser: download SDXL, SD 1.5, or FLUX models
+- Uses Metal GPU acceleration: fast on M1/M2/M3/M4 chips
 - No terminal setup needed
 
 ### On Linux/Windows
 
-Use [ComfyUI](https://github.com/comfyanonymous/ComfyUI) or [Stable Diffusion WebUI (Automatic1111)](https://github.com/AUTOMATIC1111/stable-diffusion-webui):
+Use ComfyUI or [Stable Diffusion WebUI (Automatic1111)](https://github.com/AUTOMATIC1111/stable-diffusion-webui):
 
 ```bash
 # ComfyUI (recommended — node-based, flexible)
@@ -1101,8 +1101,8 @@ python main.py
 
 If you don't want to deal with Python environments and git clones:
 
-- [**Stability Matrix (Lykos AI)**](https://lykos.ai) — Multi-platform package manager for Stable Diffusion. One-click install of ComfyUI, A1111, Forge. Manages Python environments, models, and extensions automatically. Open-source.
-- [**Pinokio**](https://pinokio.co) — App store-like launcher for 160+ local AI tools including ComfyUI, Whisper, TTS, and more. Browse, click install, run. No terminal needed.
+- **Stability Matrix (Lykos AI)**: Multi-platform package manager for Stable Diffusion. One-click install of ComfyUI, A1111, Forge. Manages Python environments, models, and extensions automatically. Open-source.
+- **Pinokio**: App store-like launcher for 160+ local AI tools including ComfyUI, Whisper, TTS, and more. Browse, click install, run. No terminal needed.
 
 ### Image Model Recommendations by RAM
 
@@ -1123,7 +1123,7 @@ If you don't want to deal with Python environments and git clones:
 
 ## Customizing Models with Modelfile
 
-Ollama's [Modelfile](https://github.com/ollama/ollama/blob/main/docs/modelfile.md) lets you create custom model configurations — set system prompts, adjust temperature, change context length, and more. This is powerful for creating specialized assistants.
+Ollama's [Modelfile](https://github.com/ollama/ollama/blob/main/docs/modelfile.md) lets you create custom model configurations, set system prompts, adjust temperature, change context length, and more. This is powerful for creating specialized assistants.
 
 ### Example: Custom Coding Assistant
 
@@ -1188,11 +1188,11 @@ the tone and style the user is going for."""
 
 ## Integrate with Your Editor & Workflow
 
-Already picked your tools from the [Quick Decision table](#quick-decision-pick-your-tools)? Here's how to configure each one. The real power of local AI comes when it's integrated into your editor and terminal — below are detailed setup instructions.
+Already picked your tools from the [Quick Decision table](#quick-decision-pick-your-tools)? Here's how to configure each one. The real power of local AI comes when it's integrated into your editor and terminal, below are detailed setup instructions.
 
 ### Option 1: Continue (Recommended)
 
-[Continue](https://github.com/continuedev/continue) is the most popular open-source AI coding extension. It supports Ollama natively.
+Continue is the most popular open-source AI coding extension. It supports Ollama natively.
 
 **Install:**
 
@@ -1225,26 +1225,26 @@ tabAutocompleteModel:
 
 **What you get:**
 
-- **Sidebar chat** — ask questions about your code, get explanations, generate functions
-- **Inline editing** — select code, press `Ctrl+I` / `Cmd+I`, describe the change
-- **Tab autocomplete** — code completions as you type (uses the smaller model)
-- **Context awareness** — reference files with `@file`, codebase with `@codebase`
-- **Document analysis** — drag PDFs or docs into the chat for summarization and Q&A
+- **Sidebar chat**: ask questions about your code, get explanations, generate functions
+- **Inline editing**: select code, press `Ctrl+I` / `Cmd+I`, describe the change
+- **Tab autocomplete**: code completions as you type (uses the smaller model)
+- **Context awareness**: reference files with `@file`, codebase with `@codebase`
+- **Document analysis**: drag PDFs or docs into the chat for summarization and Q&A
 
 ### Option 2: Autonomous Coding Agents (Aider & Cline)
 
 If you want an AI agent that doesn't just chat, but autonomously edits files, executes terminal tests, and verifies code using your local Ollama models:
 
-* **In the Terminal — [Aider](https://aider.chat/):** Connects natively to Ollama and automatically crafts Git commits with descriptive messages for every modification:
+* **In the Terminal : Aider:** Connects natively to Ollama and automatically crafts Git commits with descriptive messages for every modification:
   ```bash
   # Install Aider and run against your local model
   uv tool install aider-chat@latest
   export OLLAMA_API_BASE=http://127.0.0.1:11434
   aider --model ollama_chat/qwen2.5-coder:14b
   ```
-* **In VS Code — [Cline](https://github.com/cline/cline):** An autonomous agent extension featuring step-by-step human approval on every file edit and bash command. Install from VS Code Marketplace, set provider to **Ollama** (`http://localhost:11434`), and select your model with a `32768` context window.
+* **In VS Code : Cline:** An autonomous agent extension featuring step-by-step human approval on every file edit and bash command. Install from VS Code Marketplace, set provider to **Ollama** (`http://localhost:11434`), and select your model with a `32768` context window.
 
-> For an in-depth comparison of open-source coding agents (Aider, Cline, OpenCode, OpenHands, Goose, Zed), benchmarks, and free cloud API tiers, see our dedicated guide: **[10 Best Open-Source AI Coding Assistants & Agents Compared]({% post_url 2026-10-25-best-open-source-ai-coding-assistants %})**.
+> For an in-depth comparison of open-source coding agents (Aider, Cline, OpenCode, OpenHands, Goose, Zed), benchmarks, and free cloud API tiers, see our dedicated guide on **10 Best Open-Source AI Coding Assistants & Agents Compared** linked in the Coding Agents section above.
 {: .prompt-tip }
 
 ### Option 3: Open WebUI (Browser-Based Chat)
@@ -1260,16 +1260,16 @@ docker run -d -p 3000:8080 \
   ghcr.io/open-webui/open-webui:main
 ```
 
-Open `http://localhost:3000` — it auto-detects all your Ollama models. Great for:
+Open `http://localhost:3000`, it auto-detects all your Ollama models. Great for:
 
 - Longer conversations with full chat history
-- **Document analysis** — upload PDFs, Word docs, or text files and ask questions about them
+- **Document analysis**: upload PDFs, Word docs, or text files and ask questions about them
 - Sharing with team members on your local network
 - Comparing responses from different models side-by-side
 
 ### Option 4: Fabric (AI Prompt Patterns from Terminal)
 
-[Fabric](https://github.com/danielmiessler/fabric) is a CLI framework with 100+ crowdsourced AI prompt "patterns" — highly optimized prompts for tasks like summarizing articles, extracting wisdom from videos, writing essays, or analyzing security reports. You pipe any text through it.
+Fabric is a CLI framework with 100+ crowdsourced AI prompt "patterns", highly optimized prompts for tasks like summarizing articles, extracting wisdom from videos, writing essays, or analyzing security reports. You pipe any text through it.
 
 **Install:**
 
@@ -1278,7 +1278,7 @@ go install github.com/danielmiessler/fabric@latest
 fabric --setup   # select Ollama as your provider
 ```
 
-> Requires Go — install with `brew install go` if you don't have it.
+> Requires Go, install with `brew install go` if you don't have it.
 
 **Usage with local models:**
 
@@ -1295,7 +1295,7 @@ cat notes.md | fabric --pattern write_essay --model llama3
 
 ### Option 5: ShellGPT (sgpt)
 
-[ShellGPT](https://github.com/TheR1D/shell_gpt) is a command-line productivity tool for generating shell commands, code snippets, and general text. Forget a complex `ffmpeg` or `tar` command? Just ask.
+ShellGPT is a command-line productivity tool for generating shell commands, code snippets, and general text. Forget a complex `ffmpeg` or `tar` command? Just ask.
 
 **Install:**
 
@@ -1303,7 +1303,7 @@ cat notes.md | fabric --pattern write_essay --model llama3
 pip install shell-gpt
 ```
 
-**Connect to local models** — edit `~/.config/shell_gpt/.sgptrc`:
+**Connect to local models**: edit `~/.config/shell_gpt/.sgptrc`:
 
 ```
 OPENAI_API_HOST=http://localhost:11434/v1
@@ -1326,7 +1326,7 @@ sgpt "explain the difference between TCP and UDP"
 
 ### Option 6: Mods (by Charmbracelet)
 
-[Mods](https://github.com/charmbracelet/mods) is built for piping — take stdin, process it with an LLM, get beautifully formatted Markdown output.
+Mods is built for piping, take stdin, process it with an LLM, get beautifully formatted Markdown output.
 
 **Install:**
 
@@ -1334,7 +1334,7 @@ sgpt "explain the difference between TCP and UDP"
 brew install charmbracelet/tap/mods
 ```
 
-**Connect to local models** — edit `~/.config/mods/mods.yml`:
+**Connect to local models**: edit `~/.config/mods/mods.yml`:
 
 ```yaml
 apis:
@@ -1360,7 +1360,7 @@ git diff | mods "Review this code change for bugs"
 
 ### Option 7: Chatblade
 
-[Chatblade](https://github.com/npiv/chatblade) is a versatile CLI for LLM interactions — pipe output, format as JSON, and create complex prompt chains in bash.
+Chatblade is a versatile CLI for LLM interactions, pipe output, format as JSON, and create complex prompt chains in bash.
 
 **Install:**
 
@@ -1418,14 +1418,14 @@ Keep your tools current or remove them cleanly:
 
 ## Ollama Integrations: Where You Can Use Local Models
 
-Beyond the tools covered in the [Quick Decision table](#quick-decision-pick-your-tools) and [setup guides above](#integrate-with-your-editor--workflow), here are additional integrations worth knowing about. Ollama exposes an OpenAI-compatible API at `http://localhost:11434/v1` — any tool that supports a custom OpenAI endpoint can connect to it.
+Beyond the tools covered in the [Quick Decision table](#quick-decision-pick-your-tools) and [setup guides above](#integrate-with-your-editor--workflow), here are additional integrations worth knowing about. Ollama exposes an OpenAI-compatible API at `http://localhost:11434/v1`, any tool that supports a custom OpenAI endpoint can connect to it.
 
 ### IDEs & Editors (Beyond VS Code)
 
 | Tool | What It Does | Setup |
 | ------ | ------------- | ------- |
 | [**VS Code (native)**](https://docs.ollama.com/integrations/vscode) | Models in Copilot Chat picker (VS Code 1.113+) | `ollama launch vscode` |
-| [**JetBrains**](https://docs.ollama.com/integrations/jetbrains) | IntelliJ, PyCharm, WebStorm — needs JetBrains AI subscription | Settings → AI → Ollama |
+| [**JetBrains**](https://docs.ollama.com/integrations/jetbrains) | IntelliJ, PyCharm, WebStorm: needs JetBrains AI subscription | Settings → AI → Ollama |
 | [**Xcode**](https://docs.ollama.com/integrations/xcode) | Xcode 26+ with Apple Intelligence | Settings → Locally Hosted |
 | [**Zed**](https://docs.ollama.com/integrations/zed) | Native Ollama provider | Configure → Ollama |
 | [**marimo**](https://docs.ollama.com/integrations/marimo) | Python notebook with AI chat + code completion | Settings → AI → Ollama |
@@ -1434,7 +1434,7 @@ Beyond the tools covered in the [Quick Decision table](#quick-decision-pick-your
 
 | Tool | What It Does | Setup |
 | ------ | ------------- | ------- |
-| [**Pi**](https://pi.dev) | Minimal terminal coding agent. TypeScript skills, prompt templates, themes | `npm install -g @anthropic-ai/pi` → configure local model |
+| [**Pi**](https://pi.dev) | Minimal terminal coding agent. TypeScript skills, prompt templates, themes | `npm install -g @earendil-works/pi-coding-agent` → configure local model |
 | [**Claude Code**](https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview) | Anthropic's terminal agent | Requires API key or OpenAI-compatible proxy |
 
 ### Chat, RAG & Automation
@@ -1442,9 +1442,9 @@ Beyond the tools covered in the [Quick Decision table](#quick-decision-pick-your
 | Tool | What It Does | Setup |
 | ------ | ------------- | ------- |
 | [**Onyx**](https://docs.ollama.com/integrations/onyx) | Self-hosted chat with RAG, web search, agents, connectors (Drive, Slack, Email) | Docker → Ollama provider |
-| [**Kotaemon**](https://github.com/Cinnamon/kotaemon) | RAG tool for chatting with documents — clean UI, citation support | `pip install kotaemon` or Docker → set Ollama endpoint |
+| [**Kotaemon**](https://github.com/Cinnamon/kotaemon) | RAG tool for chatting with documents: clean UI, citation support | `pip install kotaemon` or Docker → set Ollama endpoint |
 | [**PrivateGPT**](https://github.com/zylon-ai/private-gpt) | Ingest document collections into vector space, 100% local RAG | Docker or pip → configure Ollama |
-| [**Khoj**](https://khoj.dev) | Self-hosted "AI second brain" — docs, web search, scheduled automations | `pip install khoj` or Docker → Ollama in admin settings |
+| [**Khoj**](https://khoj.dev) | Self-hosted "AI second brain": docs, web search, scheduled automations | `pip install khoj` or Docker → Ollama in admin settings |
 | [**AnythingLLM**](https://anythingllm.com/) | Desktop app with built-in RAG and document chat | Select Ollama as LLM provider |
 | [**n8n**](https://docs.ollama.com/integrations/n8n) | Visual workflow automation with Ollama nodes | Credential → Ollama |
 
@@ -1486,7 +1486,7 @@ Speed is measured in **tokens per second (tok/s)**. For reference, comfortable r
 ### Intel/AMD & NVIDIA Comparison
 
 - **Intel/AMD (no GPU)**: Expect roughly **3-5x slower** speeds than Apple Silicon with the same RAM.
-- **NVIDIA GPU**: Closes the gap entirely — see the [GPU section](#got-a-gpu-how-it-changes-everything) for VRAM-based model selection and expected speeds.
+- **NVIDIA GPU**: Closes the gap entirely, see the [GPU section](#got-a-gpu-how-it-changes-everything) for VRAM-based model selection and expected speeds.
 
 ---
 
@@ -1505,18 +1505,21 @@ Speed is measured in **tokens per second (tok/s)**. For reference, comfortable r
 
 **Use local for**: routine coding, completions, Q&A, summarization, privacy-sensitive work, offline.
 
-**Use cloud for**: complex multi-step reasoning, large refactors, cutting-edge capabilities.
+**Use cloud for**: complex multi-step reasoning, large refactors, frontier model capabilities.
+
+> **Using cloud models for complex work?** Pair local models with our guides on [Reduce AI Token Usage: Prompting, Caching & Model Routing]({% post_url 2026-09-28-reduce-ai-token-usage-part1-techniques %}) and [Developer Tools to Cut AI Token Costs]({% post_url 2026-09-28-reduce-ai-token-usage-part2-tools %}) to keep API bills minimal.
+{: .prompt-tip }
 
 ---
 
 ## How to Evaluate a Model Yourself
 
-Don't just trust benchmarks — test against your actual use cases:
+Don't just trust benchmarks, test against your actual use cases:
 
 1. **Create 5 test prompts** from your real work (code review, generation, explanation, debugging, summarization)
 2. **Run the same prompts** on 2-3 candidate models: `ollama run <model> "your prompt"`
 3. **Rate each on**: correctness, speed, code quality, instruction following
-4. **Check resources**: `ollama ps` shows memory usage — ensure you have headroom
+4. **Check resources**: `ollama ps` shows memory usage, ensure you have headroom
 
 > **Practical tip**: The "best" model is the one that gives good-enough results at a comfortable speed. A model that responds in 2 seconds often beats a better model that takes 10 seconds. Use Open WebUI to compare responses side-by-side.
 
@@ -1595,14 +1598,14 @@ Open Draw Things (macOS) or ComfyUI → type a prompt → get an image for your 
 
 ## Tips for the Best Experience
 
-1. **Close unnecessary apps** before running models — browsers with many tabs are RAM-hungry
+1. **Close unnecessary apps** before running models, browsers with many tabs are RAM-hungry
 2. **Use one model at a time** on 8-16 GB RAM
-3. **Unload models explicitly** — `ollama stop <model>` frees RAM immediately, or set `OLLAMA_KEEP_ALIVE=0`
-4. **Override the default context** — Ollama defaults to 2048 tokens. Set `num_ctx` to 16384+ for coding tasks
-5. **Check model size before pulling** — `ollama show <model>` shows size, quantization, and license
-6. **SSD matters** — models load from disk on first use. SSD = near-instant, HDD = minutes
-7. **Create custom Modelfiles** — a coding assistant with the right system prompt and temperature is noticeably better than defaults
-8. **Keep Ollama updated** — `brew upgrade ollama` for regular performance improvements
+3. **Unload models explicitly**: `ollama stop <model>` frees RAM immediately, or set `OLLAMA_KEEP_ALIVE=0`
+4. **Override the default context**: Ollama defaults to 2048 tokens. Set `num_ctx` to 16384+ for coding tasks
+5. **Check model size before pulling**: `ollama show <model>` shows size, quantization, and license
+6. **SSD matters**: models load from disk on first use. SSD = near-instant, HDD = minutes
+7. **Create custom Modelfiles**: a coding assistant with the right system prompt and temperature is noticeably better than defaults
+8. **Keep Ollama updated**: `brew upgrade ollama` for regular performance improvements
 
 ---
 
@@ -1610,7 +1613,7 @@ Open Draw Things (macOS) or ComfyUI → type a prompt → get an image for your 
 
 ### Can local models replace ChatGPT/Claude?
 
-For routine tasks (code completions, explanations, summaries) — yes. For complex multi-step reasoning or large codebase analysis — cloud models still have an edge. Best approach: local for routine, cloud for complex.
+For routine tasks (code completions, explanations, summaries) (yes. For complex multi-step reasoning or large codebase analysis) cloud models still have an edge. Best approach: local for routine, cloud for complex.
 
 ### Is Apple Silicon better than Intel/AMD for local AI?
 
@@ -1624,14 +1627,14 @@ Budget 5-30 GB per model. A typical 2-3 model setup needs 20-50 GB free. Models 
 
 Most have permissive licenses:
 
-- **Qwen3.5 / 3.6 / 3.8 / Qwen3-Coder**: Apache 2.0 — commercial use OK
-- **Gemma 4**: Apache 2.0 — commercial use OK
-- **gpt-oss / MiMo-V2.6**: Apache 2.0 / MIT — commercial use OK
-- **Ministral 3 / Devstral Small 2**: Apache 2.0 — commercial use OK
-- **Llama models**: Meta community license — free under 700M MAU
+- **Qwen3.5 / 3.6 / 3.8 / Qwen3-Coder**: Apache 2.0, commercial use OK
+- **Gemma 4**: Apache 2.0, commercial use OK
+- **gpt-oss / MiMo-V2.6**: Apache 2.0 / MIT, commercial use OK
+- **Ministral 3 / Devstral Small 2**: Apache 2.0, commercial use OK
+- **Llama models**: Meta community license, free under 700M MAU
 - **FLUX.1-dev**: Non-commercial (use FLUX.1-schnell for commercial)
-- **Whisper**: MIT — fully open
-- **Kokoro**: Apache 2.0 — commercial use OK
+- **Whisper**: MIT, fully open
+- **Kokoro**: Apache 2.0, commercial use OK
 - **Piper**: GPL 3.0
 
 Always verify on the model's [Ollama library page](https://ollama.com/library) or Hugging Face page. Cloud-only OpenRouter leaders (DeepSeek V4.1 Flash, GLM 5.3 Flash, etc.) are not substitutes for the local picks above.
@@ -1642,20 +1645,20 @@ No. All models run on CPU. Apple Silicon and NVIDIA GPUs make it 2-5x faster. Se
 
 ### How do I use local AI for PDF/document analysis?
 
-Use [Open WebUI](https://github.com/open-webui/open-webui) (simplest — Docker, upload files in chat), [Kotaemon](https://github.com/Cinnamon/kotaemon) or [PrivateGPT](https://github.com/zylon-ai/private-gpt) (large document collections), or [AnythingLLM](https://anythingllm.com) (desktop RAG). All connect to Ollama.
+Use Open WebUI (simplest, Docker, upload files in chat), Kotaemon or PrivateGPT (large document collections), or [AnythingLLM](https://anythingllm.com) (desktop RAG). All connect to Ollama.
 
 ---
 
 ## References
 
-- [Ollama Official Site & Model Library](https://ollama.com/library) — Browse models with sizes, context windows, and licenses
-- [Ollama Documentation](https://docs.ollama.com) — Context length, GPU setup, integrations, platform guides
-- [Ollama Modelfile Docs](https://github.com/ollama/ollama/blob/main/docs/modelfile.md) — Custom model configuration
-- [Hugging Face Open LLM Leaderboard](https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard) — Model benchmarks
-- [tps.sh](https://tps.sh) — Community tokens-per-second benchmarks for Apple Silicon
-- [Apple Silicon LLM Inference Research](https://arxiv.org/html/2601.19139v1) — Native inference performance
-- [Whisper.cpp](https://github.com/ggerganov/whisper.cpp) — Local speech-to-text
-- [Kokoro-82M TTS](https://huggingface.co/hexgrad/Kokoro-82M) — Studio-quality open-weight text-to-speech
-- [Piper TTS](https://github.com/OHF-Voice/piper1-gpl) — Local neural text-to-speech
-- [llama.cpp](https://github.com/ggml-org/llama.cpp) — The C/C++ inference engine behind Ollama
-- [MLX](https://github.com/ml-explore/mlx) — Apple's native array framework for Apple Silicon
+- Ollama Official Site & Model Library: Browse models with sizes, context windows, and licenses
+- [Ollama Documentation](https://docs.ollama.com): Context length, GPU setup, integrations, platform guides
+- Ollama Modelfile Docs: Custom model configuration
+- [Hugging Face Open LLM Leaderboard](https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard): Model benchmarks
+- tps.sh: Community tokens-per-second benchmarks for Apple Silicon
+- [Apple Silicon LLM Inference Research](https://arxiv.org/html/2601.19139v1): Native inference performance
+- Whisper.cpp: Local speech-to-text
+- Kokoro-82M TTS: Studio-quality open-weight text-to-speech
+- Piper TTS: Local neural text-to-speech
+- llama.cpp: The C/C++ inference engine behind Ollama
+- MLX: Apple's native array framework for Apple Silicon

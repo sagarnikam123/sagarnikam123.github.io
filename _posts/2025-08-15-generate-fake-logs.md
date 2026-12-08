@@ -778,7 +778,7 @@ for i in {1..5}; do
 done
 ```
 
-## 📊 Volume Calculation Breakdown
+## Volume Calculation Breakdown
 
 | Container | Lines/sec | Bytes/line | Volume/sec | MB/sec |
 | ----------- | ----------- | ------------ | ------------ | --------- |
@@ -940,7 +940,7 @@ docker compose down
 # docker compose -f examples/docker/docker-compose-observability.yml up -d
 ```
 
-## 📊 Volume Calculation Reference
+## Volume Calculation Reference
 
 ### Docker Compose Multi-Service Volume Breakdown
 
@@ -1120,17 +1120,17 @@ graph TB
     end
 
     subgraph "Log Collection Options"
-        TOTAL --> PROMTAIL[Promtail<br/>DaemonSet]
+        TOTAL --> ALLOY[Grafana Alloy<br/>DaemonSet]
         TOTAL --> FLUENT[Fluent-bit<br/>DaemonSet]
         TOTAL --> VECTOR[Vector.dev<br/>DaemonSet]
     end
 
     subgraph "Aggregation Platforms"
-        PROMTAIL --> LOKI[Grafana Loki]
+        ALLOY --> LOKI[Grafana Loki]
         FLUENT --> LOKI
         VECTOR --> LOKI
 
-        PROMTAIL --> ELK[Elastic Stack]
+        ALLOY --> ELK[Elastic Stack]
         FLUENT --> ELK
         VECTOR --> ELK
     end
@@ -1152,7 +1152,7 @@ graph TB
     style LOG3 fill:#f3e5f5
     style LOG4 fill:#f3e5f5
     style TOTAL fill:#e8f5e8
-    style PROMTAIL fill:#fff3e0
+    style ALLOY fill:#fff3e0
     style FLUENT fill:#fce4ec
     style VECTOR fill:#f1f8e9
     style LOKI fill:#e0f2f1
@@ -1322,6 +1322,20 @@ flowchart TD
 6. **Test incrementally:** Validate parsing and shipping before scaling up volume.
 7. **Keep fake logs sanitized:** Never mix real credentials or PII into test templates.
 8. **Plan disk headroom:** Calculate expected volume requirements in advance and add a 20–30% buffer.
+
+## Frequently Asked Questions
+
+**Should I use flog or fuzzy-train for testing?**
+Use **flog** when you want a single Go binary for raw Apache or JSON throughput. Use **fuzzy-train** when you need multi-line stack traces (Java, Python, Go, Node.js), periodic error intervals (`-e 1m`), exact volume caps (`-b 1gb`), or ready-to-apply Kubernetes DaemonSet manifests.
+
+**How many lines per second equal 1 MB/s of JSON logs?**
+At ~250 bytes per JSON log line, **4,000 lines/sec** (`-r 4000`) produces roughly **1.0 MB/s**. If you set `--min-log-length 900 --max-log-length 900`, each line becomes ~1 KB (1,024 bytes), so `-r 1000` equals ~1.0 MB/s.
+
+**Which log collector should I pair with Loki in 2026?**
+Use **Grafana Alloy**, **Fluent Bit**, or **Vector**. Promtail reached End-of-Life in March 2026 and should not be used for new deployments.
+
+**Can I simulate error spikes without manual scripts?**
+Yes. Pass `--failure-rate 0.2` in `fuzzy-train` to emit ~20% `ERROR` or HTTP `500` entries, or use `-e 1m` (`--error-interval`) to inject a multi-line stack trace every minute.
 
 ## Conclusion
 

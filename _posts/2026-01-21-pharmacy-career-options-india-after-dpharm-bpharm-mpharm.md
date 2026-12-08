@@ -14,7 +14,7 @@ image:
 
 ## 🎯 Introduction
 
-Looking for **pharmacy career options in India after D.Pharm, B.Pharm, M.Pharm or Pharm.D**? You're in the right place. This comprehensive guide covers everything from **government jobs for pharmacists** (Drug Inspector, Railway Pharmacist, ESIC, Clinical Pharmacist) to **higher education pathways** (NIPER, IITs, NITs, AIIMS, IISERs, CSIR Labs, MBA) with **salary trends** and preparation tips for **GPAT, GATE, and NIPER JEE**.
+Looking for **pharmacy career options in India after D.Pharm, B.Pharm, M.Pharm or Pharm.D**? You're in the right place. This guide covers everything from **government jobs for pharmacists** (Drug Inspector, Railway Pharmacist, ESIC, Clinical Pharmacist) to **higher education pathways** (NIPER, IITs, NITs, AIIMS, IISERs, CSIR Labs, MBA) with **salary trends** and preparation tips for **GPAT, GATE, and NIPER JEE**.
 
 Pharmacy is one of the most versatile healthcare professions in India, offering diverse career paths across government, private sector, research, and academia. Whether you've completed D.Pharm, B.Pharm, M.Pharm, or Pharm.D, this guide will help you navigate your career options.
 
@@ -38,10 +38,10 @@ Pharmacy is one of the most versatile healthcare professions in India, offering 
 - [GPAT Preparation Guide](#-gpat-preparation-guide)
 - [Entrance Exams Overview](#-entrance-exams-overview)
 - [Courses at Premier Institutes](#️-courses-at-premier-institutes)
-  - [NIPER (7 Centers)](#niper-7-centers) — includes NIPER JEE preparation
-  - [IITs (23 Institutes)](#iits-23-institutes) — includes GATE preparation
+  - [NIPER (7 Centers)](#niper-7-centers) (includes NIPER JEE preparation)
+  - [IITs (23 Institutes)](#iits-23-institutes) (includes GATE preparation)
   - [NITs (31 Institutes)](#nits-31-institutes)
-  - [AIIMS (23) & INI-CET (4) Institutes](#aiims-23--ini-cet-4-institutes) — includes Pharm.D career opportunities
+  - [AIIMS (23) & INI-CET (4) Institutes](#aiims-23--ini-cet-4-institutes) (includes Pharm.D career opportunities)
   - [GAT-B (Central Universities)](#gat-b-central-universities)
   - [CSIR Labs (37 Institutes)](#csir-labs-37-institutes)
   - [IISc Bangalore](#iisc-bangalore-indian-institute-of-science)
@@ -142,7 +142,7 @@ If you've completed D.Pharm (Diploma in Pharmacy), you can get **direct admissio
 - Private colleges may have management quota seats for lateral entry
 - After completing B.Pharm via lateral entry, you're eligible for all M.Pharm/GPAT/NIPER opportunities
 
-> **D.Pharm Holders:** Lateral entry to B.Pharm is highly recommended if you want to pursue higher education (M.Pharm, MBA) or apply for positions that require a degree (Drug Inspector, Research roles). Most government pharmacist jobs accept D.Pharm, but career growth is limited without a degree.
+> **D.Pharm Holders:** Lateral entry to B.Pharm is highly recommended if you want to pursue higher education (M.Pharm, MBA) or apply for positions that require a degree (Drug Inspector, Research roles). Most government pharmacist jobs accept D.Pharm, but career growth is limited without a degree. Also note that while PCI gazetted the Diploma in Pharmacy Exit Examination (DPEE) in 2022, it remains deferred and State Pharmacy Councils continue issuing registrations under Section 32(2) of the Pharmacy Act, 1948, check PCI and NBEMS notices for any updates.
 {: .prompt-tip }
 
 ---
@@ -158,7 +158,7 @@ Central and Indian Government jobs for Pharmacy graduates are highly respected a
 | Job Title                    | Description                                                                                                                               | Eligibility                                                                        | Entry Exam / Recruiter                                       |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | Drug Inspector (Central)     | Inspects manufacturing units and ensures quality standards in the [CDSCO](https://cdsco.gov.in)                                           | B.Pharm or M.Pharm. Some states require 18 months of production/testing experience | [UPSC](https://www.upsc.gov.in) (Central) or State PSC exams |
-| Scientific Officer / Analyst | Testing and certifying drug quality in [Central Drug Testing Labs (CDTL)](https://cdsco.gov.in/opencms/opencms/en/About-us/Laboratories/) | M.Pharm (preferred) or B.Pharm with experience                                     | [UPSC](https://www.upsc.gov.in) or Departmental Exams        |
+| Scientific Officer / Analyst | Testing and certifying drug quality in [Central Drug Testing Labs (CDTL)](https://cdsco.gov.in/opencms/opencms/en/About-us/Laboratories/) | M.Pharm (preferred) or B.Pharm with experience                                     | UPSC or Departmental Exams        |
 
 #### 2. Hospital & Clinical Roles (Entry Level)
 
@@ -167,7 +167,7 @@ Central and Indian Government jobs for Pharmacy graduates are highly respected a
 | Railway Pharmacist             | Working in Indian Railway Hospitals. High perks and travel benefits            | B.Pharm or D.Pharm + State Pharmacy Council Registration | [RRB](https://www.rrbcdg.gov.in) Pharmacist Exam (Computer Based Test)  |
 | ESIC/CGHS Pharmacist           | Serving employees in ESI hospitals or Central Govt. Health Scheme dispensaries | B.Pharm or D.Pharm + Registration                        | [ESIC](https://esic.gov.in/) or [SSC](https://ssc.gov.in/)              |
 | DSSSB Pharmacist               | Pharmacist in Delhi Government hospitals and dispensaries                      | D.Pharm or B.Pharm + Registration (Age: 18-27 years)     | [DSSSB](https://dsssb.delhi.gov.in) Pharmacist Exam (CBT)               |
-| Pharmacist (Defense)           | Serving in Army, BSF, ITBP, or Navy hospitals                                  | B.Pharm/D.Pharm. May require physical fitness tests      | [SSC](https://ssc.gov.in/) or direct recruitment by Paramilitary forces |
+| Pharmacist (Defense)           | Serving in Army, BSF, ITBP, or Navy hospitals                                  | B.Pharm/D.Pharm. May require physical fitness tests      | SSC or direct recruitment by Paramilitary forces |
 | AIIMS Pharmacist               | Working in premier medical institutes like AIIMS Delhi/Jodhpur                 | B.Pharm + 1-2 years experience is often required         | [AIIMS exams](https://www.aiimsexams.ac.in) Internal Recruitment (CBT)  |
 | Government Clinical Pharmacist | Patient counseling, medication review, ADR monitoring in govt. hospitals       | Pharm.D / M.Pharm                                        | State PSC / Direct recruitment                                          |
 
@@ -176,27 +176,27 @@ Central and Indian Government jobs for Pharmacy graduates are highly respected a
 | Job Title                       | Description                                                        | Eligibility                                                        | Entry Exam / Recruiter                                                                                                                        |
 | ------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | Scientist / Research Officer    | High-level research in public health, vaccines, and drug discovery | M.Pharm or Ph.D. with a valid GPAT/GATE score                      | [ICMR](https://www.icmr.gov.in), [CSIR](https://www.csir.res.in/en) labs, [DRDO](https://www.drdo.gov.in), or [BARC](https://www.barc.gov.in) |
-| Pharmacovigilance Officer       | Monitoring adverse drug reactions in CDSCO centers                 | B.Pharm/M.Pharm. Strong documentation skills needed                | [CDSCO](https://cdsco.gov.in) / [IPC (Indian Pharmacopoeia Commission)](https://ipc.gov.in)                                                   |
-| Asst. Professor (Govt. College) | Teaching in Government Pharmacy colleges                           | M.Pharm + GPAT/[CSIR-UGC NET](https://csirnet.nta.nic.in) or Ph.D. | [UPSC](https://www.upsc.gov.in) or State PSC (e.g., UPPSC, [MPSC](https://mpsc.gov.in/home))                                                  |
-| Research Scientist (Govt. Labs) | Drug development, formulation research in ICMR, CSIR, NIPER        | M.Pharm / Ph.D.                                                    | [ICMR](https://www.icmr.gov.in), [CSIR](https://www.csir.res.in/en), [NIPER](https://www.niper.gov.in/)                                       |
+| Pharmacovigilance Officer       | Monitoring adverse drug reactions in CDSCO centers                 | B.Pharm/M.Pharm. Strong documentation skills needed                | CDSCO / [IPC (Indian Pharmacopoeia Commission)](https://ipc.gov.in)                                                   |
+| Asst. Professor (Govt. College) | Teaching in Government Pharmacy colleges                           | M.Pharm + GPAT/[CSIR-UGC NET](https://csirnet.nta.nic.in) or Ph.D. | UPSC or State PSC (e.g., UPPSC, [MPSC](https://mpsc.gov.in/home))                                                  |
+| Research Scientist (Govt. Labs) | Drug development, formulation research in ICMR, CSIR, NIPER        | M.Pharm / Ph.D.                                                    | ICMR, CSIR, [NIPER](https://www.niper.gov.in/)                                       |
 
 #### 4. Central Drugs Testing Laboratories (CDTLs)
 
-[CDSCO](https://cdsco.gov.in) operates 7 National Drug Testing Laboratories for quality control of drugs, cosmetics, and medical devices:
+CDSCO operates 7 National Drug Testing Laboratories for quality control of drugs, cosmetics, and medical devices:
 
 | Lab                                                                                 | Location         | Specialization                                        |
 | ----------------------------------------------------------------------------------- | ---------------- | ----------------------------------------------------- |
 | [CDL Kolkata](https://cdsco.gov.in/opencms/opencms/en/Departments/Lab/CDL-Kolkata/) | West Bengal      | Oldest statutory lab for drugs & cosmetics            |
 | [CDTL Mumbai](https://cdsco.gov.in/opencms/opencms/en/Departments/Lab/CDTL-Mumbai/) | Maharashtra      | Drug & cosmetics testing                              |
-| [CDTL Chennai](https://cdsco.gov.in/opencms/opencms/en/About-us/Laboratories/)      | Tamil Nadu       | Drug & cosmetics research and analysis                |
-| [CDTL Hyderabad](https://cdsco.gov.in/opencms/opencms/en/About-us/Laboratories/)    | Telangana        | NABL accredited (ISO/IEC-17025:2017)                  |
+| CDTL Chennai      | Tamil Nadu       | Drug & cosmetics research and analysis                |
+| CDTL Hyderabad    | Telangana        | NABL accredited (ISO/IEC-17025:2017)                  |
 | [CDL Kasauli](https://cdsco.gov.in/opencms/opencms/en/Departments/Lab/CDL_Kasauli/) | Himachal Pradesh | National Control Lab for vaccines & immunobiologicals |
-| [RDTL Chandigarh](https://cdsco.gov.in/opencms/opencms/en/About-us/Laboratories/)   | Chandigarh       | Testing for North Zone states                         |
-| [RDTL Guwahati](https://cdsco.gov.in/opencms/opencms/en/About-us/Laboratories/)     | Assam            | Testing for North Eastern states                      |
+| RDTL Chandigarh   | Chandigarh       | Testing for North Zone states                         |
+| RDTL Guwahati     | Assam            | Testing for North Eastern states                      |
 
 **Roles at CDTLs:**
 
-- Scientific Officer / Analyst — Statutory analysis of drug samples
+- Scientific Officer / Analyst, Statutory analysis of drug samples
 - Quality control testing for imported drugs at ports
 - Appellate authority for drug quality disputes
 
@@ -219,10 +219,14 @@ The [Department of Pharmaceuticals](https://pharmaceuticals.gov.in), Government 
 
 #### 6. Mini Ratna Companies Recruiting Pharmacists
 
+<div style="overflow-x: auto;" markdown="1">
+
 | Company                                             | Category      | Ministry                | Location                   | Products                                                                | Eligibility                    |
 | --------------------------------------------------- | ------------- | ----------------------- | -------------------------- | ----------------------------------------------------------------------- | ------------------------------ |
 | [HLL Lifecare Limited](https://www.lifecarehll.com) | Mini Ratna I  | Health & Family Welfare | Thiruvananthapuram, Kerala | Contraceptives, surgical sutures, blood bags, medical devices, vaccines | D.Pharm/B.Pharm + Registration |
 | [IMPCL](https://impclmohan.nic.in)                  | Mini Ratna II | AYUSH                   | Mohan, Uttarakhand         | Ayurvedic & Unani medicines (656 Ayurvedic, 332 Unani formulations)     | M.Pharm for managerial roles   |
+
+</div>
 
 **HLL Lifecare** recruits pharmacists for [AMRIT Pharmacy outlets](https://www.lifecarehll.com/page/render/reference/Amrit_Pharmacies) and Janasanjeevini Drug Stores at government hospitals across India.
 
@@ -300,24 +304,24 @@ Pharmacists can serve in the Indian Armed Forces through various entry routes. T
 | Salary          | ₹26,900/month (after training) + DA, HRA, allowances                                |
 | Recruitment     | [airmenselection.cdac.in](https://airmenselection.cdac.in)                          |
 
-> **Key Points:** Army & Air Force recruit pharmacists as uniformed personnel (soldiers/airmen) with physical fitness requirements. Navy recruits as civilian employees. M.Pharm is NOT required — D.Pharm/B.Pharm is sufficient. State Pharmacy Council registration is mandatory for all.
+> **Key Points:** Army & Air Force recruit pharmacists as uniformed personnel (soldiers/airmen) with physical fitness requirements. Navy recruits as civilian employees. M.Pharm is NOT required, D.Pharm/B.Pharm is sufficient. State Pharmacy Council registration is mandatory for all.
 {: .prompt-tip }
 
 #### 9. Non-Pharma Government Jobs for B.Pharm Graduates
 
-| Job Role                                                         | 2025 Salary (₹/month) | 2030 Projection (₹/month) | 2035 Projection (₹/month) | Recruitment                                                             |
-| ---------------------------------------------------------------- | --------------------- | ------------------------- | ------------------------- | ----------------------------------------------------------------------- |
-| [Food Safety Officer (FSO)](https://fssai.gov.in/jobs@fssai.php) | ₹45,000 – ₹70,000     | ₹65,000 – ₹1,00,000       | ₹90,000 – ₹1,35,000       | [FSSAI](https://www.fssai.gov.in) / State PSC                           |
-| Tax/Excise/Customs Inspector                                     | ₹45,000 – ₹75,000     | ₹65,000 – ₹1,05,000       | ₹90,000 – ₹1,35,000       | [SSC CGL](https://ssc.gov.in/)                                          |
-| Scientific Analyst / Lab Assistant                               | ₹35,000 – ₹65,000     | ₹50,000 – ₹90,000         | ₹70,000 – ₹1,20,000       | Govt. Labs                                                              |
-| Health/Sanitary Inspector                                        | ₹30,000 – ₹60,000     | ₹45,000 – ₹80,000         | ₹60,000 – ₹1,00,000       | Municipal Corps                                                         |
-| Bank PO/Clerk                                                    | ₹30,000 – ₹60,000     | ₹45,000 – ₹85,000         | ₹65,000 – ₹1,10,000       | [IBPS](https://www.ibps.in)/[SBI](https://sbi.co.in/web/careers)        |
-| Insurance Officer (AAO/ADO)                                      | ₹35,000 – ₹70,000     | ₹50,000 – ₹1,00,000       | ₹70,000 – ₹1,30,000       | [LIC](https://licindia.in/careers), [NIACL](https://www.newindia.co.in) |
-| Teaching (Govt. Polytechnic)                                     | ₹30,000 – ₹60,000     | ₹45,000 – ₹90,000         | ₹65,000 – ₹1,25,000       | State PSC                                                               |
-| State Civil Services                                             | ₹40,000 – ₹1,00,000   | ₹60,000 – ₹1,40,000       | ₹90,000 – ₹2,00,000       | State PSC                                                               |
-| UPSC Civil Services (IAS, IPS)                                   | ₹56,100 – ₹2,50,000   | ₹80,000 – ₹3,00,000+      | ₹1,00,000 – ₹3,50,000+    | [UPSC](https://www.upsc.gov.in)                                         |
+| Job Role                                                         | Typical Entry Salary (₹/month) | Typical Pay Level / Grade | Recruitment                                                             |
+| ---------------------------------------------------------------- | ------------------------------ | ------------------------- | ----------------------------------------------------------------------- |
+| [Food Safety Officer (FSO)](https://fssai.gov.in/jobs@fssai.php) | ₹45,000 – ₹70,000              | Level 6–7 (Group B)       | [FSSAI](https://www.fssai.gov.in) / State PSC                           |
+| Tax/Excise/Customs Inspector                                     | ₹45,000 – ₹75,000              | Level 7 (Group B)         | SSC CGL                                          |
+| Scientific Analyst / Lab Assistant                               | ₹35,000 – ₹65,000              | Level 5–6                 | Govt. Labs                                                              |
+| Health/Sanitary Inspector                                        | ₹30,000 – ₹60,000              | Level 5–6                 | Municipal Corps                                                         |
+| Bank PO/Clerk                                                    | ₹30,000 – ₹60,000              | Clerical / Scale I Officer | [IBPS](https://www.ibps.in)/[SBI](https://sbi.co.in/web/careers)        |
+| Insurance Officer (AAO/ADO)                                      | ₹35,000 – ₹70,000              | Class I Officer           | [LIC](https://licindia.in/careers), [NIACL](https://www.newindia.co.in) |
+| Teaching (Govt. Polytechnic)                                     | ₹30,000 – ₹60,000              | Level 9A / State Scale    | State PSC                                                               |
+| State Civil Services                                             | ₹40,000 – ₹1,00,000            | Group A / B               | State PSC                                                               |
+| UPSC Civil Services (IAS, IPS)                                   | ₹56,100 – ₹2,50,000            | Level 10+ (All India)     | UPSC                                         |
 
-> **Did you know?** B.Pharm graduates are eligible for [SSC CGL (Staff Selection Commission Combined Graduate Level)](https://ssc.gov.in/) exam, which opens doors to Tax Inspector, Excise Inspector, and various Central Government positions!
+> **Did you know?** B.Pharm graduates are eligible for SSC CGL (Staff Selection Commission Combined Graduate Level) exam, which opens doors to Tax Inspector, Excise Inspector, and various Central Government positions!
 {: .prompt-tip }
 
 #### Eligibility Checklist & Exam Pattern
@@ -327,6 +331,8 @@ Pharmacists can serve in the Indian Armed Forces through various entry routes. T
 
 **Exam Structure:** Most exams follow MCQ pattern with Pharmacy (70-80%) and General Aptitude (20-30%).
 
+<div style="overflow-x: auto;" markdown="1">
+
 | Exam             | Duration | Pharmacy Marks | General/Aptitude | Negative Marking |
 | ---------------- | -------- | -------------- | ---------------- | ---------------- |
 | Drug Inspector   | Varies   | Paper 1        | Paper 2 (GK/GS)  | Varies by PSC    |
@@ -334,16 +340,18 @@ Pharmacists can serve in the Indian Armed Forces through various entry routes. T
 | AIIMS Pharmacist | 90 mins  | 80 marks       | 20 marks         | Yes              |
 | RRB Pharmacist   | 90 mins  | 100 MCQs       | Included         | Yes (1/3rd)      |
 
+</div>
+
 > **Pro-Tip:** If you are a B.Pharm student, qualifying for GPAT is highly recommended even for government jobs, as it provides an edge in interviews and is mandatory for research-based roles in labs like CSIR or ICMR.
 {: .prompt-tip }
 
 ### Maharashtra State Government Jobs
 
-In Maharashtra, government jobs for Pharmacy graduates and diploma holders are primarily offered through the [Maharashtra Public Service Commission (MPSC)](https://mpsc.gov.in/home), Zilla Parishad (ZP), and the Directorate of Medical Education and Research [(DMER)](https://dmer.maharashtra.gov.in/english/).
+In Maharashtra, government jobs for Pharmacy graduates and diploma holders are primarily offered through the Maharashtra Public Service Commission (MPSC), Zilla Parishad (ZP), and the Directorate of Medical Education and Research [(DMER)](https://dmer.maharashtra.gov.in/english/).
 
 #### 1. MPSC Drug Inspector (Group B)
 
-This is a prestigious regulatory role within the [Food and Drug Administration (FDA) Maharashtra](https://fdamfg.maharashtra.gov.in). a Degree in Pharmacy or Pharmaceutical Science, or Medicine with specialization in Clinical Pharmacology or Microbiology + Marathi proficiency + (experience in drug manufacture/testing preferred, not mandatory).
+This is a prestigious regulatory role within the [Food and Drug Administration (FDA) Maharashtra](https://fdamfg.maharashtra.gov.in). Eligibility: a Degree in Pharmacy or Pharmaceutical Science, or Medicine with specialization in Clinical Pharmacology or Microbiology, plus Marathi proficiency (experience in drug manufacture or testing is preferred, not mandatory).
 
 #### 2. Zilla Parishad (ZP) Pharmacist
 
@@ -365,7 +373,7 @@ These roles are in government medical colleges and attached hospitals across Mah
 
 | Requirement      | Detail                                                                                                 |
 | ---------------- | ------------------------------------------------------------------------------------------------------ |
-| Registration     | Mandatory registration with the [Maharashtra State Pharmacy Council (MSPC)](https://www.mspcindia.org) |
+| Registration     | Mandatory registration with the Maharashtra State Pharmacy Council (MSPC) |
 | Domicile         | Most permanent state roles require a Maharashtra Domicile Certificate                                  |
 | Marathi Language | Compulsory to have passed Marathi in 10th/12th grade or pass a state language proficiency test         |
 | Age Relaxation   | Standard relaxations: SC/ST/OBC (+5 years), Sportspersons (+5 years), PWD (+7 years)                   |
@@ -461,7 +469,7 @@ flowchart TD
 | ------------------------- | --------------------------- | ------------------------------------------------- | ----------------------------------------------------- |
 | Research & Drug Discovery | M.Pharm / M.S. (Pharm.)     | GPAT / NIPER JEE                                  | NIPER, IIT BHU, CSIR Labs                             |
 | Business & Corporate      | MBA (Pharma)                | CAT / CMAT / NMAT                                 | [NMIMS](https://www.nmims.edu/), Jamia Hamdard, NIPER |
-| Teaching & Academia       | M.Pharm + Ph.D.             | GPAT + [CSIR-UGC NET](https://csirnet.nta.nic.in) | Central Universities, NITs                            |
+| Teaching & Academia       | M.Pharm + Ph.D.             | GPAT + CSIR-UGC NET | Central Universities, NITs                            |
 | Clinical Practice         | Pharm.D / Clinical Pharmacy | GPAT                                              | NIPER, Hospital Training                              |
 | Government & Defense      | D.Pharm / B.Pharm           | RRB / SSC / CEE                                   | Armed Forces, ISRO, Railways, PSUs                    |
 | Forensic Science          | M.Pharm / M.Sc. Forensic    | NFAT / GPAT                                       | [NFSU](https://www.nfsu.ac.in), State FSLs            |
@@ -530,25 +538,25 @@ IIMs do not offer a dedicated "MBA in Pharmaceutical Management" program. Howeve
 
 | Institute                                                  | Course                | Entrance Exam                                                                                                                                                                                                         | Eligibility                                             |
 | ---------------------------------------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| [NIPER (7 centers)](https://www.niper.gov.in)              | MBA (Pharm.)          | [GPAT](https://natboard.edu.in/viewnbeexam?exam=gpat) + [NIPER JEE](https://www.niper.gov.in)                                                                                                                         | B.Pharm with 60% marks                                  |
-| [Jamia Hamdard](https://www.jamiahamdard.ac.in), New Delhi | MBA Pharma            | [CAT](https://iimcat.ac.in)/[CMAT](https://cmat.nta.nic.in)/[MAT](https://mat.aima.in)/[XAT](https://xatonline.in)                                                                                                    | Graduation with 55%                                     |
+| [NIPER (7 centers)](https://www.niper.gov.in)              | MBA (Pharm.)          | [GPAT](https://natboard.edu.in/viewnbeexam?exam=gpat) + NIPER JEE                                                                                                                         | B.Pharm with 60% marks                                  |
+| Jamia Hamdard, New Delhi | MBA Pharma            | CAT/[CMAT](https://cmat.nta.nic.in)/[MAT](https://mat.aima.in)/[XAT](https://xatonline.in)                                                                                                    | Graduation with 55%                                     |
 | [DPSRU](https://dpsru.edu.in), Delhi                       | MBA Pharma Management | [GPAT](https://natboard.edu.in)                                                                                                                                                                                       | B.Pharm with 55%                                        |
-| [IIHMR University](https://www.iihmr.edu.in), Jaipur       | MBA Pharma Management | [CAT](https://iimcat.ac.in)/[MAT](https://mat.aima.in)/[CMAT](https://cmat.nta.nic.in)/[ATMA](https://www.atmaaims.com)/[XAT](https://xatonline.in)/[GPAT](https://natboard.edu.in/viewnbeexam?exam=gpat)/IIHMR-U MAT | Graduation with 50% (Pharmacy/Science/Biotech/Medicine) |
-| [PUMBA](https://www.pumba.in), Pune                        | MBA Pharma-Biotech    | [ATMA](https://www.atmaaims.com) only                                                                                                                                                                                 | B.Pharm with 50% (45% for reserved from Maharashtra)    |
-| [JMI (Jamia Millia Islamia)](https://www.jmi.ac.in), Delhi | MBA                   | [CAT](https://iimcat.ac.in)/[CMAT](https://cmat.nta.nic.in)                                                                                                                                                           | Graduation with 50%                                     |
+| [IIHMR University](https://www.iihmr.edu.in), Jaipur       | MBA Pharma Management | CAT/MAT/CMAT/[ATMA](https://www.atmaaims.com)/XAT/GPAT/IIHMR-U MAT | Graduation with 50% (Pharmacy/Science/Biotech/Medicine) |
+| [PUMBA](https://www.pumba.in), Pune                        | MBA Pharma-Biotech    | ATMA only                                                                                                                                                                                 | B.Pharm with 50% (45% for reserved from Maharashtra)    |
+| [JMI (Jamia Millia Islamia)](https://www.jmi.ac.in), Delhi | MBA                   | CAT/CMAT                                                                                                                                                           | Graduation with 50%                                     |
 
 **Private Institutes**
 
 | Institute                                                             | Course                    | Entrance Exam                                                                                                      | Eligibility         |
 | --------------------------------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------- |
-| [NMIMS](https://www.nmims.edu/), Mumbai                               | MBA Pharma Management     | [NMAT](https://www.nmat.org)                                                                                       | Graduation with 50% |
-| [SIES College](https://www.siescoms.edu), Navi Mumbai                 | PGDM Pharma/Biotech       | [CAT](https://iimcat.ac.in)/[CMAT](https://cmat.nta.nic.in)/[MAT](https://mat.aima.in)/[XAT](https://xatonline.in) | Graduation with 50% |
-| [Shoolini University](https://www.shooliniuniversity.com), Himachal   | MBA Pharma                | [MAT](https://mat.aima.in)/[CAT](https://iimcat.ac.in)/HPCET                                                       | Graduation with 50% |
-| [Chitkara University](https://www.chitkarauniversity.edu.in/), Punjab | MBA Pharma Management     | [CAT](https://iimcat.ac.in)/[MAT](https://mat.aima.in)                                                             | Graduation with 50% |
+| NMIMS, Mumbai                               | MBA Pharma Management     | [NMAT](https://www.nmat.org)                                                                                       | Graduation with 50% |
+| [SIES College](https://www.siescoms.edu), Navi Mumbai                 | PGDM Pharma/Biotech       | CAT/CMAT/MAT/XAT | Graduation with 50% |
+| [Shoolini University](https://www.shooliniuniversity.com), Himachal   | MBA Pharma                | MAT/CAT/HPCET                                                       | Graduation with 50% |
+| [Chitkara University](https://www.chitkarauniversity.edu.in/), Punjab | MBA Pharma Management     | CAT/MAT                                                             | Graduation with 50% |
 | [SIHS (Symbiosis)](https://www.sihspune.org), Pune                    | MBA Hospital & Healthcare | [SNAP](https://www.snaptest.org)                                                                                   | Graduation with 50% |
-| [Amity University](https://www.amity.edu), Noida                      | MBA Biotechnology         | [CAT](https://iimcat.ac.in)/[MAT](https://mat.aima.in)                                                             | Graduation with 50% |
+| [Amity University](https://www.amity.edu), Noida                      | MBA Biotechnology         | CAT/MAT                                                             | Graduation with 50% |
 
-> **Top Recruiters for MBA Pharma:** [Abbott](https://www.abbott.co.in), [Cipla](https://www.cipla.com), [Sun Pharma](https://www.sunpharma.com), [Dr. Reddy's](https://www.drreddys.com), [Glenmark](https://www.glenmarkpharma.com), Accenture, Deloitte, PwC, ZS Associates, Fortis
+> **Top Recruiters for MBA Pharma:** Abbott, Cipla, Sun Pharma, Dr. Reddy's, Glenmark, Accenture, Deloitte, PwC, ZS Associates, Fortis
 {: .prompt-info }
 
 #### 3. Admission Procedure & Entrance Exams
@@ -557,21 +565,21 @@ The admission process generally involves three stages: **Entrance Exam → Group
 
 **Specialized Pharma Entrance Exams**
 
-- **[NIPER JEE](https://www.niper.gov.in):** Required for all NIPER institutes. You must qualify [GPAT](https://natboard.edu.in) first to be eligible
-- **[NMAT](https://www.nmat.org):** Required specifically for NMIMS (Mumbai/Hyderabad)
-- **[IIHMR-U MAT](https://www.iihmr.edu.in):** Institute-specific test for candidates without other scores
+- **NIPER JEE:** Required for all NIPER institutes. You must qualify GPAT first to be eligible
+- **NMAT:** Required specifically for NMIMS (Mumbai/Hyderabad)
+- **IIHMR-U MAT:** Institute-specific test for candidates without other scores
 
 **Common Management Entrance Tests (CETs)**
 
 | Exam                                       | Full Form                            | Accepted By                                     |
 | ------------------------------------------ | ------------------------------------ | ----------------------------------------------- |
-| [CAT](https://iimcat.ac.in)                | Common Admission Test                | Jamia Hamdard, IIHMR, JMI, most institutes      |
-| [CMAT](https://cmat.nta.nic.in)            | Common Management Admission Test     | Jamia Hamdard, IIHMR, SIES, most AICTE colleges |
-| [MAT](https://mat.aima.in)                 | Management Aptitude Test             | IIHMR, Chitkara, Shoolini, private B-schools    |
-| [XAT](https://xatonline.in)                | Xavier Aptitude Test                 | Jamia Hamdard, IIHMR, SIES                      |
-| [ATMA](https://www.atmaaims.com)           | AIMS Test for Management Admissions  | PUMBA (mandatory), IIHMR                        |
-| [MAH MBA CET](https://cetcell.mahacet.org) | Maharashtra MBA Common Entrance Test | SIES, Maharashtra institutes                    |
-| [GPAT](https://natboard.edu.in)            | Graduate Pharmacy Aptitude Test      | NIPER (mandatory), DPSRU, IIHMR                 |
+| CAT                | Common Admission Test                | Jamia Hamdard, IIHMR, JMI, most institutes      |
+| CMAT            | Common Management Admission Test     | Jamia Hamdard, IIHMR, SIES, most AICTE colleges |
+| MAT                 | Management Aptitude Test             | IIHMR, Chitkara, Shoolini, private B-schools    |
+| XAT                | Xavier Aptitude Test                 | Jamia Hamdard, IIHMR, SIES                      |
+| ATMA           | AIMS Test for Management Admissions  | PUMBA (mandatory), IIHMR                        |
+| MAH MBA CET | Maharashtra MBA Common Entrance Test | SIES, Maharashtra institutes                    |
+| GPAT            | Graduate Pharmacy Aptitude Test      | NIPER (mandatory), DPSRU, IIHMR                 |
 
 #### 4. Eligibility Criteria
 
@@ -605,7 +613,7 @@ The admission process generally involves three stages: **Entrance Exam → Group
 | MPH (Nutrition)                               | 2 years  | Health Science Graduates including **B.Pharm** + B.Sc. with relevant subjects                                                                                                               | MUHS Regional Centre, Pune |
 | Master of Health Professions Education (MHPE) | 2 years  | Health Science Graduates                                                                                                                                                                    | MUHS Nashik                |
 
-**Admission:** Based on MUHS entrance exam + Interview. Apply online at [muhs.ac.in](https://www.muhs.ac.in)
+**Admission:** Based on MUHS entrance exam + Interview. Apply online at muhs.ac.in
 
 **Career Opportunities:**
 
@@ -616,7 +624,7 @@ The admission process generally involves three stages: **Entrance Exam → Group
 - Health Policy Analyst
 - Clinical Research Manager
 
-> **Good News for B.Pharm Graduates:** All three major MUHS courses — M.Sc. Pharmaceutical Medicine, MBA (Healthcare Administration), and MPH — accept B.Pharm graduates! M.Sc. Pharmaceutical Medicine is particularly relevant as it focuses on drug development, clinical trials, and pharmacovigilance.
+> **Good News for B.Pharm Graduates:** All three major MUHS courses (M.Sc. Pharmaceutical Medicine, MBA (Healthcare Administration), and MPH) accept B.Pharm graduates! M.Sc. Pharmaceutical Medicine is particularly relevant as it focuses on drug development, clinical trials, and pharmacovigilance.
 {: .prompt-tip }
 
 ### Distance & Online Learning
@@ -692,9 +700,9 @@ B.Pharm graduates can pursue a 3-year LLB from any recognized law college.
 
 **Entrance Exams:**
 
-- [CLAT (Common Law Admission Test)](https://consortiumofnlus.ac.in) — For 25 National Law Universities
-- [AILET](https://nludelhi.ac.in) — For NLU Delhi
-- [LSAT India](https://www.lsac.org/lsat) — For private law schools
+- [CLAT (Common Law Admission Test)](https://consortiumofnlus.ac.in) (For 25 National Law Universities)
+- [AILET](https://nludelhi.ac.in) (For NLU Delhi)
+- [LSAT India](https://www.lsac.org/lsat) (For private law schools)
 - State-level Law CETs
 
 **Career Options after B.Pharm + LLB:**
@@ -708,7 +716,7 @@ B.Pharm graduates can pursue a 3-year LLB from any recognized law college.
 
 #### 2. Patent Agent (Without LLB)
 
-B.Pharm graduates are directly eligible to become Patent Agents without needing an LLB degree — this is a major advantage!
+B.Pharm graduates are directly eligible to become Patent Agents without needing an LLB degree, this is a major advantage!
 
 **Eligibility:** B.Pharm/M.Pharm degree from recognized university + Indian citizenship
 
@@ -748,7 +756,7 @@ B.Pharm graduates are directly eligible to become Patent Agents without needing 
 | Institute                                                                                        | Location      | Course                               |
 | ------------------------------------------------------------------------------------------------ | ------------- | ------------------------------------ |
 | [RGNIIPM (Rajiv Gandhi National Institute of IP Management)](https://ipindia.gov.in/rgniipm.htm) | Nagpur        | PG Diploma in IPR, Training programs |
-| [IGMPI (Indo-German Training Centre)](https://www.igmpi.ac.in)                                   | Greater Noida | PG Diploma in IPR (PGDIPR)           |
+| IGMPI (Indo-German Training Centre)                                   | Greater Noida | PG Diploma in IPR (PGDIPR)           |
 | [TIFAC](https://www.tifac.org.in)                                                                | Delhi         | IPR Training, Patent Search          |
 | [IPAI (Institute of Patent Attorneys India)](https://www.ipaindia.co.in)                         | Delhi         | Patent Agent Exam Preparation        |
 
@@ -759,15 +767,15 @@ B.Pharm graduates are directly eligible to become Patent Agents without needing 
 | [WIPO Academy](https://www.wipo.int/portal/en/index.html) | DL courses in IP (Free)        | 2-10 weeks |
 | [NLSIU PACE](https://pace.nls.ac.in)                      | PG Diploma in IPR Law (Online) | 1 year     |
 | [SCDL Pune](https://symbiosisonlinemba.ssodl.edu.in/)     | Certificate in IPR             | 6 months   |
-| [IGNOU](https://ignouadmission.samarth.edu.in)            | PG Diploma in IPR              | 1 year     |
+| IGNOU            | PG Diploma in IPR              | 1 year     |
 
 **Patent Agent Exam Preparation Institutes**
 
 | Institute                                                                | Institute                                                               | Institute                                             |
 | ------------------------------------------------------------------------ | ----------------------------------------------------------------------- | ----------------------------------------------------- |
-| [IPAI (Institute of Patent Attorneys India)](https://www.ipaindia.co.in) | [IIPRD (Indian Institute of Patent & Trademark)](https://www.iiprd.com) | [GIIP (Global Institute of IP)](https://giipinfo.com) |
+| IPAI (Institute of Patent Attorneys India) | [IIPRD (Indian Institute of Patent & Trademark)](https://www.iiprd.com) | [GIIP (Global Institute of IP)](https://giipinfo.com) |
 
-> **Best for B.Pharm:** IIT Kharagpur, IGMPI, RGNIIPM focus on technical IP. WIPO Academy and NPTEL offer free online courses. Patent Agent Exam doesn't require LLB — B.Pharm is directly eligible!
+> **Best for B.Pharm:** IIT Kharagpur, IGMPI, RGNIIPM focus on technical IP. WIPO Academy and NPTEL offer free online courses. Patent Agent Exam doesn't require LLB, B.Pharm is directly eligible!
 {: .prompt-tip }
 
 #### 4. Regulatory Affairs & Drug Law
@@ -775,13 +783,13 @@ B.Pharm graduates are directly eligible to become Patent Agents without needing 
 **Roles:**
 
 - Drug Regulatory Affairs Officer
-- [CDSCO](https://cdsco.gov.in) Compliance Specialist
+- CDSCO Compliance Specialist
 - Medical Device Regulatory Specialist
 - Pharmacovigilance & Legal Compliance Officer
 
 **Courses:**
 
-- PG Diploma in Regulatory Affairs — [NIPER](https://www.niper.gov.in), [IGMPI](https://www.igmpi.ac.in)
+- PG Diploma in Regulatory Affairs, NIPER, IGMPI
 - M.Pharm in Regulatory Affairs
 
 #### 5. Career Paths in Law & IPR
@@ -790,9 +798,9 @@ B.Pharm graduates are directly eligible to become Patent Agents without needing 
 | ------------------------ | ---------------------------- | --------------------------------------------------------------------------------- |
 | Patent Agent             | B.Pharm + Patent Agent Exam  | Law firms, Pharma R&D, IP consultancies                                           |
 | Pharma Lawyer            | B.Pharm + LLB                | Pharma companies, Corporate law firms                                             |
-| IPR Specialist           | B.Pharm + IPR Diploma/LLM    | [Cipla](https://www.cipla.com), [Sun Pharma](https://www.sunpharma.com), IP firms |
-| Regulatory Affairs       | B.Pharm + PG Diploma/M.Pharm | [CDSCO](https://cdsco.gov.in), Pharma MNCs                                        |
-| Drug Inspector           | B.Pharm + UPSC/State PSC     | [FDA](https://fdamfg.maharashtra.gov.in), State Drug Control                      |
+| IPR Specialist           | B.Pharm + IPR Diploma/LLM    | Cipla, Sun Pharma, IP firms |
+| Regulatory Affairs       | B.Pharm + PG Diploma/M.Pharm | CDSCO, Pharma MNCs                                        |
+| Drug Inspector           | B.Pharm + UPSC/State PSC     | FDA, State Drug Control                      |
 | Legal Compliance Officer | B.Pharm + LLB/IPR course     | Pharma companies, CROs                                                            |
 
 > **Unique Advantage:** Very few lawyers understand pharmaceutical science. B.Pharm + Law/IPR is a rare combination that commands premium salaries in the pharma industry.
@@ -806,7 +814,7 @@ GPAT (Graduate Pharmacy Aptitude Test) is the gateway to M.Pharm admissions in g
 
 | Aspect                | Details                                                                               |
 | --------------------- | ------------------------------------------------------------------------------------- |
-| Conducting Body       | [NBEMS (National Board of Examinations in Medical Sciences)](https://natboard.edu.in) |
+| Conducting Body       | NBEMS (National Board of Examinations in Medical Sciences) |
 | Mode                  | Computer Based Test (CBT)                                                             |
 | Duration              | 3 Hours                                                                               |
 | Questions             | 125 MCQs                                                                              |
@@ -819,18 +827,18 @@ GPAT (Graduate Pharmacy Aptitude Test) is the gateway to M.Pharm admissions in g
 **Month 1-2: Foundation Building**
 
 - Complete Pharmaceutics (Physical Pharmacy, Biopharmaceutics, Dosage Forms)
-- Focus on numerical problems — they're scoring
+- Focus on numerical problems, they're scoring
 - Make formula sheets for quick revision
 
 **Month 3-4: Core Subjects**
 
-- Pharmacology — focus on drug classifications, mechanisms, side effects
-- Pharmaceutical Chemistry — SAR, drug synthesis, named reactions
-- Pharmacognosy — biological sources, chemical constituents, uses
+- Pharmacology, focus on drug classifications, mechanisms, side effects
+- Pharmaceutical Chemistry, SAR, drug synthesis, named reactions
+- Pharmacognosy, biological sources, chemical constituents, uses
 
 **Month 5: Analysis & Revision**
 
-- Pharmaceutical Analysis — instrumental techniques (HPLC, UV, IR, NMR)
+- Pharmaceutical Analysis, instrumental techniques (HPLC, UV, IR, NMR)
 - Revise weak areas using short notes
 - Start solving previous year papers (2018-2025)
 
@@ -908,30 +916,34 @@ Detailed preparation strategies for GATE and NIPER JEE are covered in their resp
 
 ### Quick Comparison: Which Institute is Right for You?
 
+<div style="overflow-x: auto;" markdown="1">
+
 | Factor                | NIPER                          | IITs                        | NITs                           | AIIMS                             | Central Universities (GAT-B)  | CSIR Labs                                         | IISc Bangalore                 | IISERs                         | DAE (BARC/TIFR)               | NFSU Gandhinagar            | NIFTEM                        | ITRA Jamnagar              |
 | --------------------- | ------------------------------ | --------------------------- | ------------------------------ | --------------------------------- | ----------------------------- | ------------------------------------------------- | ------------------------------ | ------------------------------ | ----------------------------- | --------------------------- | ----------------------------- | -------------------------- |
 | **Focus**             | Pure Pharmacy                  | Engineering + Pharma        | Biotechnology                  | Medical Sciences                  | Biotechnology / Life Sciences | Drug Discovery, Toxicology                        | Life Sciences, Chemistry       | Basic Sciences Research        | Nuclear Science, Biology      | Forensic Sciences           | Food Technology               | Ayurveda & Herbal Medicine |
 | **Best For**          | Drug Research, Pharma Industry | Biomedical Engineering, R&D | Bioprocess, Industrial Biotech | Clinical Research, Medical Pharma | Research, Academia            | Pharma R&D, Drug Development                      | Fundamental Research, Academia | Fundamental Research, Academia | Radiopharmacy, Neuroscience   | Forensic Pharmacy, FSL Jobs | Food Industry, Nutraceuticals | AYUSH Industry, Herbal R&D |
-| **Entrance Exam**     | GPAT + NIPER JEE               | GATE (BT/XL)                | GATE (BT/XL)                   | INI-CET / AIIMS Exam              | GAT-B                         | [CSIR-UGC NET](https://csirnet.nta.nic.in) / GATE | JAM / GATE                     | JAM/GATE/IISER Test            | OCES/TIFR-GS/JGEEBILS         | Merit / CUET-PG             | GATE + CCMT / CAT             | ITRA Entrance              |
+| **Entrance Exam**     | GPAT + NIPER JEE               | GATE (BT/XL)                | GATE (BT/XL)                   | INI-CET / AIIMS Exam              | GAT-B                         | CSIR-UGC NET / GATE | JAM / GATE                     | JAM/GATE/IISER Test            | OCES/TIFR-GS/JGEEBILS         | Merit / CUET-PG             | GATE + CCMT / CAT             | ITRA Entrance              |
 | **B.Pharm Eligible?** | Yes                            | Yes (some programs)         | Yes (some programs)            | Yes                               | Yes                           | Yes (JRF/Project)                                 | Yes                            | Yes                            | Limited (TIFR: Yes, BARC: No) | Yes                         | Yes (M.Tech needs GATE)       | Yes (for Ph.D.)            |
 | **Stipend**           | ₹12,400/month                  | ₹12,400/month               | ₹12,400/month                  | ₹31,000/month (JRF)               | Varies                        | ₹37,000/month (JRF)                               | ₹37,000/month (Ph.D. only)     | ₹37,000/month (JRF)            | ₹37,000-74,000/month          | Varies                      | ₹12,400/month (M.Tech)        | Varies                     |
 | **Placement**         | 85-95%                         | 90%+                        | 80-90%                         | Hospital/Research                 | Academia/Research             | Research/Academia                                 | Academia/Research              | Academia/Research              | Govt. Scientific Officer      | FSL, Crime Labs, Govt.      | Food Industry, QC             | AYUSH Companies, Govt.     |
 | **No. of Institutes** | 7                              | 23 (6 relevant)             | 31 (5 relevant)                | 23                                | 15+                           | 37 (7 pharma-relevant)                            | 1                              | 7                              | 6 DAE + 8 TIFR centers        | 1 (+ campuses)              | 2 (Kundli, Thanjavur)         | 1                          |
 
+</div>
+
 > **Which exam should you prioritize?**
 >
-> - **[GPAT](https://natboard.edu.in)** — Required for NIPER, some IITs, and many private colleges
-> - **[GATE (BT/XL)](https://gate.iitk.ac.in)** — Required for IITs, NITs, IISERs, BARC OCES, and provides better stipend options
-> - **[GAT-B](https://rcb.res.in/DBTPG/)** — For Central Universities offering M.Sc. Biotechnology
-> - **[INI-CET](https://aiimsexams.ac.in)** — For AIIMS and other medical institutes
-> - **[JAM-BT](https://jam.iitd.ac.in)** — For IISc, IISERs Integrated PhD programs
-> - **[JGEEBILS (Joint Graduate Entrance Examination for Biology & Interdisciplinary Life Sciences)](https://www.ncbs.res.in/academic/admissions-JGEEBILS)** — For NCBS, InStem, TIFR (Biology)
-> - **[BARC OCES](https://www.barc.gov.in/careers/officers.html)** — For DAE Scientific Officer (requires M.Sc. after B.Pharm)
+> - **GPAT**: Required for NIPER, some IITs, and many private colleges
+> - **[GATE (BT/XL)](https://gate.iitk.ac.in)**, Required for IITs, NITs, IISERs, BARC OCES, and provides better stipend options
+> - **[GAT-B](https://rcb.res.in/DBTPG/)**, For Central Universities offering M.Sc. Biotechnology
+> - **[INI-CET](https://aiimsexams.ac.in)**, For AIIMS and other medical institutes
+> - **[JAM-BT](https://jam.iitd.ac.in)**, For IISc, IISERs Integrated PhD programs
+> - **[JGEEBILS (Joint Graduate Entrance Examination for Biology & Interdisciplinary Life Sciences)](https://www.ncbs.res.in/academic/admissions-JGEEBILS)**, For NCBS, InStem, TIFR (Biology)
+> - **[BARC OCES](https://www.barc.gov.in/careers/officers.html)**, For DAE Scientific Officer (requires M.Sc. after B.Pharm)
 {: .prompt-tip }
 
 ### NIPER (7 Centers)
 
-[NIPER JEE](https://www.niper.gov.in/niperjee2025/) (Joint Entrance Examination) is a national-level entrance exam conducted by the National Institutes of Pharmaceutical Education and Research (NIPERs). These are "[Institutes of National Importance](https://www.education.gov.in/en/institutions-national-importance)" under the Ministry of Chemicals and Fertilizers, specifically designed to provide high-level education and research in pharmaceutical sciences.
+NIPER JEE (Joint Entrance Examination) is a national-level entrance exam conducted by the National Institutes of Pharmaceutical Education and Research (NIPERs). These are "[Institutes of National Importance](https://www.education.gov.in/en/institutions-national-importance)" under the Ministry of Chemicals and Fertilizers, specifically designed to provide high-level education and research in pharmaceutical sciences.
 
 #### NIPER Centers in India
 
@@ -939,7 +951,7 @@ There are currently 7 NIPER centers across India:
 
 | NIPER                                                       | NIPER                                                         | NIPER                                                  | NIPER                                                    |
 | ----------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------- |
-| [NIPER Mohali](https://www.niper.gov.in), Punjab (Flagship) | [NIPER Hyderabad](https://www.niperhyd.ac.in), Telangana      | [NIPER Ahmedabad](https://www.niperahm.ac.in), Gujarat | [NIPER Raebareli](https://www.niperraebareli.edu.in), UP |
+| NIPER Mohali, Punjab (Flagship) | [NIPER Hyderabad](https://www.niperhyd.ac.in), Telangana      | [NIPER Ahmedabad](https://www.niperahm.ac.in), Gujarat | [NIPER Raebareli](https://www.niperraebareli.edu.in), UP |
 | [NIPER Guwahati](https://www.niperguwahati.ac.in), Assam    | [NIPER Kolkata](https://www.niperkolkata.edu.in), West Bengal | [NIPER Hajipur](https://www.niperhajipur.ac.in), Bihar |                                                          |
 
 #### Courses Offered After D.Pharm, B.Pharm, or M.Pharm
@@ -969,7 +981,7 @@ If you already hold a Master's degree (M.S. Pharm, M.Pharm, or M.Tech Pharm), yo
 #### Eligibility & Admission Procedure
 
 - **Qualification:** For Masters, you need a B.Pharm with at least 60% marks (55% for SC/ST)
-- **Mandatory Exam:** A valid GPAT/GATE/[CSIR-UGC NET](https://csirnet.nta.nic.in) score is required for most programs (except for MBBS/B.V.Sc. candidates applying for specific M.S. branches)
+- **Mandatory Exam:** A valid GPAT score is required for B.Pharm graduates applying to Master's programs (GATE or CSIR-UGC NET applies to eligible allied/M.Tech or Ph.D. tracks, and MBBS/B.V.Sc. candidates have separate exemptions for specific M.S. branches)
 
 **NIPER JEE Exam Pattern:**
 
@@ -992,7 +1004,7 @@ NIPER JEE is conducted after GPAT qualification. It's more competitive than GPAT
 
 | Aspect          | Details                                  |
 | --------------- | ---------------------------------------- |
-| Conducting Body | [NIPER Mohali](https://www.niper.gov.in) |
+| Conducting Body | NIPER Mohali |
 | Prerequisite    | Valid GPAT score                         |
 | Mode            | Computer Based Test (CBT)                |
 | Duration        | 2 Hours                                  |
@@ -1016,7 +1028,7 @@ NIPER JEE is conducted after GPAT qualification. It's more competitive than GPAT
 **Week 1-2: Analyze & Plan**
 
 - Check your GPAT weak areas
-- NIPER JEE is faster-paced — practice speed
+- NIPER JEE is faster-paced, practice speed
 - Focus on application-based questions
 
 **Week 3-4: Deep Dive**
@@ -1047,7 +1059,7 @@ NIPER JEE is conducted after GPAT qualification. It's more competitive than GPAT
 | Pharmacognosy    | Marker compounds, Standardization, WHO guidelines for herbal drugs           |
 | Analysis         | Method validation (ICH guidelines), Bioanalytical methods, Stability testing |
 
-> **Speed Tip:** In NIPER JEE, you have only 36 seconds per question. Don't get stuck — mark for review and move on. Attempt all questions since there's no negative marking!
+> **Speed Tip:** In NIPER JEE, you have only 36 seconds per question. Don't get stuck, mark for review and move on. Attempt all questions since there's no negative marking!
 {: .prompt-tip }
 
 ### IITs (23 Institutes)
@@ -1060,7 +1072,7 @@ There are 23 IITs across India. The 6 IITs offering B.Pharm-relevant courses are
 
 | IIT                                       | IIT                                           | IIT                                         | IIT                                      |
 | ----------------------------------------- | --------------------------------------------- | ------------------------------------------- | ---------------------------------------- |
-| [IIT Kharagpur](https://www.iitkgp.ac.in) | [IIT Kanpur](https://www.iitk.ac.in)          | [IIT Guwahati](https://www.iitg.ac.in)      | [IIT Roorkee](https://www.iitr.ac.in)    |
+| IIT Kharagpur | [IIT Kanpur](https://www.iitk.ac.in)          | [IIT Guwahati](https://www.iitg.ac.in)      | [IIT Roorkee](https://www.iitr.ac.in)    |
 | [IIT Jodhpur](https://www.iitj.ac.in)     | [IIT Patna](https://www.iitp.ac.in)           | [IIT Bhubaneswar](https://www.iitbbs.ac.in) | [IIT Ropar](https://www.iitrpr.ac.in)    |
 | [IIT Indore](https://www.iiti.ac.in)      | [IIT Mandi](https://www.iitmandi.ac.in)       | [IIT Gandhinagar](https://www.iitgn.ac.in)  | [IIT Palakkad](https://www.iitpkd.ac.in) |
 | [IIT Tirupati](https://www.iittp.ac.in)   | [IIT Dhanbad (ISM)](https://www.iitism.ac.in) | [IIT Goa](https://www.iitgoa.ac.in)         | [IIT Jammu](https://www.iitjammu.ac.in)  |
@@ -1078,17 +1090,17 @@ B.Pharm graduates can apply for M.Tech programs, which are usually 2 years. Most
 | [IIT Bombay](https://www.iitb.ac.in)                    | M.Tech Biomedical Engineering      | Open to B.Pharm graduates with a valid GATE score. Requires 60% marks in B.Pharm                                                      |
 | [IIT Delhi](https://www.iitd.ac.in)                     | M.Tech Biomedical Engineering      | Eligibility includes B.Pharm. Admission is often based on GATE/GPAT scores + interview                                                |
 | [IIT Hyderabad](https://www.iith.ac.in)                 | M.Tech Medical Biotechnology       | Specifically lists B.Pharm as an eligible degree. Focuses on therapeutics and clinical genomics                                       |
-| [IIT Madras](https://www.iitm.ac.in)                    | M.Tech Bioprocess Engineering      | Interdisciplinary course accepting B.Pharm candidates with GATE (BT/XL) scores                                                        |
+| IIT Madras                    | M.Tech Bioprocess Engineering      | Interdisciplinary course accepting B.Pharm candidates with GATE (BT/XL) scores                                                        |
 | [IIT Bhilai](https://www.iitbhilai.ac.in)               | M.Tech Bioengineering              | Lists B.Pharm (4 years) with 60% marks as a qualifying degree                                                                         |
 
 #### 2. Courses after M.Pharm (Masters to Doctorate)
 
 If you have an M.Pharm, your primary path in an IIT is a Ph.D., which allows you to conduct high-end research in drug delivery, drug discovery, or medical devices.
 
-- **Ph.D. in Pharmaceutical Engineering & Technology ([IIT BHU](https://www.iitbhu.ac.in/dept/phe)):** Direct research in core pharmacy areas
-- **Ph.D. in Biosciences & Bioengineering:** Available at [IIT Bombay](https://www.iitb.ac.in), [IIT Kanpur](https://www.iitk.ac.in), [IIT Guwahati](https://www.iitg.ac.in), and [IIT Roorkee](https://www.iitr.ac.in). Topics include cancer research, nanotechnology, and bioinformatics
+- **Ph.D. in Pharmaceutical Engineering & Technology (IIT BHU):** Direct research in core pharmacy areas
+- **Ph.D. in Biosciences & Bioengineering:** Available at IIT Bombay, IIT Kanpur, IIT Guwahati, and IIT Roorkee. Topics include cancer research, nanotechnology, and bioinformatics
 - **Ph.D. in Chemistry (Medicinal Chemistry):** Many M.Pharm (Pharmaceutical Chemistry) students join the Chemistry departments for drug synthesis research
-- **M.S. (Research):** Some IITs (like [IIT Delhi](https://www.iitd.ac.in)) offer M.S. (R) in Biological Sciences, which is a research-intensive master's degree often leading to a Ph.D.
+- **M.S. (Research):** Some IITs (like IIT Delhi) offer M.S. (R) in Biological Sciences, which is a research-intensive master's degree often leading to a Ph.D.
 
 #### 3. Strategic Career Paths
 
@@ -1109,8 +1121,8 @@ GATE opens doors to IITs, NITs, PSUs, and provides better stipends than GPAT. B.
 
 | Paper         | Code | Best For                | Pharmacy Relevance                          |
 | ------------- | ---- | ----------------------- | ------------------------------------------- |
-| Biotechnology | BT   | IITs, NITs, BARC        | High — covers molecular biology, bioprocess |
-| Life Sciences | XL   | IISc, IISERs, CSIR labs | High — covers biochemistry, microbiology    |
+| Biotechnology | BT   | IITs, NITs, BARC        | High: covers molecular biology, bioprocess |
+| Life Sciences | XL   | IISc, IISERs, CSIR labs | High: covers biochemistry, microbiology    |
 
 **GATE XL Exam Pattern:**
 
@@ -1140,25 +1152,25 @@ GATE opens doors to IITs, NITs, PSUs, and provides better stipends than GPAT. B.
 
 **Phase 2 (Month 4-5): Core Topics**
 
-- Bioprocess Engineering — fermentation, downstream processing
-- Immunology — antibodies, vaccines, immune responses
-- Recombinant DNA Technology — cloning, PCR, sequencing
+- Bioprocess Engineering, fermentation, downstream processing
+- Immunology, antibodies, vaccines, immune responses
+- Recombinant DNA Technology, cloning, PCR, sequencing
 
 **Phase 3 (Month 6-8): Practice & Revision**
 
 - Solve GATE previous papers (2015-2025)
 - Attempt topic-wise tests on GATE Overflow
-- Focus on Numerical Ability — it's scoring
+- Focus on Numerical Ability, it's scoring
 
 **High-Yield Topics for GATE BT/XL:**
 
 | Topic                  | Why Important                                                        |
 | ---------------------- | -------------------------------------------------------------------- |
-| Molecular Biology      | Central dogma, replication, transcription, translation — 15-20 marks |
-| Bioprocess Engineering | Fermentation kinetics, bioreactor design — 10-15 marks               |
-| Immunology             | Antibody structure, vaccines, hypersensitivity — 8-10 marks          |
-| Genetics               | Mendelian genetics, linkage, mutations — 8-10 marks                  |
-| Biochemistry           | Enzyme kinetics, metabolism, vitamins — 10-12 marks                  |
+| Molecular Biology      | Central dogma, replication, transcription, translation: 15-20 marks |
+| Bioprocess Engineering | Fermentation kinetics, bioreactor design: 10-15 marks               |
+| Immunology             | Antibody structure, vaccines, hypersensitivity: 8-10 marks          |
+| Genetics               | Mendelian genetics, linkage, mutations: 8-10 marks                  |
+| Biochemistry           | Enzyme kinetics, metabolism, vitamins: 10-12 marks                  |
 
 > **GATE vs GPAT:** GATE score is valid for 3 years (vs GPAT's 3 years). GATE provides ₹12,400/month stipend at IITs/NITs, while GPAT provides the same only at select colleges. For PSU jobs (ONGC, IOCL, GAIL), only GATE is accepted.
 {: .prompt-info }
@@ -1167,7 +1179,7 @@ GATE opens doors to IITs, NITs, PSUs, and provides better stipends than GPAT. B.
 
 | Resource                                 | Type            | Best For                      |
 | ---------------------------------------- | --------------- | ----------------------------- |
-| [NPTEL](https://nptel.ac.in)             | Video Lectures  | Bioprocess, Molecular Biology |
+| NPTEL             | Video Lectures  | Bioprocess, Molecular Biology |
 | [GATE Overflow](https://gateoverflow.in) | Previous Papers | Practice & Discussion         |
 | Lehninger Principles of Biochemistry     | Book            | Biochemistry                  |
 | Molecular Biology of the Cell (Alberts)  | Book            | Molecular Biology             |
@@ -1212,7 +1224,7 @@ B.Pharm graduates can transition into engineering and technology roles through M
 
 M.Pharm graduates are highly sought after in NITs for Ph.D. programs because of their strong background in drug chemistry and pharmacology.
 
-- **Ph.D. in Biotechnology/Bio-Engineering:** Available at [NIT Rourkela](https://www.nitrkl.ac.in), [NIT Warangal](https://www.nitw.ac.in), and [NIT Bhopal (MANIT)](https://www.manit.ac.in). Research areas include Targeted Drug Delivery, Bio-materials, and Tissue Engineering
+- **Ph.D. in Biotechnology/Bio-Engineering:** Available at [NIT Rourkela](https://www.nitrkl.ac.in), NIT Warangal, and NIT Bhopal (MANIT). Research areas include Targeted Drug Delivery, Bio-materials, and Tissue Engineering
 - **Ph.D. in Life Sciences:** Offered at [NIT Rourkela](https://www.nitrkl.ac.in/LS). Ideal for those with M.Pharm in Pharmacology or Pharmacognosy
 - **Ph.D. in Chemistry:** Many M.Pharm (Pharmaceutical Chemistry) students pursue research in NIT Chemistry departments for Medicinal Chemistry or Natural Product Synthesis
 
@@ -1232,7 +1244,7 @@ Pharmacy students in NITs usually specialize in the following high-growth areas:
 
 ### AIIMS (23) & INI-CET (4) Institutes
 
-After completing B.Pharm, you are eligible for several postgraduate courses at AIIMS and other [Institutes of National Importance (INIs)](https://www.education.gov.in/en/institutions-national-importance). Admissions are conducted through INI-CET (Institute of National Importance Combined Entrance Test) organized by AIIMS New Delhi.
+After completing B.Pharm, you are eligible for several postgraduate courses at AIIMS and other Institutes of National Importance (INIs). Admissions are conducted through INI-CET (Institute of National Importance Combined Entrance Test) organized by AIIMS New Delhi.
 
 #### Complete List of AIIMS in India
 
@@ -1269,7 +1281,7 @@ Source: [AIIMS Exams Portal](https://aiimsexams.ac.in/)
 - **Minimum Marks:**
   - General/OBC/EWS: 60% aggregate marks in the qualifying exam
   - SC/ST: 55% aggregate marks in the qualifying exam
-- **Entrance Exam:** Must qualify for the AIIMS M.Sc. Entrance Exam — an objective-type test consisting of 90 MCQs to be solved in 90 minutes
+- **Entrance Exam:** Must qualify for the AIIMS M.Sc. Entrance Exam, an objective-type test consisting of 90 MCQs to be solved in 90 minutes
 
 #### Why Medical Pharmacology is a Top Choice?
 
@@ -1282,11 +1294,11 @@ For B.Pharm graduates, M.Sc. Medical Pharmacology is the most relevant course at
 > **Note on M.Pharm:** If you have already completed an M.Pharm, you are eligible to apply for Ph.D. programs at various AIIMS in fields like Pharmacology, Biotechnology, or Molecular Biology, provided you meet the minimum percentage requirement (usually 60%) in your Master's degree.
 {: .prompt-tip }
 
-Check the official [AIIMS Exams portal](https://aiimsexams.ac.in/) for the latest Prospectus, as seat counts and specific participating institutes can vary each academic year.
+Check the official AIIMS Exams portal for the latest Prospectus, as seat counts and specific participating institutes can vary each academic year.
 
 #### Career Opportunities for Pharm.D Graduates at AIIMS & Government Hospitals
 
-Pharm.D (Doctor of Pharmacy) graduates have excellent career opportunities in government hospitals, particularly in clinical pharmacy roles. Here's a comprehensive overview:
+Pharm.D (Doctor of Pharmacy) graduates have excellent career opportunities in government hospitals, particularly in clinical pharmacy roles. Here's an overview:
 
 **1. Clinical Pharmacist at AIIMS & INI Hospitals**
 
@@ -1312,10 +1324,10 @@ Pharm.D (Doctor of Pharmacy) graduates have excellent career opportunities in go
 | Job Role                              | Eligibility                      | Pay Level                     | Recruiting Body                                                  |
 | ------------------------------------- | -------------------------------- | ----------------------------- | ---------------------------------------------------------------- |
 | Clinical Pharmacist (Govt. Hospitals) | Pharm.D                          | Level 7-10 (₹44,900-1,42,400) | AIIMS, JIPMER, PGIMER, State Hospitals                           |
-| Drug Inspector (Central)              | Pharm.D / B.Pharm + experience   | Level 7 (₹44,900-1,42,400)    | [UPSC](https://www.upsc.gov.in)                                  |
+| Drug Inspector (Central)              | Pharm.D / B.Pharm + experience   | Level 7 (₹44,900-1,42,400)    | UPSC                                  |
 | Drug Inspector (State)                | Pharm.D / B.Pharm                | Level 6-7                     | State PSC (MPSC, UPPSC, etc.)                                    |
-| Pharmacovigilance Officer             | Pharm.D / M.Pharm                | Level 7-10                    | [CDSCO](https://cdsco.gov.in), [IPC](https://ipc.gov.in)         |
-| Research Officer (ICMR/CSIR)          | Pharm.D with research experience | Level 10-11                   | [ICMR](https://www.icmr.gov.in), [CSIR](https://www.csir.res.in) |
+| Pharmacovigilance Officer             | Pharm.D / M.Pharm                | Level 7-10                    | CDSCO, IPC         |
+| Research Officer (ICMR/CSIR)          | Pharm.D with research experience | Level 10-11                   | ICMR, [CSIR](https://www.csir.res.in) |
 | Lecturer/Asst. Professor              | Pharm.D + Ph.D. (preferred)      | Level 10-12                   | State PSC, University recruitment                                |
 | Hospital Pharmacist (Senior)          | Pharm.D                          | Level 6-7 (₹35,400-1,12,400)  | ESIC, Railways, State Hospitals                                  |
 
@@ -1334,7 +1346,7 @@ Pharm.D (Doctor of Pharmacy) graduates have excellent career opportunities in go
 
 | Portal                                                                          | Type of Jobs                                 |
 | ------------------------------------------------------------------------------- | -------------------------------------------- |
-| [AIIMS Exams](https://aiimsexams.ac.in)                                         | Clinical Pharmacist, Pharmacist at all AIIMS |
+| AIIMS Exams                                         | Clinical Pharmacist, Pharmacist at all AIIMS |
 | [JIPMER Recruitment](https://jipmer.edu.in/careers)                             | Clinical Pharmacist, Research positions      |
 | [PGIMER Recruitment](https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/home.jsp) | Pharmacist, Clinical Pharmacist              |
 | [ESIC Recruitment](https://esic.gov.in/recruitment)                             | Pharmacist Grade I/II                        |
@@ -1360,7 +1372,7 @@ Pharm.D (Doctor of Pharmacy) graduates have excellent career opportunities in go
 
 Based on the DBT-supported programs for the 2025-2027 academic session, many courses explicitly list Bachelor of Pharmacy (B.Pharm) as a qualifying degree. Below are the courses you can pursue through GAT-B 2025 after completing a degree in Pharmacy.
 
-Source: [RCB DBT PG Admission](https://rcb.res.in/DBTPG/)
+Source: RCB DBT PG Admission
 
 #### 1. M.Sc. Biotechnology & Allied Sciences
 
@@ -1372,7 +1384,7 @@ B.Pharm graduates are eligible for several M.Sc. programs across India. Notable 
 - **[University of Hyderabad](https://www.uohyd.ac.in), Telangana:** [M.Sc. Biotechnology-Bioinformatics](https://sls.uohyd.ac.in/biotechnology-bioinformatics/)
 - **[Pondicherry University](https://www.pondiuni.edu.in), Puducherry:** [M.Sc. Biotechnology](https://www.pondiuni.edu.in/programs/m-sc-biotechnology)
 - **[Madurai Kamaraj University](https://mkuniversity.ac.in/new), Tamil Nadu:** [M.Sc. Biotechnology](https://mkuniversity.ac.in/new/school/sbt/index)
-- **[Jamia Millia Islamia](https://www.jmi.ac.in), New Delhi:** [M.Sc. Biotechnology](https://jmi.ac.in/ACADEMICS/Departments/Department-Of-Biotechnology/Programmes/Courses/177/5871/Admission)
+- **Jamia Millia Islamia, New Delhi:** [M.Sc. Biotechnology](https://jmi.ac.in/ACADEMICS/Departments/Department-Of-Biotechnology/Programmes/Courses/177/5871/Admission)
 - **Other Central Universities:** [Central University of Jammu](https://www.cujammu.ac.in), [Central University of Rajasthan](https://www.curaj.ac.in), and [Central University of South Bihar (Gaya)](https://www.cusb.ac.in) all include Pharmacy in their eligibility for M.Sc. Biotechnology
 
 #### 2. M.Tech. Programs (Advanced Technology)
@@ -1386,12 +1398,12 @@ These courses are highly relevant for Pharmacy students interested in industrial
 - **[Indraprastha Institute of Information Technology Delhi (IIIT-D)](https://www.iiitd.ac.in):** M.Tech. Computational Biology
 - **[Guru Gobind Singh Indraprastha University (GGSIPU)](https://ipu.ac.in), New Delhi:** M.Tech. in Industrial Biotechnology
 - **[Maulana Abul Kalam Azad University of Technology (MAKAUT)](https://www.makautwb.ac.in), West Bengal:** M.Tech. Biotechnology
-- **[Pondicherry University](https://www.pondiuni.edu.in):** M.Tech. Computational Biology
+- **Pondicherry University:** M.Tech. Computational Biology
 
 #### 3. Specialized Medical & Research Courses
 
-- **[Postgraduate Institute of Medical Education and Research (PGIMER)](https://www.pgimer.edu.in), Chandigarh:** M.Sc. Medical Biotechnology
-- **[Savitribai Phule Pune University](https://www.unipune.ac.in):** [M.Sc. Bioinformatics](https://bioinfo.net.in/) (Eligibility includes B.Pharm with minimum 60% for UR/OBC)
+- **Postgraduate Institute of Medical Education and Research (PGIMER), Chandigarh:** M.Sc. Medical Biotechnology
+- **Savitribai Phule Pune University:** M.Sc. Bioinformatics (Eligibility includes B.Pharm with minimum 60% for UR/OBC)
 - **[Osmania University](https://www.osmania.ac.in), Telangana:** M.Sc. Molecular & Human Genetics
 
 #### Important Eligibility Notes for Pharmacy Students
@@ -1402,7 +1414,7 @@ These courses are highly relevant for Pharmacy students interested in industrial
 
 ### CSIR Labs (37 Institutes)
 
-The [Council of Scientific & Industrial Research (CSIR)](https://www.csir.res.in/en) is India's premier R&D organization, operating a total of **37 national laboratories**. For Pharmacy students (B.Pharm and M.Pharm), CSIR labs are major hubs for drug discovery, toxicology, and pharmaceutical technology.
+The Council of Scientific & Industrial Research (CSIR) is India's premier R&D organization, operating a total of **37 national laboratories**. For Pharmacy students (B.Pharm and M.Pharm), CSIR labs are major hubs for drug discovery, toxicology, and pharmaceutical technology.
 
 #### 1. Centres of Excellence for Drug & Pharmaceutical Research
 
@@ -1454,26 +1466,26 @@ Several CSIR labs are recognized as **Centres of Excellence** for drug discovery
 | [CSIR-NGRI](https://www.ngri.res.in), Hyderabad  | [CSIR-NIIST](https://www.niist.res.in), Trivandrum | [CSIR-NIO](https://www.nio.res.in), Goa             | [CSIR-NISCPR](https://www.niscpr.res.in), Delhi   |
 | [CSIR-NML](https://www.nmlindia.org), Jamshedpur | [CSIR-NPL](https://www.nplindia.org), Delhi        | [CSIR-SERC](https://www.serc.res.in), Chennai       | [CSIR-URSC](https://www.urdip.res.in), Pune       |
 
-Source: [CSIR](https://www.csir.res.in)
+Source: CSIR
 
 **Detailed Research Focus of Key Centres of Excellence**
 
 | Institute                              | M.Pharm Specialization Fit                            | Key Research Divisions                                                                                  |
 | -------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| [CSIR-CDRI](https://www.cdri.res.in)   | Pharmacology, Pharmaceutics, Pharm. Chemistry         | Medicinal Chemistry, Pharmacology, Pharmaceutics, Molecular & Structural Biology, Clinical Development  |
-| [CSIR-IIIM](https://www.iiim.res.in)   | Pharmacognosy, Phytochemistry, Natural Products       | Natural Products Chemistry, Fermentation Technology, Pharmacology, Quality Control, Cancer Pharmacology |
-| [CSIR-CIMAP](https://www.cimap.res.in) | Pharmacognosy, Phytochemistry, Herbal Drug Technology | Phytochemistry, Biotechnology, Genetics & Plant Breeding, Bioprospecting & Product Development          |
-| [CSIR-NBRI](https://www.nbri.res.in)   | Pharmacognosy, Phytochemistry                         | Pharmacognosy, Phytochemistry, Plant Systematics, Molecular Biology, Raw Drug Repository                |
-| [CSIR-IITR](https://iitr.res.in)       | Pharmacology, Toxicology                              | Food Drug & Chemical Toxicology, Regulatory Toxicology, Systems Toxicology, Nanomaterial Toxicology     |
-| [CSIR-CFTRI](https://www.cftri.res.in) | Pharmaceutics (Nutraceuticals), Food Technology       | Food Safety, Nutraceuticals, Functional Foods, Protein Chemistry, Lipid Science, Food Biotechnology     |
+| CSIR-CDRI   | Pharmacology, Pharmaceutics, Pharm. Chemistry         | Medicinal Chemistry, Pharmacology, Pharmaceutics, Molecular & Structural Biology, Clinical Development  |
+| CSIR-IIIM   | Pharmacognosy, Phytochemistry, Natural Products       | Natural Products Chemistry, Fermentation Technology, Pharmacology, Quality Control, Cancer Pharmacology |
+| CSIR-CIMAP | Pharmacognosy, Phytochemistry, Herbal Drug Technology | Phytochemistry, Biotechnology, Genetics & Plant Breeding, Bioprospecting & Product Development          |
+| CSIR-NBRI   | Pharmacognosy, Phytochemistry                         | Pharmacognosy, Phytochemistry, Plant Systematics, Molecular Biology, Raw Drug Repository                |
+| CSIR-IITR       | Pharmacology, Toxicology                              | Food Drug & Chemical Toxicology, Regulatory Toxicology, Systems Toxicology, Nanomaterial Toxicology     |
+| CSIR-CFTRI | Pharmaceutics (Nutraceuticals), Food Technology       | Food Safety, Nutraceuticals, Functional Foods, Protein Chemistry, Lipid Science, Food Biotechnology     |
 
 #### 2. Courses & Training for B.Pharm/M.Pharm
 
 CSIR labs do not offer traditional degrees like "M.Pharm," but they offer specialized training, dissertation, and certificate courses that are highly valued in the industry:
 
-- **Skill Development Programs ([CDRI](https://www.cdri.res.in)):** Offers certificate courses in Advanced Spectroscopic Techniques (NMR, HPLC, LC-MS) and Computational Drug Design. B.Pharm and M.Pharm students are eligible
-- **Dissertation Training:** Labs like [CSIR-IIIM](https://www.iiim.res.in), [CSIR-CCMB](https://www.ccmb.res.in), and [CSIR-IICT](https://www.iict.res.in) offer 2-to-6-month research training/internships for final-year B.Pharm/M.Pharm students as part of their degree requirements
-- **Ph.D. Programs:** Through the [Academy of Scientific and Innovative Research (AcSIR)](https://acsir.res.in), M.Pharm students can enroll for a Ph.D. in Biological or Chemical Sciences within these labs
+- **Skill Development Programs (CDRI):** Offers certificate courses in Advanced Spectroscopic Techniques (NMR, HPLC, LC-MS) and Computational Drug Design. B.Pharm and M.Pharm students are eligible
+- **Dissertation Training:** Labs like CSIR-IIIM, CSIR-CCMB, and CSIR-IICT offer 2-to-6-month research training/internships for final-year B.Pharm/M.Pharm students as part of their degree requirements
+- **Ph.D. Programs:** Through the Academy of Scientific and Innovative Research (AcSIR), M.Pharm students can enroll for a Ph.D. in Biological or Chemical Sciences within these labs
 
 #### 3. Research Roles: JRF, RA, and Scientist
 
@@ -1481,7 +1493,7 @@ Pharmacy students can join CSIR labs in various research capacities.
 
 **Junior Research Fellow (JRF)**
 
-- **Entry via [CSIR-UGC NET](https://csirnet.nta.nic.in):** B.Pharm and M.Pharm students can appear for the CSIR-UGC NET in Life Sciences or Chemical Sciences. If you qualify with a JRF rank, you receive a stipend (approx. ₹37,000 + HRA) to pursue research
+- **Entry via CSIR-UGC NET:** B.Pharm and M.Pharm students can appear for the CSIR-UGC NET in Life Sciences or Chemical Sciences. If you qualify with a JRF rank, you receive a stipend (approx. ₹37,000 + HRA) to pursue research
 - **Entry via JRF-GATE/GPAT:** CSIR has a special scheme where GPAT-qualified B.Pharm students can be appointed as JRFs in CSIR labs for a Ph.D. program
 - **Project JRF/Fellow:** Many labs advertise "Project Assistant" or "Project Associate" positions for specific sponsored projects. These often accept B.Pharm/M.Pharm candidates via walk-in interviews
 
@@ -1498,7 +1510,7 @@ Pharmacy students can join CSIR labs in various research capacities.
 #### How to Apply?
 
 - **Check Individual Lab Websites:** Visit the "Career" or "Recruitment" section of labs like CDRI, IIIM, or IICT. They frequently post walk-in interview notices for Project Associates
-- **CSIR-HRDG:** Monitor the [CSIR Human Resource Development Group](https://csirhrdg.res.in/) for national-level fellowship notifications ([CSIR-UGC NET](https://csirnet.nta.nic.in), RA-ships)
+- **CSIR-HRDG:** Monitor the [CSIR Human Resource Development Group](https://csirhrdg.res.in/) for national-level fellowship notifications (CSIR-UGC NET, RA-ships)
 - **AcSIR:** If you want to pursue a Ph.D., apply through the [AcSIR website](https://acsir.res.in/) during their August or January intake cycles
 
 ### IISc Bangalore (Indian Institute of Science)
@@ -1534,7 +1546,7 @@ Pharmacy students can join CSIR labs in various research capacities.
 | Aspect        | Details                                                               |
 | ------------- | --------------------------------------------------------------------- |
 | Eligibility   | M.Pharm/M.Sc. with first class; Pharm.D candidates eligible           |
-| Entrance Exam | GATE/[CSIR-UGC NET](https://csirnet.nta.nic.in)/JAM score + Interview |
+| Entrance Exam | GATE/CSIR-UGC NET/JAM score + Interview |
 | Departments   | Biochemistry, Molecular Biophysics, Microbiology, Cell Biology        |
 | Note          | CFTI graduates with CGPA ≥8.0 can apply without GATE                  |
 
@@ -1546,7 +1558,7 @@ Pharmacy students can join CSIR labs in various research capacities.
 | Ph.D. JRF                 | ₹37,000 + HRA    |
 | Ph.D. SRF (after 2 years) | ₹42,000 + HRA    |
 
-> **Why IISc for Pharmacy Graduates?** IISc is India's top-ranked research institute with world-class facilities. B.Pharm graduates interested in cutting-edge research in drug discovery, molecular biology, or neuroscience can pursue M.Sc. or Integrated Ph.D. programs here.
+> **Why IISc for Pharmacy Graduates?** IISc is India's top-ranked research institute with world-class facilities. B.Pharm graduates interested in advanced research in drug discovery, molecular biology, or neuroscience can pursue M.Sc. or Integrated Ph.D. programs here.
 {: .prompt-tip }
 
 Source: [IISc Admissions Portal](https://admissions.iisc.ac.in/)
@@ -1588,7 +1600,7 @@ For M.Pharm/M.Sc. graduates:
 **Eligibility:**
 
 - M.Pharm/M.Sc./M.Tech with 60% marks or CGPA 7.0/10
-- Valid [CSIR-UGC NET](https://csirnet.nta.nic.in)/GATE/GPAT qualification required
+- Valid CSIR-UGC NET/GATE/GPAT qualification required
 
 #### Stipend & Benefits
 
@@ -1597,7 +1609,7 @@ For M.Pharm/M.Sc. graduates:
 | JRF (Junior Research Fellow) | ₹37,000 + HRA    |
 | SRF (Senior Research Fellow) | ₹42,000 + HRA    |
 
-> **Why IISER for Pharmacy Graduates?** IISERs offer world-class research facilities, international collaborations, and interdisciplinary research opportunities. B.Pharm graduates with interest in drug discovery, molecular biology, or chemical biology can pursue cutting-edge research here.
+> **Why IISER for Pharmacy Graduates?** IISERs offer world-class research facilities, international collaborations, and interdisciplinary research opportunities. B.Pharm graduates with interest in drug discovery, molecular biology, or chemical biology can pursue advanced research here.
 {: .prompt-tip }
 
 ### BARC & DAE (TIFR, BRIT, TMC)
@@ -1610,7 +1622,7 @@ DAE comprises 6 research centers across India:
 
 | Research Center                                                             | Research Center                                                                                      | Research Center                                                                               |
 | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| [BARC (Bhabha Atomic Research Centre)](https://www.barc.gov.in), Mumbai     | [IGCAR (Indira Gandhi Centre for Atomic Research)](https://www.igcar.gov.in), Kalpakkam, TN          | [RRCAT (Raja Ramanna Centre for Advanced Technology)](https://www.rrcat.gov.in), Indore, MP   |
+| BARC (Bhabha Atomic Research Centre), Mumbai     | [IGCAR (Indira Gandhi Centre for Atomic Research)](https://www.igcar.gov.in), Kalpakkam, TN          | [RRCAT (Raja Ramanna Centre for Advanced Technology)](https://www.rrcat.gov.in), Indore, MP   |
 | [VECC (Variable Energy Cyclotron Centre)](https://www.vecc.gov.in), Kolkata | [AMD (Atomic Minerals Directorate for Exploration & Research)](https://amd.gov.in/app16/), Hyderabad | [GCNEP (Global Centre for Nuclear Energy Partnership)](https://www.gcnep.gov.in), Bahadurgarh |
 
 #### DAE-Aided Institutes (Relevant for Pharmacy/Life Sciences)
@@ -1620,7 +1632,7 @@ DAE comprises 6 research centers across India:
 | [TIFR (Tata Institute of Fundamental Research)](https://www.tifr.res.in)              | Mumbai      | Physics, Chemistry, Biology, Mathematics           | B.Pharm for Integrated Ph.D., M.Pharm for Ph.D.                                 |
 | [NCBS (National Centre for Biological Sciences)](https://www.ncbs.res.in)             | Bangalore   | Neuroscience, Cell Biology, Genetics, Ecology      | B.Pharm for Integrated Ph.D. via JGEEBILS                                       |
 | [TMC (Tata Memorial Centre)](https://tmc.gov.in)                                      | Mumbai      | Cancer Research, Oncology, Clinical Pharmacy       | D.Pharm/B.Pharm for Pharmacist, M.Pharm for Research                            |
-| [SINP (Saha Institute of Nuclear Physics)](https://www.saha.ac.in)                    | Kolkata     | Biophysics, Structural Genomics, Molecular Biology | M.Sc./M.Pharm for Ph.D. via JGEEBILS/[CSIR-UGC NET](https://csirnet.nta.nic.in) |
+| [SINP (Saha Institute of Nuclear Physics)](https://www.saha.ac.in)                    | Kolkata     | Biophysics, Structural Genomics, Molecular Biology | M.Sc./M.Pharm for Ph.D. via JGEEBILS/CSIR-UGC NET |
 | [IOP (Institute of Physics)](https://www.iopb.res.in)                                 | Bhubaneswar | Condensed Matter, Biological Physics, Nanoscience  | M.Sc. for Ph.D. (limited pharmacy relevance)                                    |
 | [NISER (National Institute of Science Education & Research)](https://www.niser.ac.in) | Bhubaneswar | Biology, Chemistry, Physics, Mathematics           | M.Pharm for Ph.D. in Biological Sciences                                        |
 | [CEBS (Centre for Excellence in Basic Sciences)](https://www.cbs.ac.in)               | Mumbai      | Life Sciences, Chemistry, Physics                  | 10+2 for Integrated M.Sc. via NEST                                              |
@@ -1632,21 +1644,21 @@ DAE comprises 6 research centers across India:
 | Unit                                                                          | Location    | Relevance to Pharmacy                                            |
 | ----------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------- |
 | [BRIT (Board of Radiation & Isotope Technology)](https://www.britatom.gov.in) | Navi Mumbai | Radiopharmaceuticals, isotopes for medical diagnostics & therapy |
-| [TMC (Tata Memorial Centre)](https://tmc.gov.in)                              | Mumbai      | Cancer hospital, clinical pharmacy, oncology research            |
-| [BARC Hospital](https://www.barc.gov.in)                                      | Mumbai      | Hospital pharmacy services for DAE employees                     |
+| TMC (Tata Memorial Centre)                              | Mumbai      | Cancer hospital, clinical pharmacy, oncology research            |
+| BARC Hospital                                      | Mumbai      | Hospital pharmacy services for DAE employees                     |
 | [AERB (Atomic Energy Regulatory Board)](https://www.aerb.gov.in)              | Mumbai      | Regulatory compliance for radiation safety                       |
 | [HBNI (Homi Bhabha National Institute)](https://www.hbni.ac.in)               | Mumbai      | Deemed University for DAE institutes, awards degrees             |
 
 #### HBNI (Homi Bhabha National Institute)
 
-[HBNI](https://www.hbni.ac.in) is a deemed university under DAE that awards degrees for research conducted at DAE institutes. It offers M.Sc. and Ph.D. programs in Life Sciences, Chemical Sciences, and Medical Sciences.
+HBNI is a deemed university under DAE that awards degrees for research conducted at DAE institutes. It offers M.Sc. and Ph.D. programs in Life Sciences, Chemical Sciences, and Medical Sciences.
 
 | Program                                      | Eligibility                                      | Entrance                                                             |
 | -------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------- |
 | M.Sc. (Life Sciences)                        | B.Sc. with 60% in relevant subjects              | JAM/NEST/Institute-specific exam                                     |
 | M.Sc. (Nuclear Medicine & Molecular Imaging) | B.Sc. (Physics/Chemistry/Life Sciences) with 60% | HBNI Entrance                                                        |
-| Ph.D. (Life Sciences)                        | M.Sc./M.Pharm with 55%                           | JGEEBILS/[CSIR-UGC NET](https://csirnet.nta.nic.in)/GATE + Interview |
-| Ph.D. (Chemical Sciences)                    | M.Sc./M.Pharm with 55%                           | TIFR-GS/[CSIR-UGC NET](https://csirnet.nta.nic.in)/GATE + Interview  |
+| Ph.D. (Life Sciences)                        | M.Sc./M.Pharm with 55%                           | JGEEBILS/CSIR-UGC NET/GATE + Interview |
+| Ph.D. (Chemical Sciences)                    | M.Sc./M.Pharm with 55%                           | TIFR-GS/CSIR-UGC NET/GATE + Interview  |
 
 > **Note:** HBNI is the degree-awarding body for all DAE institutes including BARC, TIFR, NCBS, SINP, IOP, and NISER. Students admitted to these institutes receive HBNI degrees.
 {: .prompt-info }
@@ -1664,9 +1676,9 @@ BARC Hospital in Mumbai periodically recruits pharmacists on locum basis:
 | Nature      | Locum/Contract basis (not permanent)                     |
 | Work        | Hospital pharmacy, dispensing, inventory management      |
 
-**2. [OCES/DGFS Programs](https://www.barc.gov.in/careers/officers.html) (Limited Eligibility)**
+**2. OCES/DGFS Programs (Limited Eligibility)**
 
-The [OCES (Orientation Course for Engineering Graduates and Science Postgraduates)](https://www.barc.gov.in/careers/officers.html) and DGFS (DAE Graduate Fellowship Scheme) are the main recruitment pathways for Scientific Officers at BARC.
+The OCES (Orientation Course for Engineering Graduates and Science Postgraduates) and DGFS (DAE Graduate Fellowship Scheme) are the main recruitment pathways for Scientific Officers at BARC.
 
 | Program | Full Form                                                  | Eligibility                                                          |
 | ------- | ---------------------------------------------------------- | -------------------------------------------------------------------- |
@@ -1688,7 +1700,7 @@ The [OCES (Orientation Course for Engineering Graduates and Science Postgraduate
 
 #### Tata Memorial Centre (TMC) - Pharmacist Positions
 
-[TMC](https://tmc.gov.in) is India's premier cancer hospital under DAE, offering excellent opportunities for pharmacy graduates in oncology pharmacy.
+TMC is India's premier cancer hospital under DAE, offering excellent opportunities for pharmacy graduates in oncology pharmacy.
 
 | Position               | Eligibility                                                  | Pay Level                   |
 | ---------------------- | ------------------------------------------------------------ | --------------------------- |
@@ -1699,7 +1711,7 @@ The [OCES (Orientation Course for Engineering Graduates and Science Postgraduate
 
 **TMC Hospitals:**
 
-- [Tata Memorial Hospital](https://tmc.gov.in), Mumbai (Main Campus)
+- Tata Memorial Hospital, Mumbai (Main Campus)
 - [ACTREC (Advanced Centre for Treatment, Research & Education in Cancer)](https://actrec.gov.in), Navi Mumbai
 - [Homi Bhabha Cancer Hospital](https://hbchvaranasi.in), Varanasi
 - [Homi Bhabha Cancer Hospital, Sangrur](https://hbchs.tmc.gov.in), Punjab
@@ -1720,11 +1732,11 @@ The [OCES (Orientation Course for Engineering Graduates and Science Postgraduate
 
 **BARC Training School Locations:**
 
-- [BARC Training School, Mumbai](https://www.barc.gov.in/careers/training.html) — Nuclear Reactors, Basic & Engineering Sciences
-- [BARC Training School at IGCAR, Kalpakkam](https://www.igcar.gov.in/ocests.html) — Fast Breeder Reactors
-- [BARC Training School at RRCAT, Indore](https://www.rrcat.gov.in/hrd/ts/index.html) — Lasers, Accelerators, Plasma Physics
-- [BARC Training School at NFC, Hyderabad](https://www.nfc.gov.in/training-school.html) — Nuclear Fuel Facilities
-- [AMD, Hyderabad](https://amd.gov.in) — Uranium & Atomic Minerals Exploration
+- [BARC Training School, Mumbai](https://www.barc.gov.in/careers/training.html) (Nuclear Reactors, Basic & Engineering Sciences)
+- [BARC Training School at IGCAR, Kalpakkam](https://www.igcar.gov.in/ocests.html) (Fast Breeder Reactors)
+- [BARC Training School at RRCAT, Indore](https://www.rrcat.gov.in/hrd/ts/index.html) (Lasers, Accelerators, Plasma Physics)
+- [BARC Training School at NFC, Hyderabad](https://www.nfc.gov.in/training-school.html) (Nuclear Fuel Facilities)
+- [AMD, Hyderabad](https://amd.gov.in) (Uranium & Atomic Minerals Exploration)
 
 #### Stipend & Salary
 
@@ -1736,7 +1748,7 @@ The [OCES (Orientation Course for Engineering Graduates and Science Postgraduate
 > **Career Tip for Pharmacy Graduates:** If you're interested in nuclear/radiation-related careers, consider pursuing M.Sc. in Chemistry or Biosciences after B.Pharm. This opens doors to BARC OCES recruitment. Alternatively, explore radiopharmacy opportunities at BRIT or clinical pharmacy roles at Tata Memorial Centre.
 {: .prompt-tip }
 
-Source: [DAE](https://dae.gov.in), [BARC Careers](https://www.barc.gov.in/careers/)
+Source: DAE, [BARC Careers](https://www.barc.gov.in/careers/)
 
 #### TIFR (Tata Institute of Fundamental Research)
 
@@ -1746,10 +1758,10 @@ TIFR is a premier research institute and deemed university under the Department 
 
 | Center                                                                    | Center                                                           | Center                                                             | Center                                                                |
 | ------------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------- |
-| [TIFR Mumbai](https://www.tifr.res.in), Maharashtra (Main Campus)         | [NCBS](https://www.ncbs.res.in), Bangalore (Biological Sciences) | [ICTS](https://www.icts.res.in), Bangalore (Theoretical Sciences)  | [TIFR-CAM](https://www.math.tifrbng.res.in), Bangalore (Applied Math) |
+| TIFR Mumbai, Maharashtra (Main Campus)         | NCBS, Bangalore (Biological Sciences) | [ICTS](https://www.icts.res.in), Bangalore (Theoretical Sciences)  | [TIFR-CAM](https://www.math.tifrbng.res.in), Bangalore (Applied Math) |
 | [TIFR Hyderabad](https://www.tifrh.res.in), Telangana (Interdisciplinary) | [NCRA](https://www.ncra.tifr.res.in), Pune (Radio Astrophysics)  | [HBCSE](https://www.hbcse.tifr.res.in), Mumbai (Science Education) | [InStem](https://www.instem.res.in), Bangalore (Stem Cell Research)   |
 
-Source: [TIFR](https://www.tifr.res.in)
+Source: TIFR
 
 **Courses for B.Pharm / Life Science Graduates**
 
@@ -1757,10 +1769,10 @@ Source: [TIFR](https://www.tifr.res.in)
 
 | Institute                                     | Research Areas                                              |
 | --------------------------------------------- | ----------------------------------------------------------- |
-| [NCBS Bangalore](https://www.ncbs.res.in)     | Neuroscience, Cell Biology, Genetics, Ecology, Biochemistry |
-| [TIFR Mumbai](https://www.tifr.res.in)        | Chemical Sciences, Biological Sciences                      |
-| [TIFR Hyderabad](https://www.tifrh.res.in)    | Chemistry, Physics, Biology (Interdisciplinary)             |
-| [InStem Bangalore](https://www.instem.res.in) | Stem Cell Biology, Regenerative Medicine                    |
+| NCBS Bangalore     | Neuroscience, Cell Biology, Genetics, Ecology, Biochemistry |
+| TIFR Mumbai        | Chemical Sciences, Biological Sciences                      |
+| TIFR Hyderabad    | Chemistry, Physics, Biology (Interdisciplinary)             |
+| InStem Bangalore | Stem Cell Biology, Regenerative Medicine                    |
 
 **2. Direct PhD (4-5 years)** - After M.Pharm/M.Sc.
 
@@ -1771,44 +1783,44 @@ Source: [TIFR](https://www.tifr.res.in)
 | Exam     | Full Form                                                                  | For Admission To                       | Website                                                                                              |
 | -------- | -------------------------------------------------------------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | TIFR-GS  | TIFR Graduate School Exam                                                  | TIFR Mumbai, TIFR Hyderabad, ICTS, CAM | [univ.tifr.res.in](https://univ.tifr.res.in)                                                         |
-| JGEEBILS | Joint Graduate Entrance Exam for Biology & Interdisciplinary Life Sciences | NCBS, InStem, TIFR Mumbai (Biology)    | [www.ncbs.res.in/academic/admissions-JGEEBILS](https://www.ncbs.res.in/academic/admissions-JGEEBILS) |
+| JGEEBILS | Joint Graduate Entrance Exam for Biology & Interdisciplinary Life Sciences | NCBS, InStem, TIFR Mumbai (Biology)    | www.ncbs.res.in/academic/admissions-JGEEBILS |
 
 **Eligibility:**
 
 - **Integrated PhD:** B.Pharm/B.Sc. with 55-60% marks
 - **Direct PhD:** M.Pharm/M.Sc. with 55-60% marks
-- Valid GATE/[CSIR-UGC NET](https://csirnet.nta.nic.in)/JAM score may exempt written test at some centers
+- Valid GATE/CSIR-UGC NET/JAM score may exempt written test at some centers
 
 **Stipend:** ₹37,000/month (JRF) + HRA, ₹42,000/month (SRF) + HRA
 
 #### SINP Kolkata (Saha Institute of Nuclear Physics)
 
-[SINP](https://www.saha.ac.in) is a DAE-aided institute offering Ph.D. programs in Biophysical Sciences relevant for pharmacy graduates.
+SINP is a DAE-aided institute offering Ph.D. programs in Biophysical Sciences relevant for pharmacy graduates.
 
 | Program                      | Eligibility                                                                      | Entrance                                                             |
 | ---------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Ph.D. (Biophysical Sciences) | M.Sc./M.Pharm in Life Sciences, Pharmacy, Biotechnology, Bioinformatics with 55% | JGEEBILS/[CSIR-UGC NET](https://csirnet.nta.nic.in)/GATE + Interview |
+| Ph.D. (Biophysical Sciences) | M.Sc./M.Pharm in Life Sciences, Pharmacy, Biotechnology, Bioinformatics with 55% | JGEEBILS/CSIR-UGC NET/GATE + Interview |
 
 **Research Areas:** Structural Genomics, Molecular Biology, Biophysics, Crystallography, Cell Biology
 
 #### NISER Bhubaneswar (National Institute of Science Education & Research)
 
-[NISER](https://www.niser.ac.in) is a DAE-aided institute offering Ph.D. programs in Biological Sciences.
+NISER is a DAE-aided institute offering Ph.D. programs in Biological Sciences.
 
 | Program                     | Eligibility                                                                                      | Entrance                                                                     |
 | --------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| Ph.D. (Biological Sciences) | M.Sc./M.Tech/M.Pharm in Biology, Life Sciences, Pharmacy, Biotechnology, Bioinformatics with 55% | JGEEBILS/[CSIR-UGC NET](https://csirnet.nta.nic.in)/GATE/DBT-JRF + Interview |
+| Ph.D. (Biological Sciences) | M.Sc./M.Tech/M.Pharm in Biology, Life Sciences, Pharmacy, Biotechnology, Bioinformatics with 55% | JGEEBILS/CSIR-UGC NET/GATE/DBT-JRF + Interview |
 
 **Research Areas:** Molecular Biology, Genetics, Biochemistry, Structural Biology, Computational Biology
 
 > **Why TIFR/DAE for Pharmacy Graduates?** NCBS and InStem are among India's best institutes for biological research. B.Pharm graduates interested in neuroscience, cell biology, stem cell research, or radiopharmacy can pursue world-class research with excellent funding and international exposure. For nuclear/radiation careers, consider M.Sc. after B.Pharm to become eligible for BARC OCES. SINP and NISER also accept M.Pharm for Ph.D. in Biophysical/Biological Sciences.
 {: .prompt-tip }
 
-### Other [Institutes of National Importance](https://www.education.gov.in/en/institutions-national-importance)
+### Other Institutes of National Importance
 
 #### NFSU (National Forensic Sciences University), Gandhinagar
 
-[NFSU](https://www.nfsu.ac.in) is India's first and only university dedicated to forensic sciences, recognized as an Institution of National Importance under the Ministry of Home Affairs. It offers unique programs for pharmacy graduates interested in forensic pharmacy, toxicology, and allied fields.
+NFSU is India's first and only university dedicated to forensic sciences, recognized as an Institution of National Importance under the Ministry of Home Affairs. It offers unique programs for pharmacy graduates interested in forensic pharmacy, toxicology, and allied fields.
 
 **Courses for B.Pharm Graduates (2 Years Duration)**
 
@@ -1830,7 +1842,7 @@ Source: [TIFR](https://www.tifr.res.in)
 
 #### NIFTEM (National Institute of Food Technology, Entrepreneurship & Management)
 
-[NIFTEM](https://www.niftem.ac.in) is an Institute of National Importance under the Ministry of Food Processing Industries, with campuses at Kundli (Haryana) and Thanjavur (Tamil Nadu). It offers programs at the intersection of food science and pharmaceutical technology.
+NIFTEM is an Institute of National Importance under the Ministry of Food Processing Industries, with campuses at Kundli (Haryana) and Thanjavur (Tamil Nadu). It offers programs at the intersection of food science and pharmaceutical technology.
 
 **Courses for B.Pharm Graduates**
 
@@ -1847,7 +1859,7 @@ Source: [TIFR](https://www.tifr.res.in)
 
 #### ITRA (Institute of Teaching and Research in Ayurveda), Jamnagar
 
-[ITRA](https://itra.ac.in) is an Institute of National Importance under the Ministry of Ayush, dedicated to Ayurvedic education and research. It offers specialized programs in Ayurvedic pharmacy.
+ITRA is an Institute of National Importance under the Ministry of Ayush, dedicated to Ayurvedic education and research. It offers specialized programs in Ayurvedic pharmacy.
 
 **Courses for Pharmacy Graduates**
 
@@ -1876,11 +1888,11 @@ Source: [TIFR](https://www.tifr.res.in)
 
 **Research Areas:** Biological Cyber-Physical Systems, Bio-Engineering, Biomedical Devices, Sensors, Computational Biology
 
-**How to Apply:** Check [BioCyTiH website](https://biocytih.co.in) or [BITS Pilani Careers](https://www.bits-pilani.ac.in/careers/) for project-based openings.
+**How to Apply:** Check BioCyTiH website or [BITS Pilani Careers](https://www.bits-pilani.ac.in/careers/) for project-based openings.
 
 #### ICMR (Indian Council of Medical Research)
 
-[ICMR](https://www.icmr.gov.in) is India's apex body for biomedical research under the [Department of Health Research (DHR)](https://dhr.gov.in), Ministry of Health & Family Welfare. Established in 1911, it operates 27+ research institutes across India and offers excellent opportunities for pharmacy graduates in drug development, vaccine research, toxicology, and clinical trials.
+ICMR is India's apex body for biomedical research under the [Department of Health Research (DHR)](https://dhr.gov.in), Ministry of Health & Family Welfare. Established in 1911, it operates 27+ research institutes across India and offers excellent opportunities for pharmacy graduates in drug development, vaccine research, toxicology, and clinical trials.
 
 **ICMR-JRF (Junior Research Fellowship) Exam**
 
@@ -1907,7 +1919,7 @@ ICMR conducts a national-level [DHR-BRET (Biomedical Research Eligibility Test)]
 
 | Position                     | Eligibility                                                              | Stipend                  |
 | ---------------------------- | ------------------------------------------------------------------------ | ------------------------ |
-| Junior Research Fellow (JRF) | M.Pharm/M.Sc. + [CSIR-UGC NET](https://csirnet.nta.nic.in)/GATE/ICMR-JRF | ₹31,000-37,000/month     |
+| Junior Research Fellow (JRF) | M.Pharm/M.Sc. + CSIR-UGC NET/GATE/ICMR-JRF | ₹31,000-37,000/month     |
 | Project Associate            | B.Pharm/M.Pharm                                                          | ₹25,000-35,000/month     |
 | Young Professional           | M.Pharm/M.Sc. + 1 year exp                                               | ₹40,000-50,000/month     |
 | Consultant (Non-Medical)     | M.Pharm + 10 years exp                                                   | ₹1,00,000-1,50,000/month |
@@ -1952,12 +1964,12 @@ ICMR conducts a national-level [DHR-BRET (Biomedical Research Eligibility Test)]
 | [CTRI](https://ctri.nic.in)                                                                     | Clinical Trials Registry India - mandatory registration for clinical trials |
 | [IAMRSN](https://iamrsn.icmr.org.in)                                                            | Antimicrobial Resistance Surveillance Network                               |
 | [ICMR Recruitment](https://www.icmr.gov.in/employment-opportunities)                            | Job notifications and applications                                          |
-| [DHR-BRET](https://aiimsexams.ac.in/landingpage/courses/advertisement/6905044c36116d6a6676a872) | ICMR-JRF Exam notifications                                                 |
+| DHR-BRET | ICMR-JRF Exam notifications                                                 |
 
 **How to Apply:**
 
 - **ICMR-JRF:** Apply through [ICMR JRF portal](https://www.icmr.gov.in/junior-research-fellowships-jrf.html) when notifications are released (usually once a year)
-- **Scientist positions:** Monitor [ICMR Employment Portal](https://www.icmr.gov.in/employment-opportunities) for permanent vacancies
+- **Scientist positions:** Monitor ICMR Employment Portal for permanent vacancies
 - **Project positions:** Check individual institute websites for walk-in interview notifications
 
 #### DBT (Department of Biotechnology) Institutes
@@ -1970,13 +1982,13 @@ ICMR conducts a national-level [DHR-BRET (Biomedical Research Eligibility Test)]
 | ----------------------------------------------------------------------------------- | ------------------ | ------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | [RCB (Regional Centre for Biotechnology)](https://www.rcb.res.in)                   | Faridabad          | Structural Biology, Infectious Diseases, Agricultural Biotech | M.Pharm eligible for Ph.D.                                                |
 | [THSTI (Translational Health Science & Technology Institute)](https://thsti.res.in) | Faridabad          | Translational Research, Vaccines, Diagnostics                 | M.Pharm eligible for Ph.D.                                                |
-| [NIBMG (National Institute of Biomedical Genomics)](https://www.nibmg.ac.in)        | Kalyani, WB        | Genomics, Cancer Research, Bioinformatics                     | M.Sc./M.Pharm + [CSIR-UGC NET](https://csirnet.nta.nic.in)/GATE for JRF   |
-| [InStem (Institute for Stem Cell Science)](https://www.instem.res.in)               | Bangalore          | Stem Cell Biology, Regenerative Medicine                      | M.Pharm eligible for Ph.D./Project                                        |
+| [NIBMG (National Institute of Biomedical Genomics)](https://www.nibmg.ac.in)        | Kalyani, WB        | Genomics, Cancer Research, Bioinformatics                     | M.Sc./M.Pharm + CSIR-UGC NET/GATE for JRF   |
+| InStem (Institute for Stem Cell Science)               | Bangalore          | Stem Cell Biology, Regenerative Medicine                      | M.Pharm eligible for Ph.D./Project                                        |
 | [NIAB (National Institute of Animal Biotechnology)](https://www.niab.res.in)        | Hyderabad          | Vaccine Development, Animal Health                            | B.Pharm/M.Pharm eligible                                                  |
 | [RGCB (Rajiv Gandhi Centre for Biotechnology)](https://www.rgcb.res.in)             | Thiruvananthapuram | Cancer Biology, Infectious Diseases, Neurobiology             | M.Pharm (Pharmaceutical Sciences) for Ph.D.                               |
 | [NCCS (National Centre for Cell Science)](https://www.nccs.res.in)                  | Pune               | Cell Biology, Immunology, Infectious Diseases                 | M.Sc./M.Pharm + JRF for Ph.D.                                             |
-| [ILS (Institute of Life Sciences)](https://www.ils.res.in)                          | Bhubaneswar        | Cancer Biology, Infectious Diseases, Plant Biotech            | M.Sc./M.Pharm + [CSIR-UGC NET](https://csirnet.nta.nic.in)/GATE for Ph.D. |
-| [CDFD (Centre for DNA Fingerprinting & Diagnostics)](https://www.cdfd.org.in)       | Hyderabad          | Genomics, Diagnostics, Molecular Biology                      | M.Sc./M.Pharm + [CSIR-UGC NET](https://csirnet.nta.nic.in)/GATE for Ph.D. |
+| [ILS (Institute of Life Sciences)](https://www.ils.res.in)                          | Bhubaneswar        | Cancer Biology, Infectious Diseases, Plant Biotech            | M.Sc./M.Pharm + CSIR-UGC NET/GATE for Ph.D. |
+| [CDFD (Centre for DNA Fingerprinting & Diagnostics)](https://www.cdfd.org.in)       | Hyderabad          | Genomics, Diagnostics, Molecular Biology                      | M.Sc./M.Pharm + CSIR-UGC NET/GATE for Ph.D. |
 | [NABI (National Agri-Food Biotechnology Institute)](https://www.nabi.res.in)        | Mohali             | Food & Nutrition, Nutraceuticals, Agri-Biotech                | M.Pharm eligible for Project positions                                    |
 
 **Other DBT-BRIC Institutes (Limited Pharmacy Relevance)**
@@ -1992,8 +2004,8 @@ ICMR conducts a national-level [DHR-BRET (Biomedical Research Eligibility Test)]
 
 | Program                   | Eligibility                                                                 | Stipend/Salary       |
 | ------------------------- | --------------------------------------------------------------------------- | -------------------- |
-| Ph.D. (RCB, NIBMG, THSTI) | M.Pharm/M.Sc. + 60% + GAT-B/GATE/[CSIR-UGC NET](https://csirnet.nta.nic.in) | ₹37,000/month (JRF)  |
-| Project Associate         | M.Pharm/M.Sc. + [CSIR-UGC NET](https://csirnet.nta.nic.in)/GATE             | ₹31,000-35,000/month |
+| Ph.D. (RCB, NIBMG, THSTI) | M.Pharm/M.Sc. + 60% + GAT-B/GATE/CSIR-UGC NET | ₹37,000/month (JRF)  |
+| Project Associate         | M.Pharm/M.Sc. + CSIR-UGC NET/GATE             | ₹31,000-35,000/month |
 | Research Scientist        | M.Pharm + 5 years exp                                                       | ₹50,000-80,000/month |
 | Technical Assistant       | B.Pharm + 3 years exp                                                       | ₹25,000-35,000/month |
 
@@ -2011,11 +2023,11 @@ ICMR conducts a national-level [DHR-BRET (Biomedical Research Eligibility Test)]
 | [JNCASR](https://www.jncasr.ac.in)                                                  | Bangalore  | Chemistry, Biology, Materials Science           | B.Pharm for Integrated Ph.D., M.Pharm for Ph.D. (GPAT accepted)           |
 | [INST (Institute of Nano Science & Technology)](https://www.inst.ac.in)             | Mohali     | Nanomedicine, Drug Delivery, Nanobiotechnology  | M.Pharm eligible for Ph.D.                                                |
 | [IASST (Institute of Advanced Study in Science & Technology)](https://iasst.gov.in) | Guwahati   | Natural Products, Life Sciences, Bioinformatics | M.Pharm eligible for JRF/Ph.D.                                            |
-| [CeNS (Centre for Nano & Soft Matter Sciences)](https://www.cens.res.in)            | Bangalore  | Nanomaterials, Soft Matter, Drug Delivery       | M.Sc./M.Pharm + [CSIR-UGC NET](https://csirnet.nta.nic.in)/GATE for Ph.D. |
-| [ARI (Agharkar Research Institute)](https://aripune.org)                            | Pune       | Biodiversity, Genetics, Nanobioscience          | M.Pharm + [CSIR-UGC NET](https://csirnet.nta.nic.in)/GATE for JRF         |
-| [SCTIMST](https://www.sctimst.ac.in)                                                | Trivandrum | Biomedical Engineering, Medical Devices         | B.E./B.Tech for M.Tech; Ph.D. for M.Pharm                                 |
-| [Bose Institute](https://www.jcbose.ac.in)                                          | Kolkata    | Biophysics, Molecular Biology, Immunology       | M.Sc./M.Pharm + [CSIR-UGC NET](https://csirnet.nta.nic.in)/GATE for Ph.D. |
-| [IACS (Indian Association for Cultivation of Science)](https://iacs.res.in)         | Kolkata    | Chemical Sciences, Biological Chemistry         | M.Sc./M.Pharm + [CSIR-UGC NET](https://csirnet.nta.nic.in)/GATE for Ph.D. |
+| [CeNS (Centre for Nano & Soft Matter Sciences)](https://www.cens.res.in)            | Bangalore  | Nanomaterials, Soft Matter, Drug Delivery       | M.Sc./M.Pharm + CSIR-UGC NET/GATE for Ph.D. |
+| [ARI (Agharkar Research Institute)](https://aripune.org)                            | Pune       | Biodiversity, Genetics, Nanobioscience          | M.Pharm + CSIR-UGC NET/GATE for JRF         |
+| SCTIMST                                                | Trivandrum | Biomedical Engineering, Medical Devices         | B.E./B.Tech for M.Tech; Ph.D. for M.Pharm                                 |
+| [Bose Institute](https://www.jcbose.ac.in)                                          | Kolkata    | Biophysics, Molecular Biology, Immunology       | M.Sc./M.Pharm + CSIR-UGC NET/GATE for Ph.D. |
+| [IACS (Indian Association for Cultivation of Science)](https://iacs.res.in)         | Kolkata    | Chemical Sciences, Biological Chemistry         | M.Sc./M.Pharm + CSIR-UGC NET/GATE for Ph.D. |
 
 **Other DST Institutes (Limited Pharmacy Relevance)**
 
@@ -2029,13 +2041,13 @@ ICMR conducts a national-level [DHR-BRET (Biomedical Research Eligibility Test)]
 
 **JNCASR (Jawaharlal Nehru Centre for Advanced Scientific Research)**
 
-JNCASR is a premier research institute (ranked #7 globally by Nature) that accepts GPAT for Ph.D. admission.
+JNCASR is a premier research institute that accepts GPAT for Ph.D. admission.
 
 | Program                      | Eligibility      | Entrance                                                         |
 | ---------------------------- | ---------------- | ---------------------------------------------------------------- |
 | Integrated Ph.D. (5-6 years) | B.Pharm with 55% | JAM/JNCASR Test + Interview                                      |
-| Ph.D. (4-5 years)            | M.Pharm with 55% | GPAT/GATE/[CSIR-UGC NET](https://csirnet.nta.nic.in) + Interview |
-| MS by Research               | M.Pharm with 55% | GPAT/GATE/[CSIR-UGC NET](https://csirnet.nta.nic.in) + Interview |
+| Ph.D. (4-5 years)            | M.Pharm with 55% | GPAT/GATE/CSIR-UGC NET + Interview |
+| MS by Research               | M.Pharm with 55% | GPAT/GATE/CSIR-UGC NET + Interview |
 
 **Research Areas:** Drug Discovery, Chemical Biology, Molecular Medicine, Neuroscience, Materials for Healthcare
 
@@ -2048,7 +2060,7 @@ INST is a DST autonomous institute focused on nanoscience research with strong r
 
 | Program | Eligibility                                       | Entrance                                                    |
 | ------- | ------------------------------------------------- | ----------------------------------------------------------- |
-| Ph.D.   | M.Sc./M.Pharm/M.Tech in Basic or Applied Sciences | [CSIR-UGC NET](https://csirnet.nta.nic.in)/GATE + Interview |
+| Ph.D.   | M.Sc./M.Pharm/M.Tech in Basic or Applied Sciences | CSIR-UGC NET/GATE + Interview |
 | JRF     | M.Sc./M.Pharm with 55%                            | Walk-in Interview                                           |
 
 **Research Areas:** Nanomedicine, Drug Delivery Systems, Nanobiotechnology, Biosensors, Cancer Nanotechnology
@@ -2059,18 +2071,16 @@ IASST offers JRF and Ph.D. programs in life sciences and natural products resear
 
 | Program | Eligibility                   | Entrance                                                    |
 | ------- | ----------------------------- | ----------------------------------------------------------- |
-| Ph.D.   | M.Sc./M.Pharm/M.Tech with 55% | [CSIR-UGC NET](https://csirnet.nta.nic.in)/GATE + Interview |
+| Ph.D.   | M.Sc./M.Pharm/M.Tech with 55% | CSIR-UGC NET/GATE + Interview |
 | JRF     | M.Sc./M.Pharm with 55%        | IASST Entrance + Interview                                  |
 
 **Research Areas:** Natural Products Chemistry, Medicinal Plants, Life Sciences, Bioinformatics
-
-{: .prompt-tip }
 
 **How to Apply:** Check individual institute websites for Ph.D. admissions (usually twice a year) and project positions (advertised throughout the year).
 
 #### DRDO (Defence Research & Development Organisation)
 
-[DRDO](https://www.drdo.gov.in) is the R&D wing of the Ministry of Defence with 52 laboratories across India. The Life Sciences Directorate has several labs relevant for pharmacy graduates interested in defence-related biomedical research.
+DRDO is the R&D wing of the Ministry of Defence with 52 laboratories across India. The Life Sciences Directorate has several labs relevant for pharmacy graduates interested in defence-related biomedical research.
 
 **DRDO Life Sciences Labs for Pharmacy Graduates**
 
@@ -2087,18 +2097,18 @@ IASST offers JRF and Ph.D. programs in life sciences and natural products resear
 
 | Position                     | Eligibility                                                                                             | Stipend/Salary              |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------- |
-| Junior Research Fellow (JRF) | M.Sc./M.Pharm (Pharmacology/Toxicology/Life Sciences) + [CSIR-UGC NET](https://csirnet.nta.nic.in)/GATE | ₹37,000/month + HRA         |
+| Junior Research Fellow (JRF) | M.Sc./M.Pharm (Pharmacology/Toxicology/Life Sciences) + CSIR-UGC NET/GATE | ₹37,000/month + HRA         |
 | Senior Research Fellow (SRF) | JRF + 2 years experience                                                                                | ₹42,000/month + HRA         |
 | Research Associate (RA)      | Ph.D. in relevant field                                                                                 | ₹67,000/month + HRA         |
 | Project Associate            | M.Sc./M.Pharm                                                                                           | ₹25,000-35,000/month        |
 | Scientist B (RAC)            | M.Sc. (Life Sciences) + GATE                                                                            | Level 10 (₹56,100-1,77,500) |
 
-> **Note:** DRDO Scientist B recruitment through [RAC (Recruitment & Assessment Centre)](https://rac.gov.in) requires M.Sc. in Life Sciences with valid GATE score. B.Pharm/M.Pharm graduates can apply for JRF/Project positions at individual labs through walk-in interviews. Check [drdo.gov.in](https://www.drdo.gov.in) for current openings.
+> **Note:** DRDO Scientist B recruitment through [RAC (Recruitment & Assessment Centre)](https://rac.gov.in) requires M.Sc. in Life Sciences with valid GATE score. B.Pharm/M.Pharm graduates can apply for JRF/Project positions at individual labs through walk-in interviews. Check drdo.gov.in for current openings.
 {: .prompt-info }
 
 **How to Apply:**
 
-- **Scientist B:** Apply through [RAC](https://rac.gov.in) when notifications are released (GATE score required)
+- **Scientist B:** Apply through RAC when notifications are released (GATE score required)
 - **JRF/Project positions:** Check individual lab websites for walk-in interview notifications
 - **Internships:** Contact labs directly with NOC from your institution
 
@@ -2135,8 +2145,8 @@ Private colleges may admit without GPAT but won't provide stipends.
 
 Yes! B.Pharm students can appear for GATE in:
 
-- **Biotechnology (BT)** — Most relevant for pharma
-- **Life Sciences (XL)** — Broader scope
+- **Biotechnology (BT)**: Most relevant for pharma
+- **Life Sciences (XL)**: Broader scope
 
 GATE score is valid for 3 years and opens doors to IITs, NITs, and PSU jobs.
 
@@ -2166,7 +2176,7 @@ Based on your current status, here's what you should do:
 ### If you're a Final Year B.Pharm Student
 
 1. **Immediately:** Start GPAT preparation (6-8 months before exam)
-2. **Decide:** Research vs Industry vs Government — choose your path
+2. **Decide:** Research vs Industry vs Government, choose your path
 3. **Register:** Create accounts on NBEMS, GATE GOAPS portals
 4. **Apply:** Government jobs (RRB, SSC) alongside exam prep
 
@@ -2174,7 +2184,7 @@ Based on your current status, here's what you should do:
 
 1. **Research:** Identify Ph.D. opportunities at CSIR labs, IITs
 2. **Publish:** Work on research papers for better Ph.D. applications
-3. **NET:** Appear for [CSIR-UGC NET](https://csirnet.nta.nic.in) for JRF and lectureship eligibility
+3. **NET:** Appear for CSIR-UGC NET for JRF and lectureship eligibility
 4. **Industry:** Explore R&D roles in pharma companies
 
 ### If you're a D.Pharm Holder
@@ -2189,19 +2199,19 @@ Based on your current status, here's what you should do:
 
 | Category                        | Organization / Portal                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **National Entrance Exams**     | [GPAT](https://natboard.edu.in), [GATE](https://gate.iitk.ac.in), [NIPER JEE](https://www.niper.gov.in), [INI-CET](https://aiimsexams.ac.in), [GAT-B](https://www.rcb.res.in), [CSIR-UGC NET](https://csirnet.nta.nic.in), [CAT](https://iimcat.ac.in), [CMAT](https://cmat.nta.nic.in), [JAM](https://jam.iitd.ac.in), [CUET-PG](https://cuet.nta.nic.in), [JGEEBILS](https://www.ncbs.res.in/academic/admissions-JGEEBILS), [TIFR-GS](https://univ.tifr.res.in), [DHR-BRET](https://aiimsexams.ac.in) |
-| **State Level Exams**           | [MHT CET](https://cetcell.mahacet.org), [AP EAMCET](https://cets.apsche.ap.gov.in), [TS EAMCET](https://eamcet.tsche.ac.in), [KCET](https://kea.kar.nic.in), [WBJEE](https://wbjeeb.nic.in), [GUJCET](https://gseb.org), [OJEE](https://ojee.nic.in), [RUHS](https://www.ruhsraj.org), [HP PAT](https://himtu.ac.in)                                                                                                                                                                                    |
-| **University Entrance Exams**   | [BITSAT](https://www.bitsadmission.com), [MET Manipal](https://manipal.edu), [SRMJEEE](https://www.srmist.edu.in), [KAHER AIET](https://www.kaher.edu.in), [Jamia Hamdard](https://www.jamiahamdard.ac.in), [NMIMS NPAT](https://www.nmims.edu), [PU CET](https://puchd.ac.in)                                                                                                                                                                                                                          |
-| **Government Recruitment**      | [RRB](https://www.rrbcdg.gov.in), [SSC](https://ssc.gov.in), [UPSC](https://www.upsc.gov.in), [MPSC](https://mpsc.gov.in/home), [ESIC](https://esic.gov.in), [DSSSB](https://dsssb.delhi.gov.in), [FSSAI](https://www.fssai.gov.in), [ISRO](https://www.isro.gov.in), [RAC-DRDO](https://rac.gov.in), [AIIMS Recruitment](https://aiimsexams.ac.in)                                                                                                                                                     |
-| **Research Organizations**      | [CSIR](https://www.csir.res.in/en), [ICMR](https://www.icmr.gov.in), [DBT](https://dbtindia.gov.in), [DST](https://dst.gov.in), [DRDO](https://www.drdo.gov.in), [DAE](https://dae.gov.in), [BARC](https://www.barc.gov.in)                                                                                                                                                                                                                                                                             |
-| **Fellowship & Ph.D. Portals**  | [CSIR-HRDG](https://csirhrdg.res.in), [AcSIR](https://acsir.res.in), [HBNI](https://www.hbni.ac.in), [DBT-JRF](https://dbtindia.gov.in), [DST-INSPIRE](https://online-inspire.gov.in), [ICMR-JRF](https://www.icmr.gov.in/junior-research-fellowships-jrf.html)                                                                                                                                                                                                                                         |
-| **Premier Research Institutes** | [IISc](https://www.iisc.ac.in), [TIFR](https://www.tifr.res.in), [NCBS](https://www.ncbs.res.in), [JNCASR](https://www.jncasr.ac.in), [InStem](https://www.instem.res.in), [THSTI](https://thsti.res.in), [RCB](https://www.rcb.res.in), [NII](https://www.nii.res.in), [INST](https://www.inst.ac.in), [IASST](https://iasst.gov.in)                                                                                                                                                                   |
-| **CSIR Labs (Pharma-relevant)** | [CSIR-CDRI](https://www.cdri.res.in), [CSIR-IIIM](https://www.iiim.res.in), [CSIR-CIMAP](https://www.cimap.res.in), [CSIR-NBRI](https://www.nbri.res.in), [CSIR-IITR](https://iitr.res.in), [CSIR-IICT](https://www.iict.res.in), [CSIR-CFTRI](https://www.cftri.res.in), [CSIR-CCMB](https://www.ccmb.res.in)                                                                                                                                                                                          |
-| **Specialized Institutes**      | [NFSU](https://www.nfsu.ac.in), [NIFTEM](https://www.niftem.ac.in), [ITRA](https://itra.ac.in), [TMC](https://tmc.gov.in), [BRIT](https://www.britatom.gov.in)                                                                                                                                                                                                                                                                                                                                          |
-| **IISERs**                      | [IISER Pune](https://www.iiserpune.ac.in), [IISER Kolkata](https://www.iiserkol.ac.in), [IISER Mohali](https://www.iisermohali.ac.in), [IISER Bhopal](https://www.iiserb.ac.in), [IISER TVM](https://www.iisertvm.ac.in), [IISER Tirupati](https://www.iisertirupati.ac.in), [IISER Berhampur](https://www.iiserbpr.ac.in)                                                                                                                                                                              |
-| **Regulatory Bodies**           | [CDSCO](https://cdsco.gov.in), [IPC](https://ipc.gov.in), [PCI](https://www.pci.nic.in), [Dept. of Pharmaceuticals](https://pharmaceuticals.gov.in), [DHR](https://dhr.gov.in), [CTRI](https://ctri.nic.in)                                                                                                                                                                                                                                                                                             |
-| **Counselling & Admission**     | [CCMT](https://ccmt.admissions.nic.in), [NTA](https://www.nta.ac.in), [IISc Admissions](https://admissions.iisc.ac.in)                                                                                                                                                                                                                                                                                                                                                                                  |
-| **MBA Entrance Exams**          | [CAT](https://iimcat.ac.in), [CMAT](https://cmat.nta.nic.in), [MAT](https://mat.aima.in), [XAT](https://xatonline.in), [NMAT](https://www.nmat.org), [ATMA](https://www.atmaaims.com), [SNAP](https://www.snaptest.org)                                                                                                                                                                                                                                                                                 |
+| **National Entrance Exams**     | GPAT, GATE, NIPER JEE, INI-CET, GAT-B, CSIR-UGC NET, CAT, CMAT, JAM, CUET-PG, JGEEBILS, TIFR-GS, DHR-BRET |
+| **State Level Exams**           | MHT CET, AP EAMCET, [TS EAMCET](https://eamcet.tsche.ac.in), [KCET](https://kea.kar.nic.in), WBJEE, [GUJCET](https://gseb.org), OJEE, RUHS, HP PAT                                                                                                                                                                                    |
+| **University Entrance Exams**   | BITSAT, MET Manipal, SRMJEEE, KAHER AIET, Jamia Hamdard, NMIMS NPAT, PU CET                                                                                                                                                                                                                          |
+| **Government Recruitment**      | RRB, SSC, UPSC, MPSC, [ESIC](https://esic.gov.in), DSSSB, FSSAI, ISRO, RAC-DRDO, AIIMS Recruitment                                                                                                                                                     |
+| **Research Organizations**      | CSIR, ICMR, DBT, DST, DRDO, DAE, BARC                                                                                                                                                                                                                                                                             |
+| **Fellowship & Ph.D. Portals**  | [CSIR-HRDG](https://csirhrdg.res.in), AcSIR, HBNI, DBT-JRF, [DST-INSPIRE](https://online-inspire.gov.in), ICMR-JRF                                                                                                                                                                                                                                         |
+| **Premier Research Institutes** | IISc, TIFR, NCBS, JNCASR, InStem, THSTI, RCB, NII, INST, IASST                                                                                                                                                                   |
+| **CSIR Labs (Pharma-relevant)** | CSIR-CDRI, CSIR-IIIM, CSIR-CIMAP, CSIR-NBRI, CSIR-IITR, CSIR-IICT, CSIR-CFTRI, CSIR-CCMB                                                                                                                                                                                          |
+| **Specialized Institutes**      | NFSU, NIFTEM, ITRA, TMC, BRIT                                                                                                                                                                                                                                                                                                                                          |
+| **IISERs**                      | IISER Pune, IISER Kolkata, IISER Mohali, IISER Bhopal, IISER TVM, IISER Tirupati, IISER Berhampur                                                                                                                                                                              |
+| **Regulatory Bodies**           | CDSCO, IPC, PCI, Dept. of Pharmaceuticals, DHR, CTRI                                                                                                                                                                                                                                                                                             |
+| **Counselling & Admission**     | CCMT, [NTA](https://www.nta.ac.in), [IISc Admissions](https://admissions.iisc.ac.in)                                                                                                                                                                                                                                                                                                                                                                                  |
+| **MBA Entrance Exams**          | CAT, CMAT, MAT, XAT, NMAT, ATMA, SNAP                                                                                                                                                                                                                                                                                 |
 | **India Science Portal**        | [India Science & Technology](https://www.indiascienceandtechnology.gov.in)                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 ---

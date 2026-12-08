@@ -12,7 +12,7 @@ image:
   alt: R Programming Resource Guide - Learn R for Data Science and Statistics
 ---
 
-**R programming** is one of the most powerful languages for **data science**, **statistics**, and **machine learning**. Whether you're a complete beginner or looking to advance your R skills, this comprehensive guide covers everything you need to master **R programming** in 2024.
+**R programming** is one of the most powerful languages for **data science**, **statistics**, and **machine learning**. Whether you're a complete beginner or looking to advance your R skills, this practical guide covers the resources, packages, and workflows you need to master **R programming**.
 
 ## Table of Contents
 
@@ -35,7 +35,7 @@ image:
 - [🤖 Machine Learning & AI](#machine-learning)
 - [⚡ High Performance Computing](#high-performance)
 - [🔬 Specialized Analytics](#specialized-analytics)
-- [📝 R Markdown & Publishing](#publishing)
+- [📝 R Markdown, Quarto & Publishing](#publishing)
 - [🏆 Professional Development](#professional-development)
 
 ### 📚 **RESOURCES & COMMUNITY**
@@ -63,7 +63,7 @@ flowchart TD
     C2 --> D
     C3 --> D
 
-    D --> D1["📝 R Markdown"]
+    D --> D1["📝 R Markdown / Quarto"]
     D --> D2["📊 Interactive Viz"]
     D --> D3["💾 Data Import/Export"]
 
@@ -92,19 +92,19 @@ flowchart TD
 
 ### 🟢 **Beginner Path (0-3 months)**
 
-1. Install R + RStudio → Complete [Swirl](https://swirlstats.com/){:target="_blank" rel="noopener"} lessons
-2. Read [R for Data Science](https://r4ds.hadley.nz/){:target="_blank" rel="noopener"} chapters 1-8
+1. Install R + RStudio → Complete Swirl lessons
+2. Read *R for Data Science* chapters 1-8
 3. Master: `dplyr`, `ggplot2`, basic data types
 
 ### 🟡 **Intermediate Path (3-12 months)**
 
-4. Learn R Markdown → Create reproducible reports
-2. Explore interactive viz → [plotly](https://plotly.com/r/){:target="_blank" rel="noopener"}, [DT](https://rstudio.github.io/DT/){:target="_blank" rel="noopener"}
-3. Practice [Tidy Tuesday](https://github.com/rfordatascience/tidytuesday){:target="_blank" rel="noopener"} → Build portfolio
+1. Learn R Markdown or Quarto → Create reproducible reports
+2. Explore interactive viz → plotly, DT
+3. Practice Tidy Tuesday → Build portfolio
 
 ### 🔴 **Advanced Path (12+ months)**
 
-7. Choose specialization → ML, HPC, or domain-specific
+1. Choose specialization → ML, HPC, or domain-specific
 2. Contribute to open source → Build expertise
 
 **Coming from Python/SQL?** Start at [Intermediate Level](#online-learning)
@@ -123,7 +123,7 @@ flowchart TD
 ### Alternative IDEs & Editors
 - [VSCode](https://code.visualstudio.com/){:target="_blank" rel="noopener"} - With [R extension](https://marketplace.visualstudio.com/items?itemName=Ikuyadeu.r){:target="_blank" rel="noopener"} and [R LSP](https://marketplace.visualstudio.com/items?itemName=REditorSupport.r-lsp){:target="_blank" rel="noopener"}
 - [Jupyter Notebook](https://jupyter.org/){:target="_blank" rel="noopener"} - With [IRkernel](https://github.com/IRkernel/IRkernel){:target="_blank" rel="noopener"} for R
-- [Vim/Neovim](https://neovim.io/){:target="_blank" rel="noopener"} - With [Nvim-R plugin](https://github.com/jalvesaq/Nvim-R){:target="_blank" rel="noopener"}
+- [Vim/Neovim](https://neovim.io/){:target="_blank" rel="noopener"} - With [R.nvim](https://github.com/R-nvim/R.nvim){:target="_blank" rel="noopener"} (modern Lua successor to Nvim-R)
 - [Emacs + ESS](https://ess.r-project.org/){:target="_blank" rel="noopener"} - Emacs Speaks Statistics
 
 ### Installation Steps
@@ -154,14 +154,14 @@ flowchart LR
 
 ---
 
-# 🟢 BEGINNER (0-3 months)
+## 🟢 BEGINNER (0-3 months)
 
 ## 🌱 Interactive Learning {#beginner}
 
 ### 🆓 Start Here (Week 1-2)
 - [Swirl](https://swirlstats.com/){:target="_blank" rel="noopener"} - Interactive R lessons in your console ⭐ **Best first step**
 - [freeCodeCamp R Course](https://www.freecodecamp.org/news/r-programming-course/){:target="_blank" rel="noopener"} - Complete beginner course (⏱️ 4 hours)
-- [Posit Cloud](https://posit.cloud/){:target="_blank" rel="noopener"} - Run R in browser, no installation needed
+- Posit Cloud - Run R in browser, no installation needed
 
 ## 📖 Core Concepts {#core-concepts}
 
@@ -187,14 +187,14 @@ flowchart LR
 
 ---
 
-# 🟡 INTERMEDIATE (3-12 months)
+## 🟡 INTERMEDIATE (3-12 months)
 
 ## 🎓 Top Online Learning Platforms {#online-learning}
 
 ### 💰 Premium Platforms
 - [DataCamp](https://app.datacamp.com/learn/courses?technologies=1){:target="_blank" rel="noopener"} - Interactive R courses (💳 Paid, ⭐ Beginner-friendly)
 - [DataQuest](https://www.dataquest.io/){:target="_blank" rel="noopener"} - Data science focused (💳 Paid, ⭐ Project-based)
-- [Udemy R Bootcamps](https://www.udemy.com/courses/search/?q=r%20programming){:target="_blank" rel="noopener"} - Comprehensive courses (💳 Paid)
+- [Udemy R Bootcamps](https://www.udemy.com/courses/search/?q=r%20programming){:target="_blank" rel="noopener"} - Structured video courses (💳 Paid)
 - [LinkedIn Learning R](https://www.linkedin.com/learning/topics/r){:target="_blank" rel="noopener"} - Professional development (💳 Paid)
 
 ### 🆓 Free Platforms
@@ -206,7 +206,7 @@ flowchart LR
 ## 📊 Portfolio Building {#portfolio-building}
 
 ### Build Your Portfolio
-- [Tidy Tuesday](https://github.com/rfordatascience/tidytuesday){:target="_blank" rel="noopener"} - Weekly data projects ⭐ **Essential**
+- Tidy Tuesday - Weekly data projects ⭐ **Essential**
 - [GitHub Pages](https://pages.github.com/){:target="_blank" rel="noopener"} - Host your R projects
 - [Kaggle Competitions](https://www.kaggle.com/competitions){:target="_blank" rel="noopener"} - Real-world challenges
 
@@ -252,7 +252,7 @@ flowchart LR
 
 ---
 
-# 🔴 ADVANCED (12+ months)
+## 🔴 ADVANCED (12+ months)
 
 ## 🤖 Machine Learning & AI {#machine-learning}
 
@@ -331,7 +331,7 @@ flowchart LR
 - [collapse](https://sebkrantz.github.io/collapse/){:target="_blank" rel="noopener"} - Advanced data transformation
 
 ### C++ Integration
-- [Rcpp](https://www.rcpp.org/){:target="_blank" rel="noopener"} - Seamless R and C++ integration (⭐ Essential for speed)
+- [Rcpp](https://www.rcpp.org/){:target="_blank" rel="noopener"} - Direct R and C++ integration (⭐ Essential for speed)
 - [cpp11](https://cpp11.r-lib.org/){:target="_blank" rel="noopener"} - Modern C++ interface for R
 - [RcppArmadillo](https://cran.r-project.org/package=RcppArmadillo){:target="_blank" rel="noopener"} - Linear algebra with Armadillo
 
@@ -355,7 +355,7 @@ flowchart LR
 - [forecast](https://pkg.robjhyndman.com/forecast/){:target="_blank" rel="noopener"} - Classical forecasting methods
 
 ### Network Analysis
-- [igraph](https://igraph.org/r/){:target="_blank" rel="noopener"} - Comprehensive network analysis (⭐ Most popular)
+- [igraph](https://igraph.org/r/){:target="_blank" rel="noopener"} - Full-featured network analysis (⭐ Most popular)
 - [tidygraph](https://tidygraph.data-imaginist.com/){:target="_blank" rel="noopener"} - Tidy API for graph manipulation
 - [ggraph](https://ggraph.data-imaginist.com/){:target="_blank" rel="noopener"} - Grammar of graphics for networks
 
@@ -365,15 +365,16 @@ flowchart LR
 - [bayesplot](https://mc-stan.org/bayesplot/){:target="_blank" rel="noopener"} - Plotting for Bayesian models
 
 ### Big Data & Performance
-- [arrow](https://arrow.apache.org/docs/r/){:target="_blank" rel="noopener"} - Apache Arrow columnar format (⭐ Fastest)
-- [sparklyr](https://spark.rstudio.com/){:target="_blank" rel="noopener"} - R interface to Apache Spark
-- [data.table](https://rdatatable.gitlab.io/data.table/){:target="_blank" rel="noopener"} - Fast data manipulation
+- arrow - Apache Arrow columnar format (⭐ Fastest)
+- sparklyr - R interface to Apache Spark
+- data.table - Fast data manipulation
 
 ---
 
-## 📝 R Markdown for Publishing {#publishing}
+## 📝 R Markdown & Quarto for Publishing {#publishing}
 
 ### Create Books, Presentations & Websites
+- [Quarto](https://quarto.org/){:target="_blank" rel="noopener"} - Modern open-source scientific and technical publishing system (successor to R Markdown)
 - [R Markdown: The Definitive Guide](https://bookdown.org/yihui/rmarkdown/){:target="_blank" rel="noopener"} - Complete R Markdown guide
 - [bookdown](https://bookdown.org/){:target="_blank" rel="noopener"} - Write books and long-form articles
 - [xaringan](https://slides.yihui.org/xaringan/){:target="_blank" rel="noopener"} - Create HTML presentations
@@ -402,15 +403,15 @@ flowchart LR
 
 ---
 
-# 📚 RESOURCES & COMMUNITY
+## 📚 RESOURCES & COMMUNITY
 
 ## 📖 Books & Documentation {#books-docs}
 
 ### Essential Books (Free Online)
-- [R for Data Science](https://r4ds.hadley.nz/){:target="_blank" rel="noopener"} - The definitive guide ⭐
+- *R for Data Science* - The definitive guide ⭐ (linked in Essential Reading above)
 - [R Graphics Cookbook](https://r-graphics.org/){:target="_blank" rel="noopener"} - Data visualization recipes
 - [Big Book of R](https://www.bigbookofr.com/){:target="_blank" rel="noopener"} - 200+ R books collection
-- [Text Mining with R](https://www.tidytextmining.com/){:target="_blank" rel="noopener"} - Natural language processing
+- *Text Mining with R* - Natural language processing (see `tidytext` above)
 
 ### Official Documentation
 - [R Cheatsheets](https://posit.co/resources/cheatsheets/){:target="_blank" rel="noopener"} - Quick reference cards
@@ -426,8 +427,8 @@ flowchart LR
 - [Andrew Couch](https://www.youtube.com/c/AndrewCouch){:target="_blank" rel="noopener"} - Modern R tutorials
 
 ### Complete Courses
-- [freeCodeCamp R Course](https://www.freecodecamp.org/news/r-programming-course/){:target="_blank" rel="noopener"} - 4-hour complete course
-- [Edureka R Tutorial](https://www.youtube.com/watch?v=fDRa82lxzaU){:target="_blank" rel="noopener"} - 6-hour comprehensive tutorial
+- freeCodeCamp R Course - 4-hour complete course (linked in Interactive Learning above)
+- [Edureka R Tutorial](https://www.youtube.com/watch?v=fDRa82lxzaU){:target="_blank" rel="noopener"} - 6-hour end-to-end tutorial
 
 ### Data Science Inspiration
 
@@ -445,7 +446,7 @@ flowchart LR
 ### Communities
 - [R-Ladies Global](https://rladies.org/){:target="_blank" rel="noopener"} - Promoting gender diversity in R
 - [R User Groups](https://www.meetup.com/pro/r-user-groups/){:target="_blank" rel="noopener"} - Local meetups worldwide
-- [R4DS Online Learning Community](https://www.rfordatasci.com/){:target="_blank" rel="noopener"} - Study groups
+- [Data Science Learning Community (DSLC)](https://dslc.io/){:target="_blank" rel="noopener"} - Study groups & Slack (formerly R4DS Online Learning Community)
 
 ### News & Blogs
 - [R Weekly](https://rweekly.org/){:target="_blank" rel="noopener"} - Weekly R news
@@ -520,7 +521,7 @@ A: Both are excellent. R excels in statistics and visualization, Python in gener
 A: Basic proficiency: 2-4 weeks of regular practice. Intermediate level: 2-3 months. Advanced: 6+ months.
 
 **Q: Do I need a statistics background?**
-A: Not required to start! You can learn statistics and R together. [ModernDive](https://moderndive.com/){:target="_blank" rel="noopener"} is perfect for this.
+A: Not required to start! You can learn statistics and R together. *ModernDive* is perfect for this.
 
 **Q: What's the difference between R and RStudio?**
 A: R is the programming language, RStudio is the IDE (editor) that makes R easier to use.
@@ -529,21 +530,23 @@ A: R is the programming language, RStudio is the IDE (editor) that makes R easie
 A: Yes! R, RStudio, and most learning resources are completely free.
 
 **Q: Which machine learning package should I start with?**
-A: **Intermediate**: Start with [tidymodels](https://www.tidymodels.org/){:target="_blank" rel="noopener"} (modern, tidy). **Advanced**: [caret](https://topepo.github.io/caret/){:target="_blank" rel="noopener"} for comprehensive features.
+A: **Intermediate**: Start with `tidymodels` (modern, tidy). **Advanced**: `caret` for a wide range of classic workflows.
 
 **Q: How do I make my R code faster?**
-A: **Intermediate**: Use [data.table](https://rdatatable.gitlab.io/data.table/){:target="_blank" rel="noopener"} for large data. **Advanced**: [Rcpp](https://www.rcpp.org/){:target="_blank" rel="noopener"} for intensive tasks, [future](https://future.futureverse.org/){:target="_blank" rel="noopener"} for parallel processing.
+A: **Intermediate**: Use `data.table` for large data. **Advanced**: `Rcpp` for intensive tasks, `future` for parallel processing.
 
 **Q: What's the best way to create interactive visualizations?**
-A: **Intermediate**: [plotly](https://plotly.com/r/){:target="_blank" rel="noopener"} for ggplot2 conversion. **Advanced**: [DT](https://rstudio.github.io/DT/){:target="_blank" rel="noopener"} for tables, [shiny](https://shiny.rstudio.com/){:target="_blank" rel="noopener"} for full applications.
+A: **Intermediate**: `plotly` for ggplot2 conversion. **Advanced**: `DT` for tables, [shiny](https://shiny.rstudio.com/){:target="_blank" rel="noopener"} for full applications.
 
 **Q: What's the learning path from beginner to expert?**
-A: **Beginner (0-3mo)**: R basics + ggplot2 + dplyr → **Intermediate (3-12mo)**: R Markdown + specialized packages → **Advanced (12mo+)**: ML + HPC + domain expertise.
+A: **Beginner (0-3mo)**: R basics + ggplot2 + dplyr → **Intermediate (3-12mo)**: R Markdown / Quarto + specialized packages → **Advanced (12mo+)**: ML + HPC + domain expertise.
 
 ## 🔗 Related Topics
 
 ### **Explore More:**
 
+- [Ubuntu Fresh Install Setup Guide (includes R & RStudio)]({% post_url 2021-08-20-ubuntu-fresh-install-setup-guide %})
+- [macOS Fresh Install Setup Guide (includes R & RStudio)]({% post_url 2022-03-23-macos-fresh-install-setup-guide %})
 - [R Category](/categories/r/)
 - [Programming Tutorials](/categories/programming/)
 - [R Statistics Guides](/tags/r-statistics/)
@@ -551,11 +554,11 @@ A: **Beginner (0-3mo)**: R basics + ggplot2 + dplyr → **Intermediate (3-12mo)*
 
 ### **Quick Reference Cards:**
 
-- [RStudio Cheat Sheets](https://posit.co/resources/cheatsheets/){:target="_blank" rel="noopener"} - Official reference cards
-- [R Reference Card](https://cran.r-project.org/doc/contrib/Baggott-refcard-v2.pdf){:target="_blank" rel="noopener"} - Comprehensive R reference
+- RStudio Cheat Sheets - Official reference cards (linked under Official Documentation above)
+- [R Reference Card](https://cran.r-project.org/doc/contrib/Baggott-refcard-v2.pdf){:target="_blank" rel="noopener"} - Compact R reference
 - [Data Wrangling Cheat Sheet](https://github.com/rstudio/cheatsheets/blob/main/data-transformation.pdf){:target="_blank" rel="noopener"} - dplyr and tidyr
-- [ggplot2 Cheat Sheet](https://github.com/rstudio/cheatsheets/blob/main/data-visualization-2.1.pdf){:target="_blank" rel="noopener"} - Data visualization
+- [ggplot2 Cheat Sheet](https://github.com/rstudio/cheatsheets/blob/main/cheatsheets/data-visualization.pdf){:target="_blank" rel="noopener"} - Data visualization
 
 ---
 
-*💡 **Pro Tip**: Join the [R4DS Online Learning Community](https://www.rfordatasci.com/){:target="_blank" rel="noopener"} for study groups and mentorship!*
+*💡 **Pro Tip**: Join the Data Science Learning Community (DSLC) for study groups and mentorship!*

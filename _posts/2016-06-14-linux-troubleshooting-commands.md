@@ -11,7 +11,7 @@ image:
   alt: Essential Linux Commands for System Troubleshooting & Monitoring Guide
 ---
 
-Mastering **Linux troubleshooting commands** is essential for system administrators and DevOps engineers. This comprehensive guide covers the most important **Linux system administration commands** for diagnosing issues, monitoring performance, and maintaining healthy systems.
+Mastering **Linux troubleshooting commands** is essential for system administrators and DevOps engineers. This guide covers the most important **Linux system administration commands** for diagnosing issues, monitoring performance, and maintaining healthy systems.
 
 Whether you're troubleshooting performance issues, managing services, or diagnosing network problems, these commands will help you quickly identify and resolve system issues.
 
@@ -72,7 +72,7 @@ systemctl status        # Service status
 
 # Quick troubleshooting
 journalctl -f           # Follow system logs
-netstat -tulpn         # List open ports
+ss -tulpn               # List open ports (modern replacement for netstat)
 ps aux | head -10      # Top processes
 lsof -i                # Network connections
 ```
@@ -252,8 +252,9 @@ Create and manage custom systemd services:
 
 #### Service File Locations
 
-- System services: `/etc/systemd/system/`
-- User services: `/usr/lib/systemd/system/`
+- System services (custom/admin): `/etc/systemd/system/`
+- Vendor/package system services: `/usr/lib/systemd/system/`
+- User services: `~/.config/systemd/user/`
 
 #### Example: Loki Service
 
@@ -727,7 +728,7 @@ du -s */ | sort -nr         # KB, sorted largest first
 du -sh /path/to/folder      # human-readable (K, M, G, T)
 du -s /path/to/folder       # KB
 du -sm /path/to/folder      # MB
-du -sg /path/to/folder      # GB
+du -sBG /path/to/folder     # GB (GNU/Linux)
 
 # Files by size (descending)
 ls -lhS                     # human-readable
@@ -745,7 +746,7 @@ Modify file and directory ownership:
 ```bash
 # Change ownership recursively
 sudo chown -R username:groupname ./directory/
-sudo chown -R snikam:snikam ./Prod/
+sudo chown -R appuser:appuser ./Prod/
 
 # Change ownership for single file
 sudo chown username:groupname filename
@@ -868,7 +869,7 @@ kubectl describe node
 
 # Start Minikube with custom resources
 minikube start --cpus=4 --nodes=2 --memory=8192 --disk-size=32g
-minikube start --kubernetes-version=v1.32.0 --cpus=4 --memory=8192 --disk-size=30g --vm-driver=hyperkit
+minikube start --kubernetes-version=v1.32.0 --cpus=4 --memory=8192 --disk-size=30g --driver=docker
 ```
 
 ### AWS CLI Operations
@@ -928,8 +929,8 @@ root      1234 95.2  2.1 123456  8192 ?        R    10:30   5:23 problematic_app
 
 1. `free -h` - Check available memory
 2. `ps aux --sort -%mem | head -10` - Find memory hogs
-3. `sudo swapoff -a && sudo swapon -a` - Clear swap cache
-4. `systemctl restart <memory-intensive-service>`
+3. `dmesg -T | grep -i -E "oom|killed process"` - Check if the kernel OOM killer terminated processes
+4. `systemctl restart <memory-intensive-service>` (avoid running `swapoff -a` under memory pressure, as forcing swapped pages back into RAM can trigger the OOM killer)
 
 **Example Output:**
 ```bash
@@ -975,6 +976,9 @@ Swap:          2.0G        1.8G        200M
 5. `sudo journalctl --vacuum-size=500M` - Free space from oversized systemd journal logs
 
 ## Log Management & Analysis
+
+> **Centralizing logs across multiple servers?** See our [Open-Source Log Management Tools Comparison]({% post_url 2026-09-06-open-source-log-management-tools-compared %}) for Loki, ClickHouse, OpenSearch, and VictoriaLogs.
+{: .prompt-tip }
 
 ### Critical Log Locations
 
@@ -1051,11 +1055,11 @@ ps aux | grep -E "(nc|netcat|ncat)"
 ps aux | grep -v "\[.*\]" | awk '{print $11}' | sort | uniq -c | sort -nr
 
 # Check listening ports and associated processes
-netstat -tulpn | grep LISTEN
+ss -tulpn | grep LISTEN
 lsof -i -P -n | grep LISTEN
 
 # Check for unusual network connections
-netstat -an | grep ESTABLISHED
+ss -ant | grep ESTAB
 ss -tuln | grep LISTEN
 ```
 
@@ -1085,13 +1089,12 @@ apt remove <package>         # Remove package
 apt list --installed         # List installed packages
 ```
 
-**CentOS/RHEL:**
+**RHEL / CentOS Stream / Alma / Rocky:**
 ```bash
-yum update                   # Update packages (CentOS 7)
-dnf update                   # Update packages (CentOS 8+)
-yum install <package>        # Install package
-yum search <package>         # Search package
-yum remove <package>         # Remove package
+dnf update                   # Update packages (RHEL 8+/CentOS Stream; yum on legacy CentOS 7)
+dnf install <package>        # Install package
+dnf search <package>         # Search package
+dnf remove <package>         # Remove package
 ```
 
 **Arch Linux:**
@@ -1170,7 +1173,7 @@ System Issue?
 │   │   └── Restart NetworkManager (systemctl restart NetworkManager)
 │   ├── Slow connection → Check routing (traceroute, mtr)
 │   │   └── Investigate network path issues
-│   └── Port issues → Check listening ports (netstat -tulpn)
+│   └── Port issues → Check listening ports (ss -tulpn)
 │       └── Configure firewall or restart services
 ├── Service Problem?
 │   ├── Won't start → Check logs (journalctl -u <service>)
@@ -1192,14 +1195,14 @@ System Issue?
 
 ## Conclusion
 
-This comprehensive guide covers essential **Linux troubleshooting commands** for system administrators and DevOps engineers. Regular practice with these commands will improve your ability to quickly diagnose and resolve system issues.
+This guide covers essential **Linux troubleshooting commands** for system administrators and DevOps engineers. Regular practice with these commands will improve your ability to quickly diagnose and resolve system issues.
 
 ### Key Takeaways
 
 - **System monitoring**: Use `htop`, `top`, and `ps` for process analysis
 - **Service management**: Master `systemctl` and `journalctl` for service control
-- **Network troubleshooting**: Leverage `netstat`, `lsof`, and `nmap` for network issues
-- **Performance analysis**: Utilize `free`, `vmstat`, and `du` for resource monitoring
+- **Network troubleshooting**: Use `ss`, `lsof`, and `nmap` for network issues
+- **Performance analysis**: Run `free`, `vmstat`, and `du` for resource monitoring
 - **Log analysis**: Use `journalctl` with various filters for effective troubleshooting
 
 Bookmark this guide for quick reference during system troubleshooting sessions. Regular use of these commands will make you more efficient at maintaining Linux systems.
@@ -1210,7 +1213,7 @@ Bookmark this guide for quick reference during system troubleshooting sessions. 
 # Emergency troubleshooting one-liners
 htop                                    # System overview
 journalctl -f                          # Live system logs
-netstat -tulpn | grep LISTEN           # Open ports
+ss -tulpn | grep LISTEN                # Open ports
 ps aux --sort -%cpu | head -5          # Top CPU users
 free -h && df -h                       # Memory and disk
 systemctl --failed                     # Failed services
@@ -1220,8 +1223,8 @@ systemctl --failed                     # Failed services
 
 ### Development Workflow Integration
 
-- **[Complete Git Workflows Guide]({% post_url 2023-01-31-git-workflows-guide %}){:target="_blank"}** - Master Git commands and workflows for version control in your Linux development environment
-- **[Ubuntu Fresh Install Setup Guide]({% post_url 2021-08-20-ubuntu-fresh-install-setup-guide %}){:target="_blank"}** - Complete Ubuntu development environment setup and system configuration
+- **[Complete Git Workflows Guide]({% post_url 2023-01-31-git-workflows-guide %})** - Master Git commands and workflows for version control in your Linux development environment
+- **[Ubuntu Fresh Install Setup Guide]({% post_url 2021-08-20-ubuntu-fresh-install-setup-guide %})** - Complete Ubuntu development environment setup and system configuration
 
 ### System Administration
 

@@ -12,9 +12,10 @@ image:
   alt: Complete Grafana Automation with Ansible CRUD Operations Guide
 ---
 
-Stop clicking through Grafana's UI for repetitive configuration tasks. This comprehensive guide shows you how to **version-control your entire monitoring stack**, ensure **consistent deployments** across dev/staging/production, and **eliminate configuration drift** using proven automation patterns. Whether you're managing a single Grafana instance or orchestrating dozens across cloud and on-premises environments, you'll master the tools and techniques that DevOps teams rely on for **scalable monitoring operations**.
+Stop clicking through Grafana's UI for repetitive configuration tasks. This guide shows you how to **version-control your entire monitoring stack**, ensure **consistent deployments** across dev/staging/production, and **eliminate configuration drift** using proven automation patterns. Whether you're managing a single Grafana instance or orchestrating dozens across cloud and on-premises environments, you'll master the tools and techniques that DevOps teams rely on for **scalable monitoring operations**.
 
 > **Quick Start**: Jump to [ready-to-use examples](#ready-to-use-examples) for immediate automation or explore our [GitHub repository](https://github.com/sagarnikam123/sagarnikam123-blog-youtube-code-samples/tree/main/grafana-automation) for complete automation suite including Ansible, guides, and documentation.
+{: .prompt-tip }
 
 ## Table of Contents
 
@@ -122,12 +123,15 @@ git clone https://github.com/sagarnikam123/sagarnikam123-blog-youtube-code-sampl
 cd sagarnikam123-blog-youtube-code-samples/grafana-automation/
 ```
 
-**2. Configure your Grafana URL and API key**:
+**2. Configure your Grafana URL and Service Account Token**:
 ```bash
 # Quick setup for local Grafana
+# Create a Service Account token in Administration -> Users and access -> Service accounts
 echo "grafana_url: http://localhost:3000" > host_vars/grafana-local.yml
-echo "grafana_api_key: your-api-key-here" >> host_vars/grafana-local.yml
+echo "grafana_api_key: your-service-account-token-here" >> host_vars/grafana-local.yml
 ```
+> **Note on `grafana_api_key`:** Grafana deprecated legacy API keys in favor of **Service Account Tokens (SATs)**. The `grafana.grafana` collection keeps the `grafana_api_key` parameter name for backward compatibility, so generate a Service Account Token and pass it as `grafana_api_key`.
+{: .prompt-info }
 
 **3. Test and create your first resource**:
 ```bash
@@ -214,6 +218,7 @@ grafana_local
 **Execution**: See [Common Execution Options](#common-execution-options-for-both-method-2--method-3) below for detailed examples.
 
 > **💡 Tip**: If you completed the [Quick Start](#quick-start-5-minutes), you're already using Method 2. The examples below show additional configuration options and multi-environment setups.
+{: .prompt-tip }
 
 ### Method 3: Production Setup
 
@@ -237,11 +242,12 @@ grafana_api_key: "<your-prod-2-api-token>"
 
 **For production**: Encrypt sensitive files using `ansible-vault encrypt host_vars/grafana-prod-*.yml`
 
-**Note**: `grafana_admin_name` and `grafana_admin_password` are only required for user management operations. Most automation (datasources, dashboards, folders) uses API keys only.
+**Note**: `grafana_admin_name` and `grafana_admin_password` are only required for user management operations. Most automation (datasources, dashboards, folders) uses Service Account Tokens passed via `grafana_api_key`.
 
 **Execution**: See [Common Execution Options](#common-execution-options-for-both-method-2--method-3) below for detailed examples.
 
 > **🔒 Security**: This method encrypts sensitive data using `ansible-vault`. For development/testing, you can use [Method 2](#method-2-development-setup-recommended) without encryption.
+{: .prompt-info }
 
 ### Common Execution Options (for both Method 2 & Method 3)
 
@@ -501,6 +507,9 @@ ansible-playbook -i inventory.ini operations/folder/folder_crud_workflow.yml -e 
 ### Datasource Management
 
 **Files**: `grafana-automation/ansible/operations/datasource/` - Individual CRUD operations or `datasource_crud_workflow.yml` for complete workflow
+
+> **Choosing backends for Grafana datasources?** Compare Prometheus/VictoriaMetrics/Mimir in our [Open-Source Metrics Tools guide]({% post_url 2026-09-05-open-source-metrics-tools-compared %}), Loki/OpenSearch/ClickHouse in [Open-Source Log Management Tools]({% post_url 2026-09-06-open-source-log-management-tools-compared %}), or full stacks in our [Open-Source Observability Platform Comparison]({% post_url 2026-09-07-open-source-observability-platform-comparison %}).
+{: .prompt-tip }
 
 **Create Operations** (`operations/datasource/datasource_create.yml`):
 ```yaml
@@ -1379,7 +1388,7 @@ ansible-playbook -i inventory.ini operations/cloud_plugin/cloud_plugin_delete.ym
 
 **⚠️ Important Findings**:
 
-- **Module Bug**: The `grafana.grafana.cloud_plugin` module has a KeyError bug in `present_cloud_plugin()` function ([Issue #453](https://github.com/grafana/grafana-ansible-collection/issues/453))
+- **Module Bug**: The `grafana.grafana.cloud_plugin` module has a KeyError bug in `present_cloud_plugin()` function (Issue #453)
 - **Affected Operations**: Create and update operations fail with `KeyError: 'grafana_api_key'`
 - **Working Operations**: Delete operations work but may have permission issues
 - **Read Operations**: Work perfectly using direct instance API calls (`/api/plugins`)
@@ -1484,7 +1493,7 @@ ansible-playbook -i inventory.ini operations/cloud_stack/cloud_stack_delete.yml 
 **⚠️ Important Findings**:
 
 - **Free Tier Limitations**: Grafana Cloud Free tier allows only 1 stack, preventing create/update operations
-- **Read Operations**: Work perfectly and return comprehensive stack information including all service URLs
+- **Read Operations**: Work perfectly and return full stack information including all service URLs
 - **Parameter Issues**: Delete operation has validation issues with instance ID/slug parameters
 - **Functional Module**: The `grafana.grafana.cloud_stack` module works correctly within tier limitations
 
@@ -1509,7 +1518,7 @@ ansible-playbook -i inventory.ini operations/cloud_stack/cloud_stack_delete.yml 
 
 ### Q: How do I fix "Authentication Failed" errors?
 
-**A:** Check your API token validity and verify the Grafana URL is accessible. Ensure your API key has the required permissions for the operations you're trying to perform.
+**A:** Check your Service Account Token validity and verify the Grafana URL is accessible. Ensure your Service Account has the required role/permissions (`Admin` or `Editor`) for the operations you're trying to perform.
 
 ### Q: What should I do if I get "Module Not Found" errors?
 
@@ -1518,57 +1527,9 @@ ansible-playbook -i inventory.ini operations/cloud_stack/cloud_stack_delete.yml 
 ansible-galaxy collection install grafana.grafana
 ```
 
-### Q: How do I view encrypted vault files?
+### Q: How do I manage or fix `ansible-vault` files?
 
-**A:** Use these commands:
-```bash
-# View encrypted vault file (requires password)
-ansible-vault view vault.yml
-
-# View with password file
-ansible-vault view vault.yml --vault-password-file .vault_pass
-```
-
-### Q: I get "vault.yml exists, please use 'edit' instead" - how to fix?
-
-**A:** This means the file already exists. Use:
-```bash
-# Edit existing vault
-ansible-vault edit vault.yml
-
-# Or encrypt existing plain text file
-ansible-vault encrypt vault.yml
-```
-
-### Q: What does "input is not vault encrypted data" error mean?
-
-**A:** The file is not encrypted. Check if it's plain text and encrypt it:
-```bash
-# Check if file is plain text
-cat vault.yml
-
-# Encrypt existing plain text file
-ansible-vault encrypt vault.yml
-
-# If issues persist, recreate the vault
-rm vault.yml
-ansible-vault create vault.yml
-```
-
-### Q: How do I securely delete vault files?
-
-**A:** Use secure deletion methods:
-```bash
-# Remove encrypted vault file
-rm vault.yml
-
-# Or securely delete (overwrite before deletion)
-shred -vfz -n 3 vault.yml  # Linux
-rm -P vault.yml            # macOS
-
-# Recreate vault with new credentials
-ansible-vault create vault.yml
-```
+**A:** See the [Vault File Issues](#troubleshooting) commands in the Troubleshooting section below for viewing, editing, encrypting, and securely deleting vault files.
 
 ### Q: Can I use this with managed Grafana services?
 
@@ -1576,7 +1537,7 @@ ansible-vault create vault.yml
 
 ### Q: Do I need admin credentials for all operations?
 
-**A:** No. Most operations (datasources, dashboards, folders) only require API keys. Admin username/password is only needed for user management operations.
+**A:** No. Most operations (datasources, dashboards, folders) only require a Service Account Token passed via `grafana_api_key`. Admin username/password is only needed for user management operations.
 
 ### Q: Which Grafana modules are fully functional?
 
@@ -1643,6 +1604,6 @@ ansible-vault create vault.yml
 
 ## References
 
-- [Grafana Ansible Collection](https://github.com/grafana/grafana-ansible-collection)
-- [Ansible Grafana Collection Documentation](https://docs.ansible.com/ansible/latest/collections/grafana/grafana/)
+- Grafana Ansible Collection
+- Ansible Grafana Collection Documentation
 - [Grafana API Documentation](https://grafana.com/docs/grafana/latest/developers/http_api/)

@@ -181,8 +181,9 @@ bundle exec jekyll serve
 **Prerequisites:** Docker installed
 
 ```bash
-# Run Jekyll in Docker
-docker run --rm -v "$PWD:/srv/jekyll" -p 4000:4000 jekyll/jekyll:latest jekyll serve
+# Run Jekyll in a modern Ruby container (the legacy jekyll/jekyll image was frozen in 2021)
+docker run --rm -v "$PWD:/srv/jekyll" -w /srv/jekyll -p 4000:4000 ruby:3.3 \
+  bash -c "bundle install && bundle exec jekyll serve --host 0.0.0.0"
 ```
 
 > 💡 **Why Docker?** Avoids Ruby installation complexity and ensures consistent environment across different operating systems.
@@ -361,7 +362,7 @@ touch _posts/$(date +%Y-%m-%d)-my-first-post.md
 ```
 
 **Step 2: Add content**
-```markdown
+````markdown
 ---
 title: "My First Blog Post"
 date: $(date +%Y-%m-%d) 12:00:00 +0000
@@ -390,7 +391,7 @@ jekyll serve --drafts
 ### Links
 
 [Jekyll Documentation](https://jekyllrb.com/docs/)
-```
+````
 
 > ⚠️ **Naming Convention:** File must be named `YYYY-MM-DD-title.md` or it won't be recognized as a post.
 
@@ -404,7 +405,7 @@ jekyll serve --drafts
 
 > 💡 **Why Drafts?** Work on posts without publishing them. Perfect for longer articles or collaborative writing.
 
-<div class="mermaid">
+```mermaid
 flowchart LR
     A[Create Draft] --> B[Preview with --drafts]
     B --> C[Edit & Refine]
@@ -413,7 +414,7 @@ flowchart LR
 
     style A fill:#fff3e0
     style E fill:#c8e6c9
-</div>
+```
 
 ```bash
 # Create draft
@@ -542,12 +543,12 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
 
     - name: Setup Ruby
       uses: ruby/setup-ruby@v1
       with:
-        ruby-version: 3.0
+        ruby-version: '3.3'
         bundler-cache: true
 
     - name: Build site
@@ -589,8 +590,8 @@ git push origin main
 <div id="disqus_thread"></div>
 <script>
 var disqus_config = function () {
-  this.page.url = "{{ site.url }}{{ page.url }}";
-  this.page.identifier = "{{ page.id }}";
+  this.page.url = "{% raw %}{{ site.url }}{{ page.url }}{% endraw %}";
+  this.page.identifier = "{% raw %}{{ page.id }}{% endraw %}";
 };
 (function() {
   var d = document, s = d.createElement('script');
@@ -605,7 +606,7 @@ var disqus_config = function () {
 
 ### SEO Optimization ⏱️ 10 mins | 🟡 Intermediate
 
-> 💡 **Why SEO?** Help search engines understand and rank your content better. For comprehensive SEO strategies, check out the [Jekyll SEO Tag documentation](https://github.com/jekyll/jekyll-seo-tag).
+> 💡 **Why SEO?** Help search engines understand and rank your content better. For full SEO tag details, check out the [Jekyll SEO Tag documentation](https://github.com/jekyll/jekyll-seo-tag).
 
 ```yaml
 # _config.yml
@@ -614,13 +615,13 @@ plugins:
   - jekyll-sitemap
 
 # In layout head
-{% seo %}
+{% raw %}{% seo %}{% endraw %}
 ```
 
 ### 🏃♂️ Try It Now - SEO Exercise
 
 1. Add the SEO plugin to your `_config.yml`
-2. Add `{% seo %}` to your layout's `<head>` section
+2. Add `{% raw %}{% seo %}{% endraw %}` to your layout's `<head>` section
 3. Check your page source for new meta tags
 
 ### Analytics Integration ⏱️ 10 mins | 🟡 Intermediate
@@ -743,20 +744,26 @@ Jekyll has excellent GitHub Pages integration, a large community, extensive them
 
 ## 📖 Related Posts
 
+**On This Blog:**
+
+- **[Markdown Syntax Cheatsheet]({% post_url 2015-06-27-markdown-syntax-cheatsheet %})** - Quick formatting reference for writing Jekyll posts
+- **[Complete Git Workflows Guide]({% post_url 2023-01-31-git-workflows-guide %})** - Branching, commits, and collaboration for your blog repo
+- **[macOS Fresh Install Setup Guide]({% post_url 2022-03-23-macos-fresh-install-setup-guide %})** - Ruby/rbenv and local Jekyll environment setup on macOS
+
 **Continue Your Jekyll Journey:**
 
 - [Jekyll Documentation](https://jekyllrb.com/docs/) - Official Jekyll documentation
 - [Jekyll Themes](https://jekyllthemes.io/) - Browse and download Jekyll themes
 - [Jekyll Plugins](https://jekyllrb.com/docs/plugins/) - Extend Jekyll functionality
-- [Jekyll vs Other Static Site Generators](https://www.staticgen.com/) - Compare static site generators
+- [Jekyll vs Other Static Site Generators](https://jamstack.org/generators/) - Compare static site generators
 - [Jekyll Community Forum](https://talk.jekyllrb.com/) - Get help from the community
-- [Jekyll SEO Tag Plugin](https://github.com/jekyll/jekyll-seo-tag) - SEO optimization for Jekyll
+- Jekyll SEO Tag Plugin - SEO optimization for Jekyll
 - [Jekyll Collections Guide](https://jekyllrb.com/docs/collections/) - Organize content with collections
 - [Liquid Template Language](https://shopify.github.io/liquid/) - Master Jekyll's templating
 
 **Web Development Fundamentals:**
 
-- [Git and GitHub Essentials](https://docs.github.com/en/get-started) - Version control basics
+- Git and GitHub Essentials - Version control basics
 - [Markdown Guide](https://www.markdownguide.org/) - Complete Markdown reference
 - [CSS Grid and Flexbox](https://css-tricks.com/snippets/css/complete-guide-grid/) - Modern CSS layouts
 - [JavaScript ES6+ Features](https://developer.mozilla.org/en-US/docs/Web/JavaScript) - Modern JavaScript
@@ -769,26 +776,26 @@ Jekyll has excellent GitHub Pages integration, a large community, extensive them
 
 - [Jekyll Step by Step Tutorial](https://jekyllrb.com/docs/step-by-step/01-setup/)
 - [GitHub Pages Documentation](https://docs.github.com/en/pages)
-- [Markdown Guide](https://www.markdownguide.org/)
-- [Jekyll Themes Gallery](https://jekyllthemes.io/)
+- Markdown Guide
+- Jekyll Themes Gallery
 
 ### 🟡 Intermediate Resources
 
-- [Jekyll Documentation](https://jekyllrb.com/docs/)
-- [Liquid Template Language](https://shopify.github.io/liquid/)
-- [Jekyll Plugins Directory](https://jekyllrb.com/docs/plugins/)
-- [GitHub Pages Versions](https://pages.github.com/versions/)
+- Jekyll Documentation
+- Liquid Template Language
+- Jekyll Plugins Directory
+- GitHub Pages Versions
 
 ### 🔴 Advanced Resources
 
 - [Jekyll Source Code](https://github.com/jekyll/jekyll)
 - [Custom Plugin Development](https://jekyllrb.com/docs/plugins/your-first-plugin/)
 - [Performance Optimization](https://jekyllrb.com/docs/performance/)
-- [Jekyll Community Forum](https://talk.jekyllrb.com/)
+- Jekyll Community Forum
 
 ## 🎯 Next Steps
 
-<div class="mermaid">
+```mermaid
 flowchart LR
     A["🎯 CHOOSE YOUR LEVEL"] --> B["🟢 BEGINNER"]
     A --> C["🟡 INTERMEDIATE"]
@@ -798,13 +805,13 @@ flowchart LR
     style B fill:#c8e6c9,stroke:#388e3c,stroke-width:3px,font-size:16px
     style C fill:#fff3e0,stroke:#f57c00,stroke-width:3px,font-size:16px
     style D fill:#ffcdd2,stroke:#d32f2f,stroke-width:3px,font-size:16px
-</div>
+```
 
 ### 🟢 If You're a Beginner
 
 1. **Complete the Quick Start** - Get your site live first
 2. **Write 3-5 posts** - Focus on content over customization
-3. **Learn basic Markdown** - [Essential syntax guide](https://www.markdownguide.org/) for writing posts
+3. **Learn basic Markdown** - Essential syntax guide for writing posts
 4. **Customize your About page** - Make it personal
 
 ### 🟡 If You're Intermediate
@@ -818,7 +825,7 @@ flowchart LR
 
 1. **Create custom layouts** - Unique design elements
 2. **Build custom plugins** - Extend Jekyll's functionality
-3. **Optimize performance** - [Fast loading techniques](https://jekyllrb.com/docs/performance/) and best practices
+3. **Optimize performance** - Fast loading techniques and best practices
 4. **Set up CI/CD** - Automated testing and deployment
 
 ---

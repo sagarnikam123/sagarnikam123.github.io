@@ -23,15 +23,15 @@ In this article (**Part 2**), we move from principles to software. If you want t
 
 ## Series Navigation
 
-* **[Part 1: The Techniques]({% post_url 2026-09-28-reduce-ai-token-usage-part1-techniques %})** — What causes token bloat and 25 methods to prevent it.
-* **Part 2 (This Guide):** *The Tools* — Standardized catalog, comparison matrix, and layer breakdown of token-saving software.
+* **Part 1: The Techniques**, What causes token bloat and 25 methods to prevent it.
+* **Part 2 (This Guide):** *The Tools*, Standardized catalog, comparison matrix, and layer breakdown of token-saving software.
 
 ### TL;DR
 
 * **Zero-runtime quick win:** Start with **Caveman** (terse output prose) + **Ponytail** (YAGNI code rules).
 * **Terminal noise filter:** Add **RTK** to compress shell command outputs by 60–90%.
 * **Code intelligence:** Pick **one** graph tool (**Graphify**, **Graft**, or **CodeGraph**) plus **Serena** for symbol lookup.
-* **Proxy / cache layer:** Pick **one** (**Headroom**, **LeanCTX**, **Token Optimizer MCP**, or **context-mode**)—never nest them.
+* **Proxy / cache layer:** Pick **one** (**Headroom**, **LeanCTX**, **Token Optimizer MCP**, or **context-mode**), never nest them.
 * **Web LLM audits:** Use **Repomix** to pack codebases for browser chats (ChatGPT / Claude web).
 
 ---
@@ -79,11 +79,11 @@ graph TD
     end
 ```
 
-Peers marked **“pick ONE”** are alternatives, not a shopping list—details in [Conflicts & Overlaps](#conflicts--overlaps-what-stacks-safely). Serena pairs with **one** graph tool. Caveman + Ponytail stack with everything.
+Peers marked **“pick ONE”** are alternatives, not a shopping list, details in [Conflicts & Overlaps](#conflicts--overlaps-what-stacks-safely). Serena pairs with **one** graph tool. Caveman + Ponytail stack with everything.
 
 ---
 
-## Comprehensive Tool Comparison Matrix
+## Tool Comparison Matrix
 
 Use this matrix to quickly evaluate tools by layer, mechanism, target use case, and claimed savings. Click any tool name to jump to its fast-decision profile.
 
@@ -103,7 +103,7 @@ Use this matrix to quickly evaluate tools by layer, mechanism, target use case, 
 | **[Graft](#12-graft--plain-english-codebase-graph)** | 9.3k | Architecture Map | Plain-English summary + symbol wiring in `.graft/` | Fast developer & agent orientation on unfamiliar repos | 66% SWE-bench |
 | **[semble](#13-semble--nl-code-search-cpu)** | 6.2k | NL Code Search | 100% CPU search via Model2Vec (`potion-code-16M`) + BM25 RRF | Fast, private code search without GPU or vector DB | ~98% vs grep+read |
 | **[LeanCTX](#14-leanctx--cached-reads--session-memory)** | 3.8k | Context & Memory | Cached reads (~13 tokens), AST signatures, shell filter, memory | Monorepos and multi-session projects | 60–90% + cache |
-| **[dirac](#15-dirac--hash-anchored-agent-harness)** | 1.5k | Agent Harness | Standalone agent with hash-anchored diffs & AST edits | Replacing heavy agent wrappers with an efficient harness | 50–80% cost cut |
+| **[dirac](#15-dirac--hash-anchored-coding-agent)** | 1.5k | Coding Agent | Standalone agent with hash-anchored diffs & AST edits | Replacing heavy agent wrappers with a lean coding agent | 50–80% cost cut |
 | **[Token Savior](#16-token-savior--pointer-navigation--memory)** | 1.2k | Navigation & Memory | Indexes symbols for pointer navigation + SQLite/vector memory | Multi-session memory and pointer-based navigation | Up to 97% injected tokens |
 | **[TokenSave](#17-tokensave--rust-semantic-code-graph)** | 650 | Rust Code Graph | Pre-indexed semantic graph in Rust for symbol/caller lookups | Fast, lightweight symbol graphing without Python/LSP | 60–90% file read tokens |
 | **[Token Optimizer MCP](#18-token-optimizer-mcp--smart-tool-caching)** | 537 | Tool Caching | Content-hash caching and compression for repeated MCP calls | Workflows with redundant/repetitive tool invocations | >95% on repeated calls |
@@ -117,7 +117,7 @@ Use this matrix to quickly evaluate tools by layer, mechanism, target use case, 
 * **Active daily coding in a medium codebase?**
   Use **RTK + Graphify + Serena**. RTK cleans your shell noise, Graphify maps your architecture, and Serena provides IDE-grade symbol lookups without dumping raw files.
 * **Large monorepo or persistent multi-session workflows?**
-  Choose **LeanCTX** (cached reads + durable session memory) **or** **Headroom** (API proxy compression)—not both. Layer Graphify and Serena on top. *(Note: If LeanCTX shell filtering is enabled, skip RTK to prevent double-filtering).*
+  Choose **LeanCTX** (cached reads + durable session memory) **or** **Headroom** (API proxy compression), not both. Layer Graphify and Serena on top. *(Note: If LeanCTX shell filtering is enabled, skip RTK to prevent double-filtering).*
 * **Pasting repositories into web interfaces (Claude web, ChatGPT, Gemini)?**
   Run **Repomix** to pack your repository into a single structured, token-counted XML file.
 
@@ -133,7 +133,7 @@ Use this matrix to quickly evaluate tools by layer, mechanism, target use case, 
   curl -o ~/.claude/AGENTS.md https://raw.githubusercontent.com/DietrichGebert/ponytail/main/AGENTS.md
   # Or copy into your project .cursor/rules/ or AGENTS.md
   ```
-* **Watch out:** Pure steering rules—no background runtime. Pair with Caveman for combined output and generation discipline.
+* **Watch out:** Pure steering rules, no background runtime. Pair with Caveman for combined output and generation discipline.
 
 ---
 
@@ -197,7 +197,7 @@ Use this matrix to quickly evaluate tools by layer, mechanism, target use case, 
   # View live compression metrics:
   headroom perf
   ```
-* **Watch out:** Adds a minor network hop (~50–100ms) and requires Python 3.10+. Pick **one** proxy/cache layer—do not nest with LeanCTX or context-mode.
+* **Watch out:** Adds a minor network hop (~50–100ms) and requires Python 3.10+. Pick **one** proxy/cache layer, do not nest with LeanCTX or context-mode.
 
 ---
 
@@ -279,7 +279,7 @@ Use this matrix to quickly evaluate tools by layer, mechanism, target use case, 
   ```bash
   claude mcp add context-mode -- npx -y context-mode
   ```
-* **Watch out:** Sits in the proxy/sandbox layer—**pick one** (do not combine with Headroom or LeanCTX).
+* **Watch out:** Sits in the proxy/sandbox layer, **pick one** (do not combine with Headroom or LeanCTX).
 
 ---
 
@@ -340,21 +340,21 @@ Use this matrix to quickly evaluate tools by layer, mechanism, target use case, 
   lean-ctx setup              # Auto-configures detected agents
   lean-ctx gain               # View token savings ledger
   ```
-* **Watch out:** If LeanCTX's shell filtering is enabled, disable RTK to avoid double-filtering. Sits in the proxy/cache layer—do not combine with Headroom.
+* **Watch out:** If LeanCTX's shell filtering is enabled, disable RTK to avoid double-filtering. Sits in the proxy/cache layer, do not combine with Headroom.
 
 ---
 
-## 15. [dirac](https://github.com/dirac-run/dirac) — Hash-Anchored Agent Harness
+## 15. [dirac](https://github.com/dirac-run/dirac) — Hash-Anchored Coding Agent
 
-* **How it works:** A standalone token-efficient agent harness ([dirac.run](https://dirac.run/), fork of Cline) featuring hash-anchored edits, AST-level manipulation, parallel tool operations, and smart model routing.
-* **When to use:** When you want an all-in-one alternative agent harness designed from the ground up to reduce API costs instead of wrapping Claude Code or Cursor.
+* **How it works:** A standalone token-efficient coding agent ([dirac.run](https://dirac.run/), fork of Cline) featuring hash-anchored edits, AST-level manipulation, parallel tool operations, and smart model routing.
+* **When to use:** When you want an all-in-one alternative coding agent designed from the ground up to reduce API costs instead of wrapping Claude Code or Cursor.
 * **License:** Apache 2.0
 * **Quick Install:**
   ```bash
   npm install -g dirac-cli
   # Or install the VS Code / Open VSX extension: dirac-run.dirac
   ```
-* **Watch out:** Dirac is a complete agent harness. Do not run Dirac and another agent on the same workspace concurrently.
+* **Watch out:** Dirac is a complete coding agent. Do not run Dirac and another agent on the same workspace concurrently.
 
 ---
 
@@ -431,7 +431,7 @@ To verify your savings after installing these tools, use these monitoring utilit
 | **Session memory & pointers** | Token Savior vs. LeanCTX memory | ℹ️ **Conditional add-on** | Adds symbol pointer navigation and persistent memory across sessions. Redundant if using LeanCTX (which has built-in memory); ideal add-on if using the RTK + Graphify stack. |
 | **Live library docs** | Context7 | ✅ **Stack with everything** | Network-based docs CDN via MCP. Fills a knowledge gap that local code graph and search tools cannot touch. |
 | **Offline repository pack** | Repomix | ✅ **Orthogonal (web chat)** | One-shot snapshot bundler for browser chats (ChatGPT, Claude web). Not intended for active multi-turn CLI agent loops. |
-| **Agent harness** | Dirac vs. Claude Code / Cursor / Aider | ⚠️ **Pick ONE** | Dirac is a standalone agent with its own hash-anchored edit engine; do not run Dirac and another agent simultaneously on the same workspace. |
+| **Coding agent** | Dirac vs. Claude Code / Cursor / Aider | ⚠️ **Pick ONE** | Dirac is a standalone agent with its own hash-anchored edit engine; do not run Dirac and another agent simultaneously on the same workspace. |
 
 ---
 
@@ -440,7 +440,7 @@ To verify your savings after installing these tools, use these monitoring utilit
 **Which tool should I install first to reduce token usage?**
 Start with **Caveman** (zero setup, 60–80% output token reduction) and **RTK** (`brew install rtk`, 60–90% shell output reduction). These two eliminate the highest-volume token waste without altering your coding workflow.
 
-**RTK vs Headroom vs LeanCTX — which should I choose?**
+**RTK vs Headroom vs LeanCTX, which should I choose?**
 They operate at different layers:
 
 * **RTK** filters CLI command output only.
@@ -465,8 +465,8 @@ Run `rtk gain` for RTK terminal savings, `headroom perf` for proxy compression m
 
 ## Next in the Series
 
-Now that you know the tools and their compatibility rules, revisit **[Part 1: The Techniques]({% post_url 2026-09-28-reduce-ai-token-usage-part1-techniques %})** for the architectural playbook—or install the Quick Start stack above and measure your token savings on your next task.
+Now that you know the tools and their compatibility rules, revisit **Part 1: The Techniques** for the architectural playbook, or compare the underlying agents in our [10 Best Open-Source AI Coding Assistants & Agents]({% post_url 2026-10-25-best-open-source-ai-coding-assistants %}) guide.
 
 ---
 
-*Last verified: September 2026. Tool ecosystems evolve rapidly — always check official repositories for the latest release notes and compatibility updates.*
+*Last verified: September 2026. Tool ecosystems evolve rapidly, always check official repositories for the latest release notes and compatibility updates.*
