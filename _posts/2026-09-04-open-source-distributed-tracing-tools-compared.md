@@ -576,6 +576,9 @@ Jaeger v1 reached end of life on December 31, 2025. Jaeger v2 is a complete rewr
 >   - **Distributed Tracing:** **Open-Source Distributed Tracing Tools Compared (Jaeger, Tempo, Zipkin)** *(this guide)*
 >   - **Continuous Profiling:** [Open-Source Continuous Profiling Tools Compared (Pyroscope, Parca, Perforator)]({% post_url 2026-09-03-open-source-continuous-profiling-tools-compared %})
 >   - **Uptime & Status:** [10 Best Open-Source Uptime Monitoring Tools Compared]({% post_url 2026-10-07-open-source-uptime-monitoring-tools-compared %})
+>   - **Alert Management:** [Open-Source Alert Management Tools Compared]({% post_url 2026-10-07-open-source-alert-management-tools-compared %})
+>   - **NMS & Infra Monitoring:** [Open-Source NMS Tools Compared: Checkmk to LibreNMS]({% post_url 2026-10-08-open-source-nms-tools-compared %})
+>   - **LLM Observability:** [Open-Source LLM Observability: Langfuse, Phoenix, OpenLIT & More]({% post_url 2026-10-08-open-source-llm-observability-tools-compared %})
 {: .prompt-info }
 
 ---

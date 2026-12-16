@@ -550,6 +550,9 @@ OpenTelemetry is standardizing a Profiles signal (alongside Metrics, Logs, Trace
 >   - **Distributed Tracing:** Open-Source Distributed Tracing Tools Compared (Jaeger, Tempo, Zipkin)
 >   - **Continuous Profiling:** **Open-Source Continuous Profiling Tools Compared (Pyroscope, Parca, Perforator)** *(this guide)*
 >   - **Uptime & Status:** [10 Best Open-Source Uptime Monitoring Tools Compared]({% post_url 2026-10-07-open-source-uptime-monitoring-tools-compared %})
+>   - **Alert Management:** [Open-Source Alert Management Tools Compared]({% post_url 2026-10-07-open-source-alert-management-tools-compared %})
+>   - **NMS & Infra Monitoring:** [Open-Source NMS Tools Compared: Checkmk to LibreNMS]({% post_url 2026-10-08-open-source-nms-tools-compared %})
+>   - **LLM Observability:** [Open-Source LLM Observability: Langfuse, Phoenix, OpenLIT & More]({% post_url 2026-10-08-open-source-llm-observability-tools-compared %})
 {: .prompt-info }
 
 ---
