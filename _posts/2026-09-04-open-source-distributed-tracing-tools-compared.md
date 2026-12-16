@@ -300,6 +300,7 @@ These support traces but are not trace-only systems. They belong in an "all-in-o
 | **[OpenSearch Trace Analytics](https://github.com/opensearch-project/OpenSearch)** | Apache 2.0 | Logs, general search | OpenSearch (⭐ 10k · Since 2021) |
 | **[OneUptime](https://github.com/OneUptime/oneuptime)** | Apache 2.0 | Metrics, logs, incidents, profiles | PostgreSQL + ClickHouse (⭐ 5k · Since 2022) |
 | **[Sentry (Self-Hosted)](https://github.com/getsentry/sentry)** | FSL-1.1-Apache-2.0 (source-available) | Errors, logs/breadcrumbs, session replay, profiling | ClickHouse / Snuba + Kafka (⭐ ~45k · Since 2010) |
+| **[Traceway](https://github.com/tracewayapp/traceway)** | MIT | Logs, metrics, errors, RUM/session replay, AI tracing | SQLite or ClickHouse + PostgreSQL (⭐ 1.8k) |
 
 </div>
 

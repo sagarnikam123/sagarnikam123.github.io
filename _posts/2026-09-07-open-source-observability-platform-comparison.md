@@ -461,6 +461,13 @@ AGPL requires sharing source modifications if you offer the software as a networ
 - **Why it's an honorable mention:** Quickwit is a purpose-built storage and search engine rather than an all-in-one APM platform. It lacks an out-of-the-box UI (relying on Grafana or Jaeger UI for visualization), has no native alerting engine, and metrics support remains on its roadmap.
 - **Acquisition & Licensing:** Acquired by Datadog in January 2025 and licensed under Apache 2.0. While the open-source repository remains available and maintained, its development is closely aligned with Datadog's ecosystem rather than functioning as an independent turnkey monitoring suite.
 
+### Traceway
+
+[Traceway](https://github.com/tracewayapp/traceway), An OpenTelemetry-native observability platform written in Go and SvelteKit that unifies logs, traces, metrics, exception tracking, RUM/session replay, AI/LLM observability, and experimental profiling. Accepts standard OTLP/HTTP directly without requiring a separate OpenTelemetry Collector.
+
+- **Storage & Deployment:** Runs in zero-dependency embedded mode on SQLite for local or small deployments, or scales with ClickHouse for telemetry and PostgreSQL for relational metadata.
+- **Why it's an honorable mention:** Offers a permissive **MIT** license with no open-core paywall, bridging backend OTel telemetry with frontend session replay and error tracking (similar to Highlight.io and Sentry). With ~1.8k GitHub stars, it is a newer entrant worth watching alongside the scored platforms above.
+
 ---
 
 ## Hands-On Benchmarks & Performance
