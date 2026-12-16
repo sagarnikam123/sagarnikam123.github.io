@@ -6,6 +6,7 @@ date: 2026-10-08 12:00:00 +0530
 categories: [Observability, AI]
 tags: [llm-observability, ai-tracing, langfuse, arize-phoenix, opentelemetry-llm]
 mermaid: true
+toc: true
 image:
   path: assets/img/posts/20261008/open-source-llm-observability-tools.webp
   alt: Open Source LLM Observability Tools Compared
@@ -15,7 +16,7 @@ Use **Langfuse** for full self-hosted LLM observability and prompt management, *
 
 > Traditional observability (Prometheus, Jaeger, Loki) tells you that your API is slow. LLM observability tells you *why*: which prompt template produced a hallucination, which retrieval step returned irrelevant context, and how much that 4000-token completion cost.
 
-### TL;DR — Quick Recommendations
+## TL;DR: Quick Recommendations
 
 | Use case | Best fit | Runner-up |
 | :--- | :--- | :--- |
@@ -31,7 +32,7 @@ Use **Langfuse** for full self-hosted LLM observability and prompt management, *
 
 > Jump to [Section 1](#section-1-llm-observability-platforms) for platform comparison or [When to Use What](#when-to-use-what) for the full decision table.
 
-**Excluded:** LangSmith (commercial, not self-hostable), Braintrust (commercial core), Weights & Biases (commercial). For infrastructure observability (metrics, logs, traces for your services), see [Open-Source Observability Platforms Compared]({% post_url open-source-observability-platform-comparison %}). For distributed tracing of non-LLM services, see [Distributed Tracing Tools Compared]({% post_url open-source-distributed-tracing-tools-compared %}).
+**Excluded:** LangSmith (commercial, not self-hostable), Braintrust (commercial core), Weights & Biases (commercial). For infrastructure observability (metrics, logs, traces for your services), see [Open-Source Observability Platforms Compared]({% post_url 2026-09-07-open-source-observability-platform-comparison %}). For distributed tracing of non-LLM services, see [Distributed Tracing Tools Compared]({% post_url 2026-09-04-open-source-distributed-tracing-tools-compared %}). For reducing token spend directly in prompts and models, see [Reduce AI Token Usage]({% post_url 2026-09-28-reduce-ai-token-usage-part1-techniques %}).
 
 ---
 
@@ -81,17 +82,21 @@ Traditional observability tracks request latency, error rates, and resource usag
 
 ## Section 1: LLM Observability Platforms
 
-These are self-hostable platforms that provide tracing, analytics, and debugging for LLM applications *(GitHub star counts below are approximate snapshots; check each repo for live numbers)*.
+These are self-hostable platforms that provide tracing, analytics, and debugging for LLM applications *(GitHub star counts below are approximate snapshots as of December 2026; check each repo for live numbers)*.
 
 ### The Candidates
 
+<div style="overflow-x: auto;" markdown="1">
+
 | Platform | GitHub | License | Since | Stars | What it does |
 | :--- | :--- | :--- | :--- | ---: | :--- |
-| **[Arize Phoenix](https://phoenix.arize.com/)** | [Arize-ai/phoenix](https://github.com/Arize-ai/phoenix) | Elastic License 2.0 (self-host free) | 2023 | ~8k | AI observability platform: tracing, evaluation, datasets, prompt experiments |
-| **[Langfuse](https://langfuse.com/)** | [langfuse/langfuse](https://github.com/langfuse/langfuse) | MIT (core) / EE features | 2023 | ~8k | LLM engineering platform: tracing, prompt management, evaluation, cost tracking, datasets |
-| **[OpenLIT](https://openlit.io/)** | [openlit/openlit](https://github.com/openlit/openlit) | Apache 2.0 | 2024 | ~2.5k | OTel-native AI observability: auto-instrumentation for 50+ LLM providers, GPU monitoring, guardrails, vault |
-| **[Helicone](https://helicone.ai/)** | [Helicone/helicone](https://github.com/Helicone/helicone) | Apache 2.0 | 2023 | ~3k | AI gateway + observability: proxy-based logging, cost analytics, caching, rate limiting, routing |
-| **[Lunary](https://lunary.ai/)** | [lunary-ai/lunary](https://github.com/lunary-ai/lunary) | Apache 2.0 | 2023 | ~1.3k | LLM observability + prompt management: tracing, analytics, evaluations, user tracking |
+| **[Arize Phoenix](https://phoenix.arize.com/)** | [Arize-ai/phoenix](https://github.com/Arize-ai/phoenix) | Elastic License 2.0 (self-host free) | 2023 | ~12.6k | AI observability platform: tracing, evaluation, datasets, prompt experiments |
+| **[Langfuse](https://langfuse.com/)** | [langfuse/langfuse](https://github.com/langfuse/langfuse) | MIT (core) / EE features | 2023 | ~38.6k | LLM engineering platform: tracing, prompt management, evaluation, cost tracking, datasets |
+| **[OpenLIT](https://openlit.io/)** | [openlit/openlit](https://github.com/openlit/openlit) | Apache 2.0 | 2024 | ~3.1k | OTel-native AI observability: auto-instrumentation for 50+ LLM providers, GPU monitoring, guardrails, vault |
+| **[Helicone](https://helicone.ai/)** | [Helicone/helicone](https://github.com/Helicone/helicone) | Apache 2.0 | 2023 | ~6k | AI gateway and observability: proxy-based logging, cost analytics, caching, rate limiting, routing |
+| **[Lunary](https://lunary.ai/)** | [lunary-ai/lunary](https://github.com/lunary-ai/lunary) | Apache 2.0 | 2023 | — | LLM observability and prompt management: tracing, analytics, evaluations, user tracking |
+
+</div>
 
 ### Feature Comparison
 
@@ -147,8 +152,8 @@ These are self-hostable platforms that provide tracing, analytics, and debugging
 | **Phoenix** | Elastic License 2.0 (not OSI-approved); evaluation features are its strength, tracing UI less mature than Langfuse |
 | **Langfuse** | MIT core but some features EE-gated; ClickHouse dependency adds self-host complexity; not OTel-native at the core |
 | **OpenLIT** | Younger project; evaluation features less mature than Phoenix/Langfuse; smaller community |
-| **Helicone** | Proxy-based architecture adds network latency; primarily an AI gateway with logging rather than a full prompt/eval platform |
-| **Lunary** | Smaller community (~1.3k stars); fewer integrations than Langfuse/Phoenix; evaluation features basic |
+| **Helicone** | Proxy-based architecture adds network latency; built primarily as an AI gateway with logging, so prompt and evaluation features are limited |
+| **Lunary** | Smaller community; fewer integrations than Langfuse or Phoenix; basic evaluation features |
 
 ---
 
@@ -158,11 +163,11 @@ These libraries do not store data; they instrument your LLM calls and emit telem
 
 | Library | GitHub | License | Stars | Approach | Compatible backends |
 | :--- | :--- | :--- | ---: | :--- | :--- |
-| **[OpenInference](https://github.com/Arize-ai/openinference)** | [Arize-ai/openinference](https://github.com/Arize-ai/openinference) | Apache 2.0 | ~1.7k | Semantic conventions for AI/LLM spans on OpenTelemetry | Phoenix, any OTel backend |
-| **[OpenLLMetry](https://github.com/traceloop/openllmetry)** | [traceloop/openllmetry](https://github.com/traceloop/openllmetry) | Apache 2.0 | ~5k | OTel-based auto-instrumentation for LLM providers + vector DBs | Langfuse, Phoenix, Grafana, Datadog, any OTel backend |
+| **[OpenInference](https://github.com/Arize-ai/openinference)** | [Arize-ai/openinference](https://github.com/Arize-ai/openinference) | Apache 2.0 | ~1.4k | Semantic conventions for AI/LLM spans on OpenTelemetry | Phoenix, any OTel backend |
+| **[OpenLLMetry](https://github.com/traceloop/openllmetry)** | [traceloop/openllmetry](https://github.com/traceloop/openllmetry) | Apache 2.0 | ~5k+ | OTel-based auto-instrumentation for LLM providers and vector DBs | Langfuse, Phoenix, Grafana, Datadog, any OTel backend |
 | **[OpenTelemetry GenAI SIG](https://github.com/open-telemetry/community/tree/main/projects/gen-ai)** | (OTel community) | Apache 2.0 | — | Official OTel semantic conventions for generative AI | Any OTel backend (emerging standard) |
-| **[OpenLIT SDK](https://github.com/openlit/openlit)** | [openlit/openlit](https://github.com/openlit/openlit) | Apache 2.0 | ~2.5k | One-line auto-instrumentation (`openlit.init()`) for 50+ providers | OpenLIT platform, any OTel backend |
-| **[LiteLLM](https://github.com/BerriAI/litellm)** | [BerriAI/litellm](https://github.com/BerriAI/litellm) | MIT | ~18k | Unified API for 100+ LLMs with built-in logging callbacks | Langfuse, Helicone, Phoenix, custom |
+| **[OpenLIT SDK](https://github.com/openlit/openlit)** | [openlit/openlit](https://github.com/openlit/openlit) | Apache 2.0 | ~3.1k | One-line auto-instrumentation (`openlit.init()`) for 50+ providers | OpenLIT platform, any OTel backend |
+| **[LiteLLM](https://github.com/BerriAI/litellm)** | [BerriAI/litellm](https://github.com/BerriAI/litellm) | MIT | ~65k | Unified API for 100+ LLMs with built-in logging callbacks | Langfuse, Helicone, Phoenix, custom |
 
 ```python
 # Minimal OTel-native auto-instrumentation with OpenLIT
@@ -178,18 +183,18 @@ openlit.init(otlp_endpoint="http://localhost:4318")
 
 ## Section 3: LLM Evaluation Frameworks
 
-Evaluation frameworks test LLM output quality. They complement observability platforms — observability shows *what happened*, evaluation measures *how good it was*.
+Evaluation frameworks test LLM output quality. They complement observability platforms: observability shows *what happened*, while evaluation measures *how good it was*.
 
 | Framework | GitHub | License | Stars | Focus | Runs in CI? |
 | :--- | :--- | :--- | ---: | :--- | :---: |
-| **[DeepEval](https://github.com/confident-ai/deepeval)** | [confident-ai/deepeval](https://github.com/confident-ai/deepeval) | Apache 2.0 | ~4.5k | Pytest-style LLM unit testing — 50+ metrics, RAG, agents, safety | ⭐ |
-| **[RAGAS](https://github.com/explodinggradients/ragas)** | [explodinggradients/ragas](https://github.com/explodinggradients/ragas) | Apache 2.0 | ~7.5k | RAG evaluation framework — faithfulness, relevance, context precision | ✅ |
-| **[Promptfoo](https://github.com/promptfoo/promptfoo)** | [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) | MIT | ~5k | Prompt testing and comparison — CLI-first, red-teaming, model grading | ⭐ |
-| **[MLflow LLM Evaluate](https://mlflow.org/)** | [mlflow/mlflow](https://github.com/mlflow/mlflow) | Apache 2.0 | ~19k | LLM evaluation within MLflow experiment tracking | ✅ |
-| **[Giskard](https://github.com/Giskard-AI/giskard)** | [Giskard-AI/giskard](https://github.com/Giskard-AI/giskard) | Apache 2.0 | ~4k | AI quality testing — vulnerability scanning, bias detection, RAG evals | ✅ |
-| **[Garak](https://github.com/NVIDIA/garak)** | [NVIDIA/garak](https://github.com/NVIDIA/garak) | Apache 2.0 | ~3.5k+ | LLM vulnerability scanner — prompt injection, jailbreaks, toxicity, data leakage | ✅ |
+| **[DeepEval](https://github.com/confident-ai/deepeval)** | [confident-ai/deepeval](https://github.com/confident-ai/deepeval) | Apache 2.0 | ~14k+ | Pytest-style LLM unit testing with 50+ metrics for RAG, agents, and safety | ⭐ |
+| **[RAGAS](https://github.com/explodinggradients/ragas)** | [explodinggradients/ragas](https://github.com/explodinggradients/ragas) | Apache 2.0 | ~15.5k+ | RAG evaluation framework for faithfulness, relevance, and context precision | ✅ |
+| **[Promptfoo](https://github.com/promptfoo/promptfoo)** | [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) | MIT | ~28.5k | CLI-first prompt testing, red-teaming, and model grading | ⭐ |
+| **[MLflow LLM Evaluate](https://mlflow.org/)** | [mlflow/mlflow](https://github.com/mlflow/mlflow) | Apache 2.0 | ~29.2k | LLM evaluation within MLflow experiment tracking | ✅ |
+| **[Giskard](https://github.com/Giskard-AI/giskard)** | [Giskard-AI/giskard](https://github.com/Giskard-AI/giskard) | Apache 2.0 | ~6k | AI quality testing for vulnerability scanning, bias detection, and RAG evals | ✅ |
+| **[Garak](https://github.com/NVIDIA/garak)** | [NVIDIA/garak](https://github.com/NVIDIA/garak) | Apache 2.0 | ~10.4k | LLM vulnerability scanner for prompt injection, jailbreaks, toxicity, and data leakage | ✅ |
 
-> **Integration & Runtime Guardrails:** Phoenix and Langfuse can use DeepEval/RAGAS as evaluation backends — you trace with the platform and evaluate with the framework. For runtime input/output safety and PII redaction alongside observability, pair them with **[NVIDIA NeMo Guardrails](https://github.com/NVIDIA/NeMo-Guardrails)** or **[Microsoft Presidio](https://github.com/microsoft/presidio)**.
+> **Integration & Runtime Guardrails:** Phoenix and Langfuse can use DeepEval or RAGAS as evaluation backends, so you trace with the platform and evaluate with the framework. For runtime input/output safety and PII redaction alongside observability, pair them with **[NVIDIA NeMo Guardrails](https://github.com/NVIDIA/NeMo-Guardrails)** or **[Microsoft Presidio](https://github.com/microsoft/presidio)**.
 
 ---
 
@@ -199,10 +204,10 @@ These sit between your application and LLM providers, adding observability, rout
 
 | Gateway | GitHub | License | Stars | Key capability |
 | :--- | :--- | :--- | ---: | :--- |
-| **[Helicone](https://github.com/Helicone/helicone)** | [Helicone/helicone](https://github.com/Helicone/helicone) | Apache 2.0 | ~3k | AI gateway + full observability platform |
-| **[LiteLLM Proxy](https://github.com/BerriAI/litellm)** | [BerriAI/litellm](https://github.com/BerriAI/litellm) | MIT | ~18k | Unified OpenAI-compatible proxy for 100+ models; logging to Langfuse/etc. |
-| **[Traceloop Hub](https://github.com/traceloop/hub)** | [traceloop/hub](https://github.com/traceloop/hub) | Apache 2.0 | ~200+ | Rust LLM gateway with OTel observability built-in |
-| **[Portkey AI Gateway](https://github.com/Portkey-AI/gateway)** | [Portkey-AI/gateway](https://github.com/Portkey-AI/gateway) | MIT | ~6.5k | AI gateway — routing, fallbacks, caching, load balancing |
+| **[Helicone](https://github.com/Helicone/helicone)** | [Helicone/helicone](https://github.com/Helicone/helicone) | Apache 2.0 | ~6k | AI gateway and full observability platform |
+| **[LiteLLM Proxy](https://github.com/BerriAI/litellm)** | [BerriAI/litellm](https://github.com/BerriAI/litellm) | MIT | ~65k | Unified OpenAI-compatible proxy for 100+ models with logging callbacks |
+| **[Traceloop Hub](https://github.com/traceloop/hub)** | [traceloop/hub](https://github.com/traceloop/hub) | Apache 2.0 | ~230+ | Rust LLM gateway with OTel observability built in |
+| **[Portkey AI Gateway](https://github.com/Portkey-AI/gateway)** | [Portkey-AI/gateway](https://github.com/Portkey-AI/gateway) | MIT | ~13k+ | AI gateway with routing, fallbacks, caching, and load balancing |
 
 ---
 
@@ -234,7 +239,7 @@ graph TB
     TRACE_LLM -->|datasets| EVAL
 ```
 
-> **Key insight:** LLM observability and infrastructure observability are complementary layers. OpenTelemetry is the bridge — an LLM call is a span that can be correlated with your service trace. Tools like OpenLIT and Phoenix export OTel data that your existing Grafana/Prometheus stack — or unified OTel backends like **[OpenObserve](https://github.com/openobserve/openobserve)** — can consume.
+> **Key insight:** LLM observability and infrastructure observability are complementary layers. OpenTelemetry is the bridge, since an LLM call is a span you can correlate with your service trace. Tools like OpenLIT and Phoenix export OTel data that your Grafana/Prometheus stack, or unified OTel backends like **[OpenObserve](https://github.com/openobserve/openobserve)**, can consume.
 
 ---
 
@@ -246,8 +251,8 @@ LLM observability is the practice of tracing, monitoring, and evaluating LLM and
 **Do I need a separate tool or can I use Jaeger/Grafana?**
 You can send LLM spans to Jaeger/Tempo via OpenTelemetry, but you'll lose LLM-specific features (prompt/completion rendering, token cost tracking, evaluation scoring, prompt versioning). Dedicated LLM observability tools understand AI-specific data structures. The recommended approach is both: LLM tool for AI-specific debugging + infrastructure observability for system health.
 
-**Phoenix vs Langfuse — which should I choose?**
-**Langfuse** if you need the best prompt management, team collaboration (annotations, user feedback), and the largest integration ecosystem (LangChain, LlamaIndex, OpenAI SDK, 20+ frameworks). **Phoenix** if you prioritize evaluation/experimentation workflows, want tighter OTel integration via OpenInference, or prefer Python-first tooling.
+**Should you choose Phoenix or Langfuse?**
+**Langfuse** if you need prompt management, team collaboration (annotations, user feedback), and the largest integration ecosystem (LangChain, LlamaIndex, OpenAI SDK, 20+ frameworks). **Phoenix** if you prioritize evaluation and experimentation workflows, want tighter OTel integration via OpenInference, or prefer Python-first tooling.
 
 **What is OpenInference vs OpenLLMetry?**
 Both are OTel-based instrumentation specs for LLM tracing. **OpenInference** (Arize) defines semantic conventions (attribute names for LLM spans). **OpenLLMetry** (Traceloop) provides auto-instrumentation packages that emit OTel spans for specific LLM providers. They're complementary and converging toward OTel's official GenAI semantic conventions.
@@ -298,10 +303,27 @@ Instrumentation overhead is negligible (<1ms per call). Proxy-based tools like H
 - [Portkey AI Gateway](https://github.com/Portkey-AI/gateway)
 
 ### Related Articles in This Series
-- [Open-Source Observability Platforms Compared]({% post_url open-source-observability-platform-comparison %})
-- [Distributed Tracing Tools Compared]({% post_url open-source-distributed-tracing-tools-compared %})
+- [Open-Source Observability Platforms Compared]({% post_url 2026-09-07-open-source-observability-platform-comparison %})
+- [Distributed Tracing Tools Compared]({% post_url 2026-09-04-open-source-distributed-tracing-tools-compared %})
+- [Reduce AI Token Usage: Techniques]({% post_url 2026-09-28-reduce-ai-token-usage-part1-techniques %}) & [Tools]({% post_url 2026-09-28-reduce-ai-token-usage-part2-tools %})
 - *CNCF Observability Landscape Guide* (companion draft in `_drafts/cncf-observability-landscape-guide.md` — replace with `post_url` once published)
+
+> ### 🧭 The Complete Observability Guide & Comparison Series
+>
+> - **Unified Platforms:** [Open-Source Observability Platforms Compared]({% post_url 2026-09-07-open-source-observability-platform-comparison %})
+> - **Hands-On Testing:** [Benchmarking Open-Source Observability: Real Hardware & Ingestion Numbers]({% post_url 2026-09-02-open-source-observability-benchmark %})
+> - **Cost & Licensing Analysis:** [Paid Observability Platforms & Enterprise Pricing Comparison]({% post_url 2026-09-01-paid-observability-platforms-pricing-comparison %})
+> - **Deep-Dive Specialized Signal Guides:**
+>   - **Logging:** [Open-Source Log Management Tools Compared (Loki, VictoriaLogs, Parseable, CLP)]({% post_url 2026-09-06-open-source-log-management-tools-compared %})
+>   - **Metrics & TSDBs:** [Open-Source Metrics Tools & Time-Series DBs Compared]({% post_url 2026-09-05-open-source-metrics-tools-compared %})
+>   - **Distributed Tracing:** [Open-Source Distributed Tracing Tools Compared (Jaeger, Tempo, Zipkin)]({% post_url 2026-09-04-open-source-distributed-tracing-tools-compared %})
+>   - **Continuous Profiling:** [Open-Source Continuous Profiling Tools Compared (Pyroscope, Parca, Perforator)]({% post_url 2026-09-03-open-source-continuous-profiling-tools-compared %})
+>   - **Uptime & Status:** [10 Best Open-Source Uptime Monitoring Tools Compared]({% post_url 2026-10-07-open-source-uptime-monitoring-tools-compared %})
+>   - **Alert Management:** [Open-Source Alert Management Tools Compared]({% post_url 2026-10-07-open-source-alert-management-tools-compared %})
+>   - **NMS & Infra Monitoring:** [Open-Source NMS Tools Compared: Checkmk to LibreNMS]({% post_url 2026-10-08-open-source-nms-tools-compared %})
+>   - **LLM Observability:** **Open-Source LLM Observability: Langfuse, Phoenix, OpenLIT & More** *(this guide)*
+{: .prompt-info }
 
 ---
 
-*LLM observability is a fast-moving space; tools, integrations, and standards evolve rapidly. Always check official sources.*
+*Last verified: December 2026. Tools, star counts, and OpenTelemetry GenAI conventions evolve rapidly; always check official sources.*

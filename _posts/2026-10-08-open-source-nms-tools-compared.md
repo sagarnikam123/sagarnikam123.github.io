@@ -13,27 +13,27 @@ image:
   alt: Comparison of open-source NMS and infrastructure monitoring tools
 ---
 
-**Open-source NMS (Network Management System)** monitoring is the practice of discovering, polling, and alerting on servers, switches, routers, and applications using SNMP, agents, ICMP, and plugin checks — typically for NOC and sysadmin workflows rather than public status pages.
+**Open-source NMS (Network Management System)** monitoring is the practice of discovering, polling, and alerting on servers, switches, routers, and applications using SNMP, agents, ICMP, and plugin checks, typically for NOC and sysadmin workflows rather than public status pages.
 
 Commercial suites (SolarWinds, PRTG, LogicMonitor) cover this well until device count, licensing, or data residency push teams toward self-hosted open source.
 
 This guide compares **11 leading open-source NMS and infrastructure monitoring tools** that auto-discover devices, collect host/network metrics, and drive operational alerts:
 
-1. **[Checkmk](https://github.com/Checkmk/checkmk)**{:target="_blank" rel="noopener"} — Rule-based Raw Edition for fast host/service discovery across mixed estates.
-2. **[Zabbix](https://github.com/zabbix/zabbix)**{:target="_blank" rel="noopener"} — All-in-one enterprise monitoring with proxies, templates, and trigger-based alerting.
-3. **[LibreNMS](https://github.com/librenms/librenms)**{:target="_blank" rel="noopener"} — Network-first SNMP auto-discovery, topology maps, and interface graphs.
-4. **[OpenNMS Horizon](https://github.com/opennms/opennms)**{:target="_blank" rel="noopener"} — Distributed fault and performance management for complex networks.
-5. **[Icinga 2](https://github.com/Icinga/icinga2)**{:target="_blank" rel="noopener"} — Modern Nagios-compatible engine with DSL config, zones, and REST API.
-6. **[Nagios Core](https://github.com/NagiosEnterprises/nagioscore)**{:target="_blank" rel="noopener"} — Classic plugin-driven monitoring engine with a massive check ecosystem.
-7. **[Sensu Go](https://github.com/sensu/sensu-go)**{:target="_blank" rel="noopener"} — Agent-based monitoring router with event pipelines, filters, and handlers.
-8. **[Pandora Open](https://github.com/pandorafms/pandora-open)**{:target="_blank" rel="noopener"} — Multi-layer infrastructure platform (agents, SNMP, Netflow, GIS consoles).
-9. **[Observium Community](https://observium.org/)**{:target="_blank" rel="noopener"} — Autodiscovery-focused network monitoring with broad device OS support.
-10. **[Cacti](https://github.com/cacti/cacti)**{:target="_blank" rel="noopener"} — RRD-based network graphing and SNMP data collection classic.
-11. **[Munin](https://github.com/munin-monitoring/munin)**{:target="_blank" rel="noopener"} — Lightweight master/node resource graphing for servers and services.
+1. **[Checkmk](https://github.com/Checkmk/checkmk)**{:target="_blank" rel="noopener"}: Rule-based Raw Edition for fast host/service discovery across mixed estates.
+2. **[Zabbix](https://github.com/zabbix/zabbix)**{:target="_blank" rel="noopener"}: All-in-one enterprise monitoring with proxies, templates, and trigger-based alerting.
+3. **[LibreNMS](https://github.com/librenms/librenms)**{:target="_blank" rel="noopener"}: Network-first SNMP auto-discovery, topology maps, and interface graphs.
+4. **[OpenNMS Horizon](https://github.com/opennms/opennms)**{:target="_blank" rel="noopener"}: Distributed fault and performance management for complex networks.
+5. **[Icinga 2](https://github.com/Icinga/icinga2)**{:target="_blank" rel="noopener"}: Modern Nagios-compatible engine with DSL config, zones, and REST API.
+6. **[Nagios Core](https://github.com/NagiosEnterprises/nagioscore)**{:target="_blank" rel="noopener"}: Classic plugin-driven monitoring engine with a massive check ecosystem.
+7. **[Sensu Go](https://github.com/sensu/sensu-go)**{:target="_blank" rel="noopener"}: Agent-based monitoring router with event pipelines, filters, and handlers.
+8. **[Pandora Open](https://github.com/pandorafms/pandora-open)**{:target="_blank" rel="noopener"}: Multi-layer infrastructure platform (agents, SNMP, Netflow, GIS consoles).
+9. **[Observium Community](https://observium.org/)**{:target="_blank" rel="noopener"}: Autodiscovery-focused network monitoring with broad device OS support.
+10. **[Cacti](https://github.com/cacti/cacti)**{:target="_blank" rel="noopener"}: RRD-based network graphing and SNMP data collection classic.
+11. **[Munin](https://github.com/munin-monitoring/munin)**{:target="_blank" rel="noopener"}: Lightweight master/node resource graphing for servers and services.
 
-For external synthetic probing and public status pages, see our [open-source uptime monitoring tools comparison]({% post_url 2026-10-07-open-source-uptime-monitoring-tools-compared %}). For logs + metrics + traces platforms, see [open-source observability platforms compared]({% post_url 2026-09-07-open-source-observability-platform-comparison %}). For alert routing after NMS triggers fire, see the draft alert-management series when published.
+For external synthetic probing and public status pages, see our [open-source uptime monitoring tools comparison]({% post_url 2026-10-07-open-source-uptime-monitoring-tools-compared %}). For logs, metrics, and traces platforms, see [open-source observability platforms compared]({% post_url 2026-09-07-open-source-observability-platform-comparison %}).
 
-## TL;DR — Quick Recommendations
+## TL;DR: Quick Recommendations
 
 | Use Case | Best Fit | Runner-Up | Why |
 | -------- | -------- | --------- | --- |
@@ -58,19 +58,19 @@ For external synthetic probing and public status pages, see our [open-source upt
 Tools in the primary comparison had to meet most of the following:
 
 1. **Open Source:** Public source under an OSI-recognized or commonly accepted open-source license (GPL, AGPL, MIT, Apache, QPL Community, etc.).
-2. **Infrastructure / Network Focus:** Discovers or polls hosts, network devices, or services via SNMP, agents, ICMP, WMI, or plugins — not only outward HTTP synthetic checks.
+2. **Infrastructure / Network Focus:** Discovers or polls hosts, network devices, or services via SNMP, agents, ICMP, WMI, or plugins, not only outward HTTP synthetic checks.
 3. **Operational Dashboard:** Provides a NOC-oriented UI for inventory, graphs, and/or alert state (not a headless exporter alone).
 4. **Self-Hostable:** Usable without a mandatory paid cloud control plane (commercial editions may exist alongside a free/community core).
 
 ### What This Guide Is NOT
 
-1. **Uptime / status-page products — Uptime Kuma, Gatus, OpenStatus, Upptime:**  
+1. **Uptime and status-page products (Uptime Kuma, Gatus, OpenStatus, Upptime):**  
    Covered in [Open-Source Uptime Monitoring Tools Compared]({% post_url 2026-10-07-open-source-uptime-monitoring-tools-compared %}). Those tools answer “is the URL up from outside?” and publish customer status pages; NMS tools answer “is this switch port / host disk / BGP peer healthy inside the estate?”
-2. **Three-signal observability platforms — SigNoz, OpenObserve, Grafana LGTM:**  
+2. **Three-signal observability platforms (SigNoz, OpenObserve, Grafana LGTM):**  
    Covered in [Open-Source Observability Platforms Compared]({% post_url 2026-09-07-open-source-observability-platform-comparison %}). Overlap exists (Zabbix can ingest metrics; OpenNMS can emit telemetry), but the primary UX and polling model differ.
-3. **Cloud-native runtime security / CNI observability — Falco, Cilium Hubble, Calico:**  
+3. **Cloud-native runtime security / CNI observability (Falco, Cilium Hubble, Calico):**  
    These are eBPF security and networking planes, not classic NMS. Treat them as a separate Security deep dive.
-4. **Pure event stream processors — [Riemann](https://github.com/riemann/riemann)**{:target="_blank" rel="noopener"}:**  
+4. **Pure event stream processors ([Riemann](https://github.com/riemann/riemann){:target="_blank" rel="noopener"}):**  
    Riemann aggregates and routes events with a stream language; it is closer to an alert/event pipeline than an inventory NMS. Listed under [Honorable Mentions](#honorable-mentions--adjacent-tools).
 
 ## Legend
@@ -138,6 +138,8 @@ flowchart TD
 
 ## Discovery & Collection Matrix
 
+<div style="overflow-x: auto;" markdown="1">
+
 | Capability | Checkmk | Zabbix | LibreNMS | OpenNMS | Icinga 2 | Nagios | Sensu Go | Pandora | Observium | Cacti | Munin |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **SNMP polling** | ✅ | ✅ | ⭐ | ⭐ | ◐ | ◐ plugin | ◐ | ✅ | ⭐ | ⭐ | — |
@@ -150,6 +152,8 @@ flowchart TD
 | **Kubernetes / cloud APIs** | ◐ | ✅ | — | ◐ | ◐ | — | ⭐ | ◐ | — | — | — |
 | **Distributed pollers / proxies** | ✅ | ⭐ proxies | ✅ | ⭐ Minions | ⭐ zones | ◐ | ✅ | ✅ | EE | ◐ | ◐ |
 
+</div>
+
 **Key Insights:**
 
 - **Best network autodiscovery:** **LibreNMS** and **Observium** minimize per-device setup for SNMP estates.
@@ -159,6 +163,8 @@ flowchart TD
 ---
 
 ## Alerting, UI & Operations Matrix
+
+<div style="overflow-x: auto;" markdown="1">
 
 | Capability | Checkmk | Zabbix | LibreNMS | OpenNMS | Icinga 2 | Nagios | Sensu Go | Pandora | Observium | Cacti | Munin |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -170,11 +176,13 @@ flowchart TD
 | **Multi-tenant / ACL depth** | EE | ✅ | ✅ | ✅ | ✅ | ◐ | ✅ | ⭐ | ◐ | ◐ | — |
 | **Commercial edition upsell** | EE | ◐ support | — | Meridian | ◐ repos | XI | EE | — | Pro/Ent | — | — |
 
+</div>
+
 **Key Insights:**
 
 - **Alert-first check engines:** **Icinga 2** and **Nagios** still excel when the product *is* the check scheduler.
 - **Event-driven automation:** **Sensu Go** shines when checks are inputs to a filter/handler pipeline (“monitoring router”).
-- **Edition boundaries:** **Checkmk**, **Observium**, and **Sensu** expose meaningful features behind commercial tiers — verify Raw/Community coverage before committing.
+- **Edition boundaries:** **Checkmk**, **Observium**, and **Sensu** expose meaningful features behind commercial tiers; verify Raw/Community coverage before committing.
 
 ---
 
@@ -188,12 +196,12 @@ flowchart TD
 | **OpenNMS Horizon** | Open AGPL distribution | Meridian is the supported commercial train |
 | **Icinga 2** | Fully open core | Optional repository subscriptions for some distros |
 | **Nagios Core** | GPL engine | Nagios XI is the commercial product; Core UI is dated |
-| **Sensu Go** | MIT backend | Full product experience historically tied to commercial packaging/limits — verify current free tier |
+| **Sensu Go** | MIT source code | Official pre-built binaries use a proprietary license with a 100-node free tier; pure MIT requires building from source |
 | **Pandora Open** | GPL-2.0 continuation of Pandora FMS open lineage | Younger as “Pandora Open”; validate migration path from FMS 777 |
 | **Observium Community** | QPL Community with slower release cadence | Professional/Enterprise unlock realtime updates, billing, advanced alerting |
 | **Cacti / Munin** | Fully free classics | Smaller modern feature velocity vs Zabbix/LibreNMS |
 
-> Open source removes license seat fees — not hardware, storage, on-call, or the engineer-hours to keep pollers healthy.
+> Open source removes license seat fees, not hardware, storage, on-call, or the engineer-hours to keep pollers healthy.
 {: .prompt-warning }
 
 ---
@@ -251,13 +259,13 @@ Observium       Horizon              Checkmk          Sensu Go
 
 ## FAQ
 
-### NMS vs uptime monitoring — which do I need?
+### NMS vs uptime monitoring: which do I need?
 
-Use **NMS** (this guide) for internal inventory: SNMP interfaces, agent CPU/disk, traps, and NOC dashboards. Use **uptime/status tools** for external synthetic probes and public incident pages — see [Open-Source Uptime Monitoring Tools Compared]({% post_url 2026-10-07-open-source-uptime-monitoring-tools-compared %}). Many orgs run both.
+Use **NMS** (this guide) for internal inventory: SNMP interfaces, agent CPU/disk, traps, and NOC dashboards. Use **uptime/status tools** for external synthetic probes and public incident pages; see [Open-Source Uptime Monitoring Tools Compared]({% post_url 2026-10-07-open-source-uptime-monitoring-tools-compared %}). Many orgs run both.
 
 ### Can Zabbix or Checkmk replace Prometheus?
 
-Sometimes for classic host/network estates — not as a drop-in for Kubernetes scrape-based metrics and PromQL ecosystems. For TSDB-centric stacks, see [Open-Source Metrics Tools Compared]({% post_url 2026-09-05-open-source-metrics-tools-compared %}).
+Sometimes for classic host/network estates, but not as a drop-in for Kubernetes scrape-based metrics and PromQL ecosystems. For TSDB-centric stacks, see [Open-Source Metrics Tools Compared]({% post_url 2026-09-05-open-source-metrics-tools-compared %}).
 
 ### Is Observium fully open source?
 
@@ -271,9 +279,9 @@ Sometimes for classic host/network estates — not as a drop-in for Kubernetes s
 
 ## Honorable Mentions & Adjacent Tools
 
-- **[Riemann](https://github.com/riemann/riemann)**{:target="_blank" rel="noopener"} — Clojure event stream processor for aggregating and routing monitoring events; not an inventory NMS.
-- **[NetXMS](https://github.com/netxms/netxms)**{:target="_blank" rel="noopener"} — Full-featured NMS alternative often shortlisted with OpenNMS for large networks.
-- **Prometheus + exporters** — Cloud-native metrics path; complements rather than replaces SNMP NMS for device estates ([metrics tools comparison]({% post_url 2026-09-05-open-source-metrics-tools-compared %})).
+- **[Riemann](https://github.com/riemann/riemann)**{:target="_blank" rel="noopener"}: Clojure event stream processor for aggregating and routing monitoring events; not an inventory NMS.
+- **[NetXMS](https://github.com/netxms/netxms)**{:target="_blank" rel="noopener"}: Full-featured NMS alternative often shortlisted with OpenNMS for large networks.
+- **Prometheus + exporters**: Cloud-native metrics path; complements rather than replaces SNMP NMS for device estates ([metrics tools comparison]({% post_url 2026-09-05-open-source-metrics-tools-compared %})).
 
 ---
 
@@ -290,7 +298,9 @@ Sometimes for classic host/network estates — not as a drop-in for Kubernetes s
 >   - **Distributed Tracing:** [Open-Source Distributed Tracing Tools Compared (Jaeger, Tempo, Zipkin)]({% post_url 2026-09-04-open-source-distributed-tracing-tools-compared %})
 >   - **Continuous Profiling:** [Open-Source Continuous Profiling Tools Compared (Pyroscope, Parca, Perforator)]({% post_url 2026-09-03-open-source-continuous-profiling-tools-compared %})
 >   - **Uptime & Status:** [10 Best Open-Source Uptime Monitoring Tools Compared]({% post_url 2026-10-07-open-source-uptime-monitoring-tools-compared %})
->   - **NMS & Infra Monitoring:** [Open-Source NMS Tools Compared: Checkmk to LibreNMS](/posts/open-source-nms-tools-compared/) *(This Guide)*
+>   - **Alert Management:** [Open-Source Alert Management Tools Compared]({% post_url 2026-10-07-open-source-alert-management-tools-compared %})
+>   - **NMS & Infra Monitoring:** **Open-Source NMS Tools Compared: Checkmk to LibreNMS** *(this guide)*
+>   - **LLM Observability:** [Open-Source LLM Observability: Langfuse, Phoenix, OpenLIT & More]({% post_url 2026-10-08-open-source-llm-observability-tools-compared %})
 {: .prompt-info }
 
 ---
@@ -314,4 +324,4 @@ Sometimes for classic host/network estates — not as a drop-in for Kubernetes s
 
 ---
 
-*Draft created: October 2026. Star counts, edition boundaries, and features change — verify against official docs before publishing. Hero WebP + real LQIP still required before moving to `_posts/`.*
+*Last verified: December 2026. Star counts, edition boundaries, and features change; always check official sources.*
