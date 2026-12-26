@@ -9,6 +9,7 @@ mermaid: true
 toc: true
 image:
   path: assets/img/posts/20261008/open-source-llm-observability-tools.webp
+  lqip: data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAwBQCdASogACAAPzGEuVOuqSYisAwB0CYJYwAD4qd+/h9yHQja+S60IVxvStCxGv5EgAD++qUg3nTjgSX8if6tferPzNpTt+WKKwp3+0fLcUVgagOpCPY+pfTEMyFhGq0Mx6QJokc1peYolMZ1KzY88fA/5i57HGDIk57/Cv2mnC/ZCp1lRQAA
   alt: Open Source LLM Observability Tools Compared
 ---
 

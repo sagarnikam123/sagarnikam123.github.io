@@ -9,7 +9,7 @@ toc: true
 mermaid: true
 image:
   path: assets/img/posts/20261008/open-source-nms-tools-compared.webp
-  lqip: data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoBAAEAAwA0JaQAA3AA/vuUAAA=
+  lqip: data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBQCdASogACAAPzmYw1kvKyejqAqp4CcJaQAD5TvAFZtdcn4J+ccAXCSLL80L3nOiAAD+9gHbFnLg9EQUuvv8NpTZBcAOJP6WGO0CEq6z+EjDlYVnPlB2mxVhJyf1pvL9nwRMA1db9pDu3X+Rqct6NdFBfK7NsvPdFubtiZtqJKGnh7AAAA==
   alt: Comparison of open-source NMS and infrastructure monitoring tools
 ---
 

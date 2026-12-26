@@ -9,6 +9,7 @@ mermaid: true
 toc: true
 image:
   path: assets/img/posts/20261007/open-source-alert-management-tools.webp
+  lqip: data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQBACdASogACAAPzmIuFOvKSUisBgMAeAnCWoAAVF1m5L+UdoIJlScI0/AAP76pNlCRHr9FdYnCIHq1vm7/8ySV+5wM5hkhjtLV6UzsSGT0NZWk/ON3FzcTRZbxGonMCv/GnTu3rQlgAAA
   alt: Open-source alert management architecture showing Alertmanager routing into Alerta, Keep, or IncidentRelay before Teams and Jira
 ---
 
