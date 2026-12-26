@@ -2,14 +2,14 @@
 title: "Scientific Benefits of Sound Therapy: Neuroscience Guide"
 description: "Discover what neuroscience, HRV, EEG, and clinical trials reveal about sound therapy—from music medicine and binaural beats to pink noise and humming."
 author: sagarnikam123
-date: 2026-12-15 11:13:00 +0530
+date: 2026-12-26 11:13:00 +0530
 categories: [Health, Neuroscience]
 tags: [sound-therapy, music-therapy, binaural-beats, hrv, neuroscience, stress-relief, sleep]
 mermaid: true
 toc: true
 image:
-  path: assets/img/posts/20260705/scientific-benefits-of-sound-therapy.webp
-  lqip: data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACwBACdASogABIAPzmGuVOvKSWisAgB4CcJZQDKAB5/1ipIeO14pj6vWvEn+g4gAP7l7IXykm5CFLNLfsFR2pHt+qL+DCJixcq8U9flC904HI2m9BU9Pi1lWxBTHvcTcFHI7Sz3BSfAAA==
+  path: assets/img/posts/20261226/scientific-benefits-of-sound-therapy.webp
+  lqip: data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACwBQCdASogACAAPzmYwVivKycjqAqp4CcJYgDM4f/i2PFm2shRwqL/17hf/JB3AHAisWhSi+AA/vTROzDtzNC+bw+Rkv46568/J1y5dhExpdKoxhr2heyTELkviod64lx9VmJxtlZEg4QuGi/qpofMqI1iycUrpA0OVRVubX6NvTp/CJ/ElUKnKLzzidyytUJ50P8oQFArfeWVcAKeSxGxDCv6fuAA
   alt: Neuroscience of sound therapy, music, and autonomic nervous system regulation
 ---
 
