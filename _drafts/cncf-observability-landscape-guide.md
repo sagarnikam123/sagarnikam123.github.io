@@ -84,7 +84,7 @@ This is a **map**, not a comparison. For head-to-head feature evaluation, query 
 | **[Kuberhealthy](https://github.com/kuberhealthy/kuberhealthy)** | Sandbox | Apache 2.0 | Kubernetes operator for synthetic health checks; exports Prometheus metrics | ⭐ 1.8k+ |
 | **[Kepler](https://sustainable-computing.io/)** | Sandbox | Apache 2.0 | Prometheus exporter measuring energy/power consumption per container, pod, node using eBPF | ⭐ 1.4k+ |
 
-> **Deep dive:** [Open-Source Metrics Tools Compared]({% post_url open-source-metrics-tools-compared %}) covers Prometheus, Thanos, Cortex, VictoriaMetrics, Mimir, and 25+ more tools.
+> **Deep dive:** [Open-Source Metrics Tools Compared]({% post_url 2026-09-05-open-source-metrics-tools-compared %}) covers Prometheus, Thanos, Cortex, VictoriaMetrics, Mimir, and 25+ more tools.
 
 ---
 
@@ -96,7 +96,7 @@ This is a **map**, not a comparison. For head-to-head feature evaluation, query 
 | **[Fluent Bit](https://fluentbit.io/)** | Incubating | Apache 2.0 | Lightweight log/metric/trace collector optimized for edge and Kubernetes (~15 MB) | ⭐ 6k+ |
 | **[Logging Operator](https://github.com/kube-logging/logging-operator)** | Sandbox | Apache 2.0 | Kubernetes operator for managing Fluent Bit and Fluentd pipelines via CRDs | ⭐ 1.6k+ |
 
-> **Deep dive:** [Open-Source Log Management Tools Compared]({% post_url open-source-log-management-tools-compared %}) covers Loki, VictoriaLogs, Parseable, OpenSearch, Fluent Bit, Fluentd, syslog-ng, and more.
+> **Deep dive:** [Open-Source Log Management Tools Compared]({% post_url 2026-09-06-open-source-log-management-tools-compared %}) covers Loki, VictoriaLogs, Parseable, OpenSearch, Fluent Bit, Fluentd, syslog-ng, and more.
 
 ---
 
@@ -107,7 +107,7 @@ This is a **map**, not a comparison. For head-to-head feature evaluation, query 
 | **[Jaeger](https://www.jaegertracing.io/)** | Graduated | Apache 2.0 | Distributed tracing backend with built-in UI, adaptive sampling, multiple storage backends | ⭐ 21k+ |
 | **[Pixie](https://px.dev/)** | Sandbox | Apache 2.0 | eBPF-based Kubernetes observability — auto-captures traces, metrics, profiles without instrumentation; data stays in-cluster | ⭐ 5.6k+ |
 
-> **Deep dive:** [Open-Source Distributed Tracing Tools Compared]({% post_url open-source-distributed-tracing-tools-compared %}) covers Jaeger v2, Grafana Tempo, Zipkin, and the full tracing ecosystem.
+> **Deep dive:** [Open-Source Distributed Tracing Tools Compared]({% post_url 2026-09-04-open-source-distributed-tracing-tools-compared %}) covers Jaeger v2, Grafana Tempo, Zipkin, and the full tracing ecosystem.
 
 ---
 
@@ -353,12 +353,12 @@ These appear in the CNCF landscape's "Observability and Analysis" category but a
 
 | Our article | CNCF projects covered | Other (non-CNCF) tools also compared |
 | :--- | :--- | :--- |
-| [Observability Platforms Compared (Part 1)]({% post_url open-source-observability-platform-comparison %}) | — (platforms are independent of CNCF) | SigNoz, OpenObserve, ClickStack, Parseable, Grafana LGTM, etc. |
-| [Observability Benchmark (Part 2)]({% post_url open-source-observability-benchmark %}) | — | Same platforms, benchmarked |
-| [Metrics Tools Compared]({% post_url open-source-metrics-tools-compared %}) | Prometheus, Thanos, Cortex | VictoriaMetrics, Mimir, M3, InfluxDB, Zabbix, Netdata |
-| [Log Management Tools Compared]({% post_url open-source-log-management-tools-compared %}) | Fluentd, Fluent Bit, Logging Operator | Loki, VictoriaLogs, Parseable, OpenSearch, syslog-ng |
-| [Distributed Tracing Tools Compared]({% post_url open-source-distributed-tracing-tools-compared %}) | Jaeger, OpenTelemetry | Grafana Tempo, Zipkin, Pixie |
-| [Continuous Profiling Tools Compared]({% post_url open-source-continuous-profiling-tools-compared %}) | — | Pyroscope, Parca, Perforator, gProfiler |
+| [Observability Platforms Compared (Part 1)]({% post_url 2026-09-07-open-source-observability-platform-comparison %}) | — (platforms are independent of CNCF) | SigNoz, OpenObserve, ClickStack, Parseable, Grafana LGTM, etc. |
+| [Observability Benchmark (Part 2)]({% post_url 2026-09-02-open-source-observability-benchmark %}) | — | Same platforms, benchmarked |
+| [Metrics Tools Compared]({% post_url 2026-09-05-open-source-metrics-tools-compared %}) | Prometheus, Thanos, Cortex | VictoriaMetrics, Mimir, M3, InfluxDB, Zabbix, Netdata |
+| [Log Management Tools Compared]({% post_url 2026-09-06-open-source-log-management-tools-compared %}) | Fluentd, Fluent Bit, Logging Operator | Loki, VictoriaLogs, Parseable, OpenSearch, syslog-ng |
+| [Distributed Tracing Tools Compared]({% post_url 2026-09-04-open-source-distributed-tracing-tools-compared %}) | Jaeger, OpenTelemetry | Grafana Tempo, Zipkin, Pixie |
+| [Continuous Profiling Tools Compared]({% post_url 2026-09-03-open-source-continuous-profiling-tools-compared %}) | — | Pyroscope, Parca, Perforator, gProfiler |
 | **This article** | All CNCF observability projects | — |
 
 ---
@@ -403,12 +403,12 @@ Perses is a CNCF Sandbox project for GitOps-native dashboards — dashboards-as-
 - [Trickster](https://github.com/trickstercache/trickster)
 
 ### Related Articles in This Series
-- [Open-Source Observability Platforms Compared (Part 1)]({% post_url open-source-observability-platform-comparison %})
-- [Benchmarking Open-Source Observability (Part 2)]({% post_url open-source-observability-benchmark %})
-- [Open-Source Metrics Tools Compared]({% post_url open-source-metrics-tools-compared %})
-- [Open-Source Log Management Tools Compared]({% post_url open-source-log-management-tools-compared %})
-- [Open-Source Distributed Tracing Tools Compared]({% post_url open-source-distributed-tracing-tools-compared %})
-- [Open-Source Continuous Profiling Tools Compared]({% post_url open-source-continuous-profiling-tools-compared %})
+- [Open-Source Observability Platforms Compared (Part 1)]({% post_url 2026-09-07-open-source-observability-platform-comparison %})
+- [Benchmarking Open-Source Observability (Part 2)]({% post_url 2026-09-02-open-source-observability-benchmark %})
+- [Open-Source Metrics Tools Compared]({% post_url 2026-09-05-open-source-metrics-tools-compared %})
+- [Open-Source Log Management Tools Compared]({% post_url 2026-09-06-open-source-log-management-tools-compared %})
+- [Open-Source Distributed Tracing Tools Compared]({% post_url 2026-09-04-open-source-distributed-tracing-tools-compared %})
+- [Open-Source Continuous Profiling Tools Compared]({% post_url 2026-09-03-open-source-continuous-profiling-tools-compared %})
 
 ---
 

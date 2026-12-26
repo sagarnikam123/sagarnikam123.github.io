@@ -470,7 +470,7 @@ Confluent Community License — not OSI. Prefer Flink SQL, RisingWave, Arroyo, o
 
 ## How This Fits Adjacent Guides
 
-> - Local containers / K8s installers: [`_drafts/open-source-container-runtimes-compared.md`](/_drafts/open-source-container-runtimes-compared.md), [`_drafts/open-source-local-kubernetes-installers-and-uis.md`](/_drafts/open-source-local-kubernetes-installers-and-uis.md) (swap to `{% post_url %}` when published).
+> - Local containers / K8s installers: [`_drafts/open-source-container-runtimes-compared.md`](/_drafts/open-source-container-runtimes-compared.md), [`_drafts/open-source-local-kubernetes-installers-and-uis.md`](/_drafts/open-source-local-kubernetes-installers-and-uis.md) (swap to `{% raw %}{% post_url %}{% endraw %}` when published).
 > - Operating clusters: [Open-Source Observability Platforms Compared]({% post_url 2026-09-07-open-source-observability-platform-comparison %}), [Open-Source Metrics Tools Compared]({% post_url 2026-09-05-open-source-metrics-tools-compared %}).
 
 ## References

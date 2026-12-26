@@ -32,7 +32,7 @@ This guide is **open-source only**. Primary picks:
 
 **Also covered:** [Apple `container`](https://github.com/apple/container) (per-container micro-VMs on Apple Silicon), [Lima](https://lima-vm.io/) + [nerdctl](https://github.com/containerd/nerdctl), [Container Desktop](https://github.com/container-desktop/container-desktop) (Windows), [Dory](https://usedory.dev/) (Apple Silicon), and other OSS honorable mentions.
 
-For **local Kubernetes installers, multi-node topologies, and cluster UIs** (minikube, kind, k3d, k3s, Headlamp, Radar, k9s, …), see Part 2 in this series: [`_drafts/open-source-local-kubernetes-installers-and-uis.md`](/_drafts/open-source-local-kubernetes-installers-and-uis.md) (swap to `{% post_url %}` when both are published).
+For **local Kubernetes installers, multi-node topologies, and cluster UIs** (minikube, kind, k3d, k3s, Headlamp, Radar, k9s, …), see Part 2 in this series: [`_drafts/open-source-local-kubernetes-installers-and-uis.md`](/_drafts/open-source-local-kubernetes-installers-and-uis.md) (swap to `{% raw %}{% post_url %}{% endraw %}` when both are published).
 
 > **Two-part series (Runtime vs. Cluster):** This post covers **Layer 1 — Container Runtimes** (building/running containers and Compose). If a runtime also bundles an optional single-node Kubernetes toggle (like **Rancher Desktop** or **Colima**), we note it as a bridge — the full Kubernetes installer & UI comparison lives in the [companion guide](/_drafts/open-source-local-kubernetes-installers-and-uis.md).
 {: .prompt-info }
@@ -446,4 +446,4 @@ This article recommends **open-source** runtimes. OrbStack and Docker Desktop ar
 - [Container Desktop](https://github.com/container-desktop/container-desktop) · [Dory](https://usedory.dev/) · [Ferrodock](https://github.com/manimovassagh/Ferrodock)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (proprietary; optional Kubernetes) · [OrbStack](https://orbstack.dev/) (proprietary)
 - [Incus](https://linuxcontainers.org/incus/) · [Moby](https://mobyproject.org/) · [Homebrew](https://brew.sh/)
-- Companion: [Local Kubernetes Installers & UIs](/_drafts/open-source-local-kubernetes-installers-and-uis.md) (draft — use `{% post_url %}` when published)
+- Companion: [Local Kubernetes Installers & UIs](/_drafts/open-source-local-kubernetes-installers-and-uis.md) (draft — use `{% raw %}{% post_url %}{% endraw %}` when published)

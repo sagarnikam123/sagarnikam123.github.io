@@ -460,7 +460,7 @@ Roughly: Network+/Security+ (breadth), CySA+/SOC (detect), OSCP-class (authorize
 
 ### Related on this site
 
-- Security / SIEM log-generation draft (`_drafts/security-siem-log-generation.md`) — swap to `{% post_url %}` when published  
+- Security / SIEM log-generation draft (`_drafts/security-siem-log-generation.md`) — swap to `{% raw %}{% post_url %}{% endraw %}` when published  
 
 ---
 

@@ -17,7 +17,7 @@ This guide starts from the **spreadsheet**, not the story:
 3. What **question** are you answering?
 4. Which chart fits — and which to avoid?
 
-For the companion guide that starts from *intent* (“compare / trend / process / architecture”) and tools (Sheets, Mermaid, Flourish…), see **Data Visualization for Beginners: Charts, Diagrams & Tools That Communicate** (`_drafts/data-visualization-techniques-tools-beginners-guide.md` — swap to `{% post_url %}` when both are published).
+For the companion guide that starts from *intent* (“compare / trend / process / architecture”) and tools (Sheets, Mermaid, Flourish…), see **Data Visualization for Beginners: Charts, Diagrams & Tools That Communicate** (`_drafts/data-visualization-techniques-tools-beginners-guide.md` — swap to `{% raw %}{% post_url %}{% endraw %}` when both are published).
 
 ## TL;DR — Data shape → chart
 
@@ -387,4 +387,4 @@ Yes for most everyday forms (Sheets, Datawrapper, Flourish, RAWGraphs). Plot / D
 
 ---
 
-*Companion to the beginners visual-communication guide. Cross-link both posts with `{% post_url %}` after publishing.*
+*Companion to the beginners visual-communication guide. Cross-link both posts with `{% raw %}{% post_url %}{% endraw %}` after publishing.*

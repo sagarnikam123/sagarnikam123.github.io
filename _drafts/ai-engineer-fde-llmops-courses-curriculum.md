@@ -585,8 +585,8 @@ Evaluation rigor and operational realism. Anyone can build a chatbot demo in a w
 
 ### Related Posts
 
-- [Open-Source Observability Platforms Compared]({% post_url open-source-observability-platform-comparison %})
-- [Distributed Tracing Tools Compared]({% post_url open-source-distributed-tracing-tools-compared %})
+- [Open-Source Observability Platforms Compared]({% post_url 2026-09-07-open-source-observability-platform-comparison %})
+- [Distributed Tracing Tools Compared]({% post_url 2026-09-04-open-source-distributed-tracing-tools-compared %})
 - _Open-Source LLM Observability Tools Compared_ (companion draft in `_drafts/open-source-llm-observability-tools-compared.md` — replace with `post_url` once published)
 
 ---

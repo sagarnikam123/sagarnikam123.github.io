@@ -1125,7 +1125,7 @@ Use **single-node** for almost all application development, Helm testing, and tu
 
 ### Installers & runtimes
 
-- Companion (Layer 1): [Open-Source Container Runtimes Compared](/_drafts/open-source-container-runtimes-compared.md) (draft — use `{% post_url %}` when published)
+- Companion (Layer 1): [Open-Source Container Runtimes Compared](/_drafts/open-source-container-runtimes-compared.md) (draft — use `{% raw %}{% post_url %}{% endraw %}` when published)
 - [minikube](https://minikube.sigs.k8s.io/docs/) · [kind](https://kind.sigs.k8s.io/) · [k3d](https://k3d.io/) · [k3s](https://docs.k3s.io/) · [k0s](https://github.com/k0sproject/k0s) · [k0sctl](https://github.com/k0sproject/k0sctl) · [MicroK8s](https://microk8s.io/docs) · [KWOK](https://github.com/kubernetes-sigs/kwok)
 - [Rancher Desktop](https://docs.rancherdesktop.io/) · [Podman Desktop](https://podman-desktop.io/) · [Podman](https://podman.io/)
 - [kubectl](https://kubernetes.io/docs/reference/kubectl/) · [Helm](https://helm.sh/) · [Kustomize](https://kustomize.io/)
